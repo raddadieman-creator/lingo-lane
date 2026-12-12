@@ -1781,428 +1781,132 @@ footer::before{
 /* ═══════════════════ UNITS DATA — Super Goal 1 Term 1 ═══════════════════ */
 const UNITS = [
   {
-    n:1, color:'purple', icon:'🎒',
-    title:"Welcome to School",
-    arTitle:"أهلاً بك في المدرسة",
-    summary:"Greetings, introductions, classroom objects, and basic questions.",
+    n:1, color:"purple", icon:"\ud83c\udf05",
+    title:"Good Morning!",
+    arTitle:"صباح الخير!",
+    summary:"Greetings, introductions, titles (Mr/Mrs/Ms), and parts of the day.",
     core:{
-      vocab:[
-        {en:'hello',emoji:'👋',ar:'مرحباً',ex:'Hello, my name is Reem.'},
-        {en:'name',emoji:'📛',ar:'اسم',ex:'What is your name?'},
-        {en:'teacher',emoji:'👩‍🏫',ar:'معلمة',ex:'She is my English teacher.'},
-        {en:'student',emoji:'🎒',ar:'طالبة',ex:'I am a student in Grade 7.'},
-        {en:'classroom',emoji:'🏫',ar:'فصل دراسي',ex:'This is our classroom.'},
-        {en:'book',emoji:'📕',ar:'كتاب',ex:'Open your book, please.'},
-        {en:'pen',emoji:'✏️',ar:'قلم',ex:'I have a blue pen.'},
-        {en:'notebook',emoji:'📓',ar:'دفتر',ex:'Her notebook is new.'}
-      ,{en:'hello',emoji:'👋',ar:'مرحباً',ex:'Hello: مرحباً.'},{en:'welcome',emoji:'🤗',ar:'أهلاً',ex:'Welcome: أهلاً.'},{en:'please',emoji:'🙏',ar:'من فضلكِ',ex:'Please: من فضلكِ.'},{en:'thank you',emoji:'💗',ar:'شكراً',ex:'Thank you: شكراً.'},{en:'yes',emoji:'✅',ar:'نعم',ex:'Yes: نعم.'},{en:'no',emoji:'❌',ar:'لا',ex:'No: لا.'},{en:'class',emoji:'📚',ar:'فصل',ex:'Class: فصل.'},{en:'desk',emoji:'🖥️',ar:'مكتب',ex:'Desk: مكتب.'}],
-      grammar:{rule:"Subject Pronouns + Verb 'to be'",code:"I am · You are · He/She/It is",note:"Use am with I. Use are with you and we and they. Use is with he, she, and it."},
-      reading:"Hi! I am Reem. I am a student at Al-Arba'een Intermediate School. This is my friend Jana. She is my classmate. Our teacher is Ms. Manal. She is kind and funny. We have English class every day. Our classroom is bright and clean.",
-      questions:[
-        {q:"What is Reem?",opts:["a teacher","a student","a classmate","a friend"],ans:1},
-        {q:"Who is Jana?",opts:["her teacher","her sister","her classmate","her mother"],ans:2},
-        {q:"What is the teacher's name?",opts:["Reem","Jana","Ms. Manal","Al-Arba'een"],ans:2},
-        {q:"Which word completes: 'She ___ my teacher.'",opts:["am","are","is","be"],ans:2},
-        {q:"Which is NOT a classroom object?",opts:["book","pen","notebook","chair"],ans:3}
-      ],
-      task:"Introduce yourself in three sentences. Include your name, your school, and one thing you like."
+      vocab:[{en:"hello",emoji:"\ud83d\udc4b",ar:"مرحباً",ex:"Hello."},{en:"name",emoji:"\ud83d\udcdb",ar:"اسم",ex:"Name."},{en:"first name",emoji:"1\ufe0f\u20e3",ar:"الاسم الأول",ex:"First name."},{en:"last name",emoji:"\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",ar:"اسم العائلة",ex:"Last name."},{en:"teacher",emoji:"\ud83d\udc69\u200d\ud83c\udfeb",ar:"معلمة",ex:"Teacher."},{en:"student",emoji:"\ud83c\udf92",ar:"طالبة",ex:"Student."},{en:"principal",emoji:"\ud83c\udf93",ar:"المديرة",ex:"Principal."},{en:"classmate",emoji:"\ud83d\udc6d",ar:"زميلة",ex:"Classmate."},{en:"best friend",emoji:"\ud83d\udc9e",ar:"أعز صديقة",ex:"Best friend."},{en:"family",emoji:"\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66",ar:"عائلة",ex:"Family."},{en:"friend",emoji:"\ud83e\udd1d",ar:"صديقة",ex:"Friend."},{en:"mother",emoji:"\ud83d\udc69",ar:"أم",ex:"Mother."},{en:"father",emoji:"\ud83d\udc68",ar:"أب",ex:"Father."},{en:"man",emoji:"\ud83e\uddd4",ar:"رجل",ex:"Man."},{en:"woman",emoji:"\ud83d\udc69",ar:"امرأة",ex:"Woman."},{en:"morning",emoji:"\ud83c\udf05",ar:"صباح",ex:"Morning."},{en:"afternoon",emoji:"\u2600\ufe0f",ar:"بعد الظهر",ex:"Afternoon."},{en:"evening",emoji:"\ud83c\udf06",ar:"مساء",ex:"Evening."},{en:"night",emoji:"\ud83c\udf19",ar:"ليل",ex:"Night."}],
+      grammar:{rule:"Verb 'to be' + Titles",code:"I am / You are / He/She/It is",note:"استخدمي am مع I، are مع you/we/they، is مع he/she/it. الألقاب: Mr. للرجل، Mrs. للمتزوجة، Ms. محايد، Miss للعزباء."},
+      reading:"Hello! My name is Reem Al-Shehri. I am a student at Al-Arba'een Intermediate School. My principal is Ms. Abeer Al-Sufyani. My English teacher is Ms. Manal Al-Thubaiti. She is my favorite teacher. My best friend is Jana. Good morning to everyone!",
+      questions:[{q:"What is Reem's last name?",opts:["Al-Harbi", "Al-Shehri", "Al-Thubaiti", "Al-Sufyani"],ans:1},{q:"Who is the principal?",opts:["Ms. Manal", "Ms. Abeer", "Ms. Jana", "Ms. Reem"],ans:1},{q:"Who is Reem's best friend?",opts:["Manal", "Abeer", "Jana", "Reem"],ans:2},{q:"Which title is for a married woman?",opts:["Miss", "Ms.", "Mrs.", "Mr."],ans:2},{q:"'She ___ my teacher.'",opts:["am", "are", "is", "be"],ans:2}],
+      task:"Introduce yourself in 3 sentences: name, school, and favorite teacher."
     },
-    stretch:{
-      title:"Skills Challenge",
-      prompt:"Write a 5-sentence paragraph introducing yourself and your best friend. Use at least one 'am', one 'is', and one 'are'.",
-      hints:["Start with a greeting.","Mention your grade and school.","Describe one thing you both like.","Use connecting words: and, also, too."],
-      bonus:"Can you write the same paragraph using she/her for your friend?"
-    },
-    support:{
-      title:"Guided Practice",
-      steps:[
-        "Say each vocabulary word out loud 3 times.",
-        "Match each word to its picture (in your notebook).",
-        "Fill in the blank: 'I ___ Reem.' (am / is / are)",
-        "Fill in the blank: 'She ___ my teacher.' (am / is / are)",
-        "Now try: Introduce yourself in ONE sentence only."
-      ]
-    },
-    accessible:{
-      title:"Accessible Mission (Audio-First)",
-      intro:"This track is designed for students who learn best through listening. Every element below has an audio button.",
-      audioLines:[
-        "Hello. My name is Reem. I am a student.",
-        "I say hello to my teacher. She says hello to me.",
-        "We open our books and begin the lesson."
-      ]
-    }
+    stretch:{title:"Skills Challenge",prompt:"Write a short paragraph (5-7 sentences) using vocabulary and grammar from this unit.",hints:["Use at least 5 new vocabulary words.","Apply the grammar rule in 2 sentences.","Add linking words: and, but, also.","Make it personal."],bonus:"Can you expand to 10 sentences?"},
+    support:{title:"Guided Practice",steps:["Read each vocabulary word out loud 3 times.","Match each English word to its Arabic meaning.","Write 3 words you find easiest.","Write 3 words you need more practice with.","Make one simple sentence."]},
+    accessible:{title:"Accessible Mission (Audio-First)",intro:"Listen and repeat each sentence.",audioLines:["Hello.", "My name is Reem Al-Shehri.", "I am a student at Al-Arba'een Intermediate School."]}
   },
   {
-    n:2, color:'mint', icon:'👋',
-    title:"All About Me",
-    arTitle:"معلوماتي الشخصية",
-    summary:"Personal information, countries, nationalities, and age.",
+    n:2, color:"mint", icon:"\ud83d\udcc5",
+    title:"What Day Is Today?",
+    arTitle:"أي يوم اليوم؟",
+    summary:"Days, months, numbers, dates, and age.",
     core:{
-      vocab:[
-        {en:'country',emoji:'🌍',ar:'دولة',ex:'My country is Saudi Arabia.'},
-        {en:'city',emoji:'🏙️',ar:'مدينة',ex:'I live in Taif.'},
-        {en:'age',emoji:'🎂',ar:'عمر',ex:'My age is 13.'},
-        {en:'family',emoji:'👨‍👩‍👧',ar:'عائلة',ex:'I love my family.'},
-        {en:'brother',emoji:'👦',ar:'أخ',ex:'I have two brothers.'},
-        {en:'sister',emoji:'👧',ar:'أخت',ex:'My sister is 10 years old.'},
-        {en:'address',emoji:'🏠',ar:'عنوان',ex:'This is my home address.'},
-        {en:'phone',emoji:'📱',ar:'هاتف',ex:'Please write your phone number.'}
-      ,{en:'age',emoji:'🎂',ar:'عمر',ex:'Age: عمر.'},{en:'old',emoji:'👵',ar:'كبير/سنة',ex:'Old: كبير/سنة.'},{en:'young',emoji:'👶',ar:'صغير',ex:'Young: صغير.'},{en:'city',emoji:'🏙️',ar:'مدينة',ex:'City: مدينة.'},{en:'village',emoji:'🏘️',ar:'قرية',ex:'Village: قرية.'},{en:'phone',emoji:'📱',ar:'هاتف',ex:'Phone: هاتف.'},{en:'email',emoji:'📧',ar:'بريد',ex:'Email: بريد.'},{en:'friend',emoji:'👭',ar:'صديقة',ex:'Friend: صديقة.'}],
-      grammar:{rule:"Possessive Adjectives",code:"my · your · his · her · its · our · their",note:"These words show who something belongs to. Use my with I, your with you, his with he, her with she."},
-      reading:"My name is Noor. I am 13 years old. I am from Taif, Saudi Arabia. My father's name is Ahmed. My mother's name is Fatima. I have one sister, Sara, and one brother, Khalid. My sister is 10. My brother is 15. I love my family very much.",
-      questions:[
-        {q:"How old is Noor?",opts:["10","13","15","12"],ans:1},
-        {q:"Where is Noor from?",opts:["Jeddah","Riyadh","Taif","Madinah"],ans:2},
-        {q:"How many sisters does Noor have?",opts:["one","two","three","none"],ans:0},
-        {q:"Noor's brother is ___",opts:["younger than her","older than her","the same age","not mentioned"],ans:1},
-        {q:"'This is ___ book.' (I am talking about myself)",opts:["my","your","his","her"],ans:0}
-      ],
-      task:"Write 4 sentences about yourself. Include your name, age, city, and one family member."
+      vocab:[{en:"day",emoji:"\ud83d\udcc5",ar:"يوم",ex:"Day."},{en:"date",emoji:"\ud83d\uddd3\ufe0f",ar:"تاريخ",ex:"Date."},{en:"month",emoji:"\ud83d\udcc6",ar:"شهر",ex:"Month."},{en:"year",emoji:"\ud83c\udf8a",ar:"سنة",ex:"Year."},{en:"today",emoji:"\u2b50",ar:"اليوم",ex:"Today."},{en:"tomorrow",emoji:"\u27a1\ufe0f",ar:"غداً",ex:"Tomorrow."},{en:"yesterday",emoji:"\u2b05\ufe0f",ar:"أمس",ex:"Yesterday."},{en:"age",emoji:"\ud83c\udf82",ar:"عمر",ex:"Age."},{en:"Sunday",emoji:"1\ufe0f\u20e3",ar:"الأحد",ex:"Sunday."},{en:"Monday",emoji:"2\ufe0f\u20e3",ar:"الاثنين",ex:"Monday."},{en:"Tuesday",emoji:"3\ufe0f\u20e3",ar:"الثلاثاء",ex:"Tuesday."},{en:"Wednesday",emoji:"4\ufe0f\u20e3",ar:"الأربعاء",ex:"Wednesday."},{en:"Thursday",emoji:"5\ufe0f\u20e3",ar:"الخميس",ex:"Thursday."},{en:"Friday",emoji:"6\ufe0f\u20e3",ar:"الجمعة",ex:"Friday."},{en:"Saturday",emoji:"7\ufe0f\u20e3",ar:"السبت",ex:"Saturday."},{en:"January",emoji:"\u2744\ufe0f",ar:"يناير",ex:"January."},{en:"favorite",emoji:"\u2b50",ar:"مفضل",ex:"Favorite."},{en:"cute",emoji:"\ud83e\udd70",ar:"لطيف",ex:"Cute."}],
+      grammar:{rule:"Ordinal Numbers + Prepositions (in/on)",code:"1st / 2nd / 3rd / in April / on Monday",note:"on مع الأيام (on Monday) وin مع الأشهر والسنوات (in April). الأرقام الترتيبية: 1st, 2nd, 3rd, 4th."},
+      reading:"Today is Monday. The date is the 15th of March. My birthday is on Friday, April 3rd. I am 13 years old. My favorite day is Thursday because the weekend begins! My sister's birthday is in June. Her name is Noor and she is 10 years old.",
+      questions:[{q:"What day is today in the story?",opts:["Sunday", "Monday", "Friday", "Thursday"],ans:1},{q:"When is the narrator's birthday?",opts:["March 15th", "April 3rd", "June", "Thursday"],ans:1},{q:"How old is the narrator?",opts:["10", "12", "13", "15"],ans:2},{q:"'My birthday is ___ Friday.'",opts:["in", "on", "at", "of"],ans:1},{q:"'The party is ___ June.'",opts:["in", "on", "at", "of"],ans:0}],
+      task:"Write 4 sentences: today's day, the date, your age, and your favorite day."
     },
-    stretch:{
-      title:"Skills Challenge",
-      prompt:"Imagine you are writing to a pen pal in Egypt. Write 6 sentences introducing yourself and your family. Ask one question about them.",
-      hints:["Begin with 'Dear ___,'","Mention at least 2 family members.","End with 'Yours,' and your name.","Use present tense verbs."],
-      bonus:"Try writing in paragraph form without numbered sentences."
-    },
-    support:{
-      title:"Guided Practice",
-      steps:[
-        "Practice saying 'My name is ___' with your real name.",
-        "Practice saying 'I am ___ years old' with your real age.",
-        "Draw your family tree. Label each person in English.",
-        "Point to each person and say 'This is my ___'.",
-        "Write just ONE sentence about one family member."
-      ]
-    },
-    accessible:{
-      title:"Accessible Mission (Audio-First)",
-      intro:"Listen and repeat each phrase. Record yourself if you can and play it back.",
-      audioLines:[
-        "My name is Noor. I am thirteen years old.",
-        "I live in Taif in Saudi Arabia.",
-        "I have one sister and one brother."
-      ]
-    }
+    stretch:{title:"Skills Challenge",prompt:"Write a short paragraph (5-7 sentences) using vocabulary and grammar from this unit.",hints:["Use at least 5 new vocabulary words.","Apply the grammar rule in 2 sentences.","Add linking words: and, but, also.","Make it personal."],bonus:"Can you expand to 10 sentences?"},
+    support:{title:"Guided Practice",steps:["Read each vocabulary word out loud 3 times.","Match each English word to its Arabic meaning.","Write 3 words you find easiest.","Write 3 words you need more practice with.","Make one simple sentence."]},
+    accessible:{title:"Accessible Mission (Audio-First)",intro:"Listen and repeat each sentence.",audioLines:["Today is Monday.", "The date is the 15th of March.", "My birthday is on Friday, April 3rd."]}
   },
   {
-    n:3, color:'coral', icon:'⏰',
-    title:"My Day",
-    arTitle:"يومي",
-    summary:"Daily routines, times of day, and the present simple tense.",
+    n:3, color:"coral", icon:"\ud83c\udfdb\ufe0f",
+    title:"What's That?",
+    arTitle:"ما ذاك؟",
+    summary:"Museum objects and demonstratives (this/that/these/those).",
     core:{
-      vocab:[
-        {en:'morning',emoji:'🌅',ar:'صباح',ex:'Good morning!'},
-        {en:'afternoon',emoji:'☀️',ar:'بعد الظهر',ex:'I study in the afternoon.'},
-        {en:'evening',emoji:'🌆',ar:'مساء',ex:'We have dinner in the evening.'},
-        {en:'night',emoji:'🌙',ar:'ليل',ex:'Good night.'},
-        {en:'wake up',emoji:'⏰',ar:'يستيقظ',ex:'I wake up at 6 am.'},
-        {en:'breakfast',emoji:'🍳',ar:'فطور',ex:'I eat breakfast with my family.'},
-        {en:'school',emoji:'🏫',ar:'مدرسة',ex:'I go to school at 7:30.'},
-        {en:'sleep',emoji:'😴',ar:'ينام',ex:'I sleep at 10 pm.'}
-      ,{en:'hour',emoji:'⏰',ar:'ساعة',ex:'Hour: ساعة.'},{en:'minute',emoji:'⏱️',ar:'دقيقة',ex:'Minute: دقيقة.'},{en:'early',emoji:'🐥',ar:'مبكر',ex:'Early: مبكر.'},{en:'late',emoji:'🐢',ar:'متأخر',ex:'Late: متأخر.'},{en:'clock',emoji:'🕰️',ar:'ساعة حائط',ex:'Clock: ساعة حائط.'},{en:'alarm',emoji:'🔔',ar:'منبه',ex:'Alarm: منبه.'},{en:'watch',emoji:'⌚',ar:'ساعة يد',ex:'Watch: ساعة يد.'},{en:'schedule',emoji:'📅',ar:'جدول',ex:'Schedule: جدول.'}],
-      grammar:{rule:"Present Simple Tense",code:"I/You/We/They + verb · He/She/It + verb+s",note:"Use the present simple to talk about daily routines and habits. Add -s or -es when the subject is he, she, or it."},
-      reading:"I wake up at 6:00 in the morning. I pray Fajr. Then I eat breakfast with my family. I go to school at 7:30. My classes start at 8:00. I eat lunch at 1:00 pm. After school, I do my homework. In the evening, I help my mother. I sleep at 10:00 pm.",
-      questions:[
-        {q:"What time does she wake up?",opts:["5:00 am","6:00 am","7:00 am","7:30 am"],ans:1},
-        {q:"When does she go to school?",opts:["6:00","7:00","7:30","8:00"],ans:2},
-        {q:"What does she do after school?",opts:["sleep","eat breakfast","homework","watch TV"],ans:2},
-        {q:"Which sentence is correct?",opts:["She wake up at 6.","She wakes up at 6.","She waking up at 6.","She waked up at 6."],ans:1},
-        {q:"When does she sleep?",opts:["8:00 pm","9:00 pm","10:00 pm","11:00 pm"],ans:2}
-      ],
-      task:"Write 5 sentences describing YOUR daily routine. Include at least 3 different times."
+      vocab:[{en:"museum",emoji:"\ud83c\udfdb\ufe0f",ar:"متحف",ex:"Museum."},{en:"dinosaur",emoji:"\ud83e\udd96",ar:"ديناصور",ex:"Dinosaur."},{en:"fossil",emoji:"\ud83e\uddb4",ar:"أحفورة",ex:"Fossil."},{en:"skeleton",emoji:"\ud83d\udc80",ar:"هيكل عظمي",ex:"Skeleton."},{en:"painting",emoji:"\ud83d\uddbc\ufe0f",ar:"لوحة",ex:"Painting."},{en:"sculpture",emoji:"\ud83d\uddff",ar:"منحوتة",ex:"Sculpture."},{en:"meteor",emoji:"\u2604\ufe0f",ar:"نيزك",ex:"Meteor."},{en:"diamond",emoji:"\ud83d\udc8e",ar:"ألماس",ex:"Diamond."},{en:"camera",emoji:"\ud83d\udcf7",ar:"كاميرا",ex:"Camera."},{en:"telephone",emoji:"\u260e\ufe0f",ar:"هاتف",ex:"Telephone."},{en:"television",emoji:"\ud83d\udcfa",ar:"تلفاز",ex:"Television."},{en:"radio",emoji:"\ud83d\udcfb",ar:"راديو",ex:"Radio."},{en:"calculator",emoji:"\ud83e\uddee",ar:"آلة حاسبة",ex:"Calculator."},{en:"key",emoji:"\ud83d\udd11",ar:"مفتاح",ex:"Key."},{en:"watch",emoji:"\u231a",ar:"ساعة",ex:"Watch."},{en:"toy",emoji:"\ud83e\uddf8",ar:"لعبة",ex:"Toy."},{en:"souvenir",emoji:"\ud83c\udf81",ar:"تذكار",ex:"Souvenir."},{en:"photograph",emoji:"\ud83d\udcf8",ar:"صورة",ex:"Photograph."},{en:"pencil",emoji:"\u270f\ufe0f",ar:"قلم رصاص",ex:"Pencil."}],
+      grammar:{rule:"Demonstratives: this/that/these/those",code:"this (\u0642\u0631\u064a\u0628 \u0645\u0641\u0631\u062f), that (\u0628\u0639\u064a\u062f \u0645\u0641\u0631\u062f), these (\u0642\u0631\u064a\u0628 \u062c\u0645\u0639), those (\u0628\u0639\u064a\u062f \u062c\u0645\u0639)",note:"this/that للمفرد، these/those للجمع. this/these للقريب، that/those للبعيد."},
+      reading:"Welcome to the museum! What's that over there? That is a huge dinosaur skeleton. It is enormous! Look at these fossils. They are very old. What's this? This is a famous painting. And those sculptures are beautiful. The museum has cameras, old telephones, and even meteors from space. I want to buy a souvenir from the gift shop.",
+      questions:[{q:"What is enormous in the museum?",opts:["the painting", "the dinosaur skeleton", "the camera", "the telephone"],ans:1},{q:"Where to buy a souvenir?",opts:["the entrance", "the gift shop", "the sculpture room", "the cafe"],ans:1},{q:"'___ sculptures are beautiful.' (far)",opts:["This", "That", "These", "Those"],ans:3},{q:"'What are ___?' (pencils near you)",opts:["this", "that", "these", "those"],ans:2},{q:"Which word means 'very big'?",opts:["nice", "famous", "enormous", "old"],ans:2}],
+      task:"Describe 3 objects in your classroom using this/that/these/those."
     },
-    stretch:{
-      title:"Skills Challenge",
-      prompt:"Write about the daily routine of a doctor OR a teacher OR a pilot. Use the present simple with he/she. Write 8 sentences.",
-      hints:["Remember to add -s to verbs with he/she.","Use time expressions: at, in, before, after.","Include at least one activity for each part of the day."],
-      bonus:"Compare their routine with your own in 2 sentences."
-    },
-    support:{
-      title:"Guided Practice",
-      steps:[
-        "Draw a clock. Point to each hour and say it in English (one o'clock, two o'clock...).",
-        "Match: wake up / morning. Sleep / night. Breakfast / morning.",
-        "Fill in: 'I ___ up at 6.' (wake)",
-        "Fill in: 'She ___ to school.' (goes)",
-        "Say one thing you do in the morning. Just one sentence."
-      ]
-    },
-    accessible:{
-      title:"Accessible Mission (Audio-First)",
-      intro:"Listen to each routine. Imagine the whole day while listening.",
-      audioLines:[
-        "In the morning, I wake up and eat breakfast.",
-        "I go to school at seven thirty.",
-        "In the evening, I do my homework and help my family."
-      ]
-    }
+    stretch:{title:"Skills Challenge",prompt:"Write a short paragraph (5-7 sentences) using vocabulary and grammar from this unit.",hints:["Use at least 5 new vocabulary words.","Apply the grammar rule in 2 sentences.","Add linking words: and, but, also.","Make it personal."],bonus:"Can you expand to 10 sentences?"},
+    support:{title:"Guided Practice",steps:["Read each vocabulary word out loud 3 times.","Match each English word to its Arabic meaning.","Write 3 words you find easiest.","Write 3 words you need more practice with.","Make one simple sentence."]},
+    accessible:{title:"Accessible Mission (Audio-First)",intro:"Listen and repeat each sentence.",audioLines:["Welcome to the museum.", "What's that over there? That is a huge dinosaur skeleton.", "It is enormous."]}
   },
   {
-    n:4, color:'sunny', icon:'⭐',
-    title:"My Favorite Things",
-    arTitle:"أشيائي المفضلة",
-    summary:"Likes and dislikes, hobbies, colors, and simple adjectives.",
-    core:{
-      vocab:[
-        {en:'favorite',emoji:'⭐',ar:'مفضل',ex:'Blue is my favorite color.'},
-        {en:'like',emoji:'😊',ar:'يحب',ex:'I like reading books.'},
-        {en:'love',emoji:'💗',ar:'يعشق',ex:'I love my cat.'},
-        {en:'hobby',emoji:'🎨',ar:'هواية',ex:'My hobby is drawing.'},
-        {en:'color',emoji:'🎨',ar:'لون',ex:'What color is your bag?'},
-        {en:'music',emoji:'🎵',ar:'موسيقى',ex:'I like soft music.'},
-        {en:'sport',emoji:'⚽',ar:'رياضة',ex:'Football is a popular sport.'},
-        {en:'draw',emoji:'🖌️',ar:'يرسم',ex:'She draws beautiful pictures.'}
-      ,{en:'song',emoji:'🎶',ar:'أغنية',ex:'Song: أغنية.'},{en:'movie',emoji:'🎬',ar:'فيلم',ex:'Movie: فيلم.'},{en:'game',emoji:'🎮',ar:'لعبة',ex:'Game: لعبة.'},{en:'sing',emoji:'🎤',ar:'يغني',ex:'Sing: يغني.'},{en:'dance',emoji:'💃',ar:'يرقص',ex:'Dance: يرقص.'},{en:'paint',emoji:'🖼️',ar:'يرسم بالألوان',ex:'Paint: يرسم بالألوان.'},{en:'photo',emoji:'📷',ar:'صورة',ex:'Photo: صورة.'},{en:'camera',emoji:'📸',ar:'كاميرا',ex:'Camera: كاميرا.'}],
-      grammar:{rule:"Like / Love / Don't like",code:"I like · I love · I don't like · I hate",note:"Add -ing to the verb after like/love: I like reading. I love swimming."},
-      reading:"My favorite color is purple. I like reading books and drawing pictures. I love painting with watercolors. My favorite subject at school is English. I also like science. I don't like math because it is difficult for me. My favorite sport is swimming. I swim every weekend.",
-      questions:[
-        {q:"What is her favorite color?",opts:["blue","red","purple","green"],ans:2},
-        {q:"Which subject does she NOT like?",opts:["English","Math","Science","Art"],ans:1},
-        {q:"What is her favorite sport?",opts:["running","football","swimming","tennis"],ans:2},
-        {q:"'I like ___ books.'",opts:["read","reads","reading","to read"],ans:2},
-        {q:"Which word means 'like very much'?",opts:["hate","love","want","need"],ans:1}
-      ],
-      task:"Write 5 sentences about YOUR favorite things. Include a color, a subject, a sport, a food, and a hobby."
-    },
-    stretch:{
-      title:"Skills Challenge",
-      prompt:"Describe three different people (your friend, a family member, and a famous person). Each should have different favorites. Use he likes / she likes.",
-      hints:["Remember: he likes / she likes (with -s).","Compare: 'My sister likes...but I like...'","Use connecting words: but, and, also."],
-      bonus:"What do you ALL have in common? Write one sentence."
-    },
-    support:{
-      title:"Guided Practice",
-      steps:[
-        "Name 5 colors in English. Point to things of each color.",
-        "Say 'I like ___' with three different things.",
-        "Say 'I don't like ___' with one thing.",
-        "Draw your favorite hobby. Write the name under it.",
-        "Complete: 'My favorite color is ___.'"
-      ]
-    },
-    accessible:{
-      title:"Accessible Mission (Audio-First)",
-      intro:"Listen carefully and think of your own answers.",
-      audioLines:[
-        "My favorite color is purple. What is yours?",
-        "I love reading and drawing. What do you love to do?",
-        "My favorite sport is swimming. Tell me about your favorite sport."
-      ]
-    }
-  },
-  {
-    n:5, color:'sky', icon:'🏠',
-    title:"At Home",
-    arTitle:"في المنزل",
-    summary:"Rooms in the house, furniture, and prepositions of place.",
-    core:{
-      vocab:[
-        {en:'house',emoji:'🏠',ar:'بيت',ex:'This is my house.'},
-        {en:'room',emoji:'🚪',ar:'غرفة',ex:'My room is big.'},
-        {en:'kitchen',emoji:'🍽️',ar:'مطبخ',ex:'Mom is in the kitchen.'},
-        {en:'bedroom',emoji:'🛏️',ar:'غرفة نوم',ex:'My bedroom has a window.'},
-        {en:'table',emoji:'🪑',ar:'طاولة',ex:'The book is on the table.'},
-        {en:'chair',emoji:'💺',ar:'كرسي',ex:'Sit on the chair.'},
-        {en:'window',emoji:'🪟',ar:'نافذة',ex:'Open the window, please.'},
-        {en:'door',emoji:'🚪',ar:'باب',ex:'Please close the door.'}
-      ,{en:'garden',emoji:'🌷',ar:'حديقة',ex:'Garden: حديقة.'},{en:'floor',emoji:'🏗️',ar:'طابق',ex:'Floor: طابق.'},{en:'wall',emoji:'🧱',ar:'جدار',ex:'Wall: جدار.'},{en:'ceiling',emoji:'📐',ar:'سقف',ex:'Ceiling: سقف.'},{en:'stairs',emoji:'🪜',ar:'درج',ex:'Stairs: درج.'},{en:'lamp',emoji:'💡',ar:'مصباح',ex:'Lamp: مصباح.'},{en:'mirror',emoji:'🪞',ar:'مرآة',ex:'Mirror: مرآة.'},{en:'carpet',emoji:'🧶',ar:'سجاد',ex:'Carpet: سجاد.'}],
-      grammar:{rule:"Prepositions of Place",code:"in · on · under · next to · behind · between",note:"Use 'in' for inside something, 'on' for on top of, 'under' for below. 'Next to' = beside."},
-      reading:"This is my house. It has three bedrooms, one kitchen, and two bathrooms. My bedroom is next to the kitchen. There is a bed, a desk, and a chair in my room. My books are on the desk. My cat sleeps under the chair. The window in my room is big. I can see the garden from the window.",
-      questions:[
-        {q:"How many bedrooms are in the house?",opts:["one","two","three","four"],ans:2},
-        {q:"Where is her bedroom?",opts:["next to the kitchen","behind the kitchen","above the kitchen","far from the kitchen"],ans:0},
-        {q:"Where does the cat sleep?",opts:["on the bed","under the chair","on the desk","in the kitchen"],ans:1},
-        {q:"What can she see from her window?",opts:["the street","the garden","the mountain","the sea"],ans:1},
-        {q:"'The books are ___ the desk.'",opts:["in","on","under","between"],ans:1}
-      ],
-      task:"Draw a simple floor plan of your home (or imagine one). Label each room in English. Write 3 sentences describing it."
-    },
-    stretch:{
-      title:"Skills Challenge",
-      prompt:"Describe your ideal (dream) room. What furniture would be in it? Where would each thing be placed? Use at least 5 prepositions of place.",
-      hints:["Start with 'My dream room has...'","Use 'There is' and 'There are'.","Describe colors and sizes too."],
-      bonus:"Draw it, then describe what's in your drawing."
-    },
-    support:{
-      title:"Guided Practice",
-      steps:[
-        "Name 4 rooms in a house in English.",
-        "Point to objects around you and say: 'The ___ is on the ___.'",
-        "Try: 'The pen is in the box.' Then: 'The book is under the table.'",
-        "Draw a simple room. Write 'bed', 'chair', 'desk' on it.",
-        "Say ONE sentence about where you are: 'I am in the ___.'"
-      ]
-    },
-    accessible:{
-      title:"Accessible Mission (Audio-First)",
-      intro:"Picture each room in your mind as you hear the description.",
-      audioLines:[
-        "My bedroom has a bed and a desk.",
-        "The books are on the desk. My bag is under the chair.",
-        "There is a big window in my room."
-      ]
-    }
-  },
-  {
-    n:6, color:'purple', icon:'🍎',
-    title:"Food and Health",
-    arTitle:"الطعام والصحة",
-    summary:"Foods, drinks, meals, and healthy habits.",
-    core:{
-      vocab:[
-        {en:'food',emoji:'🍽️',ar:'طعام',ex:'I love Saudi food.'},
-        {en:'water',emoji:'💧',ar:'ماء',ex:'Drink more water.'},
-        {en:'fruit',emoji:'🍎',ar:'فاكهة',ex:'Apples are my favorite fruit.'},
-        {en:'vegetable',emoji:'🥦',ar:'خضار',ex:'Eat your vegetables.'},
-        {en:'healthy',emoji:'🥗',ar:'صحي',ex:'Salad is a healthy meal.'},
-        {en:'lunch',emoji:'🍱',ar:'غداء',ex:'Lunch is at 1 pm.'},
-        {en:'dinner',emoji:'🍝',ar:'عشاء',ex:'We have dinner together.'},
-        {en:'tea',emoji:'🍵',ar:'شاي',ex:'My father drinks tea every day.'}
-      ,{en:'cheese',emoji:'🧀',ar:'جبن',ex:'Cheese: جبن.'},{en:'egg',emoji:'🥚',ar:'بيضة',ex:'Egg: بيضة.'},{en:'rice',emoji:'🍚',ar:'أرز',ex:'Rice: أرز.'},{en:'meat',emoji:'🥩',ar:'لحم',ex:'Meat: لحم.'},{en:'fish',emoji:'🐟',ar:'سمك',ex:'Fish: سمك.'},{en:'salad',emoji:'🥗',ar:'سلطة',ex:'Salad: سلطة.'},{en:'juice',emoji:'🧃',ar:'عصير',ex:'Juice: عصير.'},{en:'sugar',emoji:'🍬',ar:'سكر',ex:'Sugar: سكر.'}],
-      grammar:{rule:"Countable and Uncountable Nouns",code:"an apple · some milk · many apples · much water",note:"Countable nouns have singular and plural: one apple, two apples. Uncountable nouns (like water, milk, bread) don't. Use 'some' with both, 'many' with countable, 'much' with uncountable."},
-      reading:"Hala has a healthy lifestyle. For breakfast, she eats two eggs, some bread, and drinks a glass of milk. For lunch, she has rice with chicken and vegetables. She drinks water with her meals. For dinner, she eats soup or salad. She eats fruit as a snack. She doesn't drink coffee, but she loves tea with mint.",
-      questions:[
-        {q:"What does Hala eat for breakfast?",opts:["only bread","eggs, bread, and milk","cereal","nothing"],ans:1},
-        {q:"What does she drink with her meals?",opts:["juice","soda","water","tea"],ans:2},
-        {q:"What does she have as a snack?",opts:["candy","fruit","chocolate","chips"],ans:1},
-        {q:"Does she drink coffee?",opts:["yes, every day","no","only in the morning","only at night"],ans:1},
-        {q:"'I drink ___ water every day.'",opts:["many","much","a","an"],ans:1}
-      ],
-      task:"Write what you ate yesterday. Include breakfast, lunch, and dinner. Say if it was healthy or not."
-    },
-    stretch:{
-      title:"Skills Challenge",
-      prompt:"Design a healthy meal plan for a day. Include breakfast, lunch, dinner, and two snacks. Explain why each item is healthy.",
-      hints:["Think about proteins, carbs, and vitamins.","Mention how much water you would drink.","Compare healthy vs unhealthy choices."],
-      bonus:"Write a short paragraph: 'Why health matters to me.'"
-    },
-    support:{
-      title:"Guided Practice",
-      steps:[
-        "Name 3 fruits and 3 vegetables in English.",
-        "Say what you had for breakfast today in 2 words.",
-        "Try: 'I like ___ for lunch.' Fill with your favorite food.",
-        "Is cake healthy or unhealthy? Say the answer in English.",
-        "Count: 'I drink ___ cups of water a day.'"
-      ]
-    },
-    accessible:{
-      title:"Accessible Mission (Audio-First)",
-      intro:"Think about taste, smell, and your favorite flavors as you listen.",
-      audioLines:[
-        "For breakfast I eat eggs and bread.",
-        "I drink water with every meal.",
-        "My favorite fruit is the apple. What is yours?"
-      ]
-    }
-  },
-  {
-    n:7, color:'mint', icon:'🎨',
-    title:"Free Time Fun",
-    arTitle:"وقت الفراغ",
-    summary:"Weekend activities, hobbies, and 'can' for ability.",
-    core:{
-      vocab:[
-        {en:'weekend',emoji:'🎉',ar:'نهاية الأسبوع',ex:'I rest on the weekend.'},
-        {en:'visit',emoji:'🚶‍♀️',ar:'يزور',ex:'We visit grandma.'},
-        {en:'park',emoji:'🌳',ar:'حديقة',ex:'We go to the park.'},
-        {en:'play',emoji:'🎲',ar:'يلعب',ex:'Children play games.'},
-        {en:'ride',emoji:'🚴',ar:'يركب',ex:'I can ride a bike.'},
-        {en:'swim',emoji:'🏊‍♀️',ar:'يسبح',ex:'She swims very well.'},
-        {en:'cook',emoji:'👩‍🍳',ar:'يطبخ',ex:'My mother cooks dinner.'},
-        {en:'read',emoji:'📖',ar:'يقرأ',ex:'I read one book a week.'}
-      ,{en:'cycle',emoji:'🚴‍♀️',ar:'يركب الدراجة',ex:'Cycle: يركب الدراجة.'},{en:'jump',emoji:'🤸',ar:'يقفز',ex:'Jump: يقفز.'},{en:'run',emoji:'🏃',ar:'يجري',ex:'Run: يجري.'},{en:'climb',emoji:'🧗',ar:'يتسلق',ex:'Climb: يتسلق.'},{en:'build',emoji:'🔨',ar:'يبني',ex:'Build: يبني.'},{en:'collect',emoji:'📦',ar:'يجمع',ex:'Collect: يجمع.'},{en:'listen',emoji:'👂',ar:'يستمع',ex:'Listen: يستمع.'},{en:'watch',emoji:'⌚',ar:'يشاهد',ex:'Watch: يشاهد.'}],
-      grammar:{rule:"Can / Can't for Ability",code:"I can swim · She can't cook · Can you ride a bike?",note:"'Can' means 'is able to'. Use 'can' for ability, 'can't' (cannot) for inability. Form questions by putting 'Can' at the start."},
-      reading:"On weekends, my family does many things together. My father can drive us anywhere. My mother can cook amazing dishes. My older brother can play football very well. My little sister can draw but she can't ride a bike yet. I can swim and I can read in two languages. On Saturdays, we visit my grandmother. We all help her in the garden.",
-      questions:[
-        {q:"What can her father do?",opts:["cook","drive","swim","draw"],ans:1},
-        {q:"What can her sister NOT do yet?",opts:["draw","swim","ride a bike","read"],ans:2},
-        {q:"In how many languages can she read?",opts:["one","two","three","four"],ans:1},
-        {q:"When do they visit grandma?",opts:["Fridays","Saturdays","Sundays","every day"],ans:1},
-        {q:"'My sister ___ swim yet.'",opts:["can","cans","can't","don't"],ans:2}
-      ],
-      task:"Write 4 things you CAN do and 2 things you CAN'T do yet. Use 'can' and 'can't'."
-    },
-    stretch:{
-      title:"Skills Challenge",
-      prompt:"Interview three family members. Write down 2 things each one CAN do and 1 thing they CAN'T do. Write the result as a short report.",
-      hints:["Use 'he can', 'she can' (no -s with can).","Compare: 'My mom can cook but my dad can't.'","Add a conclusion sentence."],
-      bonus:"What would you like to learn to do? Write one sentence."
-    },
-    support:{
-      title:"Guided Practice",
-      steps:[
-        "Say 'I can ___' with three true things.",
-        "Say 'I can't ___' with one true thing.",
-        "Ask a classmate: 'Can you ___?'",
-        "Answer: 'Yes, I can' or 'No, I can't'.",
-        "Draw yourself doing one thing you can do. Write 'I can ___' underneath."
-      ]
-    },
-    accessible:{
-      title:"Accessible Mission (Audio-First)",
-      intro:"Think about what you enjoy on free days as you listen.",
-      audioLines:[
-        "On weekends I visit my grandmother.",
-        "I can swim but I cannot ride a horse.",
-        "My brother can play football very well."
-      ]
-    }
-  },
-  {
-    n:8, color:'coral', icon:'🌍',
+    n:4, color:"sunny", icon:"\ud83c\udf0d",
     title:"Around the World",
     arTitle:"حول العالم",
-    summary:"Countries, nationalities, weather, and simple comparisons.",
+    summary:"Countries, nationalities, addresses, and asking origin.",
     core:{
-      vocab:[
-        {en:'world',emoji:'🌐',ar:'عالم',ex:'The world is big.'},
-        {en:'weather',emoji:'🌤️',ar:'طقس',ex:'The weather is nice today.'},
-        {en:'hot',emoji:'🔥',ar:'حار',ex:'Summer is hot in Taif.'},
-        {en:'cold',emoji:'❄️',ar:'بارد',ex:'Winter can be cold.'},
-        {en:'rain',emoji:'🌧️',ar:'مطر',ex:'I love the rain.'},
-        {en:'sun',emoji:'☀️',ar:'شمس',ex:'The sun is bright.'},
-        {en:'travel',emoji:'✈️',ar:'يسافر',ex:'I want to travel to Japan.'},
-        {en:'tourist',emoji:'🧳',ar:'سائح',ex:'Many tourists visit Al-Ula.'}
-      ,{en:'mountain',emoji:'🏔️',ar:'جبل',ex:'Mountain: جبل.'},{en:'sea',emoji:'🌊',ar:'بحر',ex:'Sea: بحر.'},{en:'desert',emoji:'🏜️',ar:'صحراء',ex:'Desert: صحراء.'},{en:'island',emoji:'🏝️',ar:'جزيرة',ex:'Island: جزيرة.'},{en:'snow',emoji:'❄️',ar:'ثلج',ex:'Snow: ثلج.'},{en:'wind',emoji:'💨',ar:'رياح',ex:'Wind: رياح.'},{en:'cloud',emoji:'☁️',ar:'سحابة',ex:'Cloud: سحابة.'},{en:'storm',emoji:'⛈️',ar:'عاصفة',ex:'Storm: عاصفة.'}],
-      grammar:{rule:"Simple Comparisons",code:"hot → hotter · big → bigger · nice → nicer",note:"To compare two things, add -er to short adjectives. For longer words, use 'more': more beautiful, more interesting."},
-      reading:"I love learning about different countries. Saudi Arabia is my home. It is a big country. The weather here is usually hot and sunny. In Taif, it is cooler than in other cities because we are in the mountains. In winter, it is cold at night. In Egypt, the weather is similar to Saudi Arabia. But in Japan, the weather is different. They have four clear seasons. London is colder and rainier than Taif most of the year.",
-      questions:[
-        {q:"Why is Taif cooler than other Saudi cities?",opts:["near the sea","in the desert","in the mountains","in the north"],ans:2},
-        {q:"Which country has four clear seasons?",opts:["Saudi Arabia","Egypt","Japan","Taif"],ans:2},
-        {q:"How is London compared to Taif?",opts:["hotter","colder and rainier","drier","same"],ans:1},
-        {q:"What is the weather like in Saudi Arabia usually?",opts:["cold","snowy","hot and sunny","rainy"],ans:2},
-        {q:"'Winter is ___ than summer.' (cold)",opts:["cold","colder","coldest","more cold"],ans:1}
-      ],
-      task:"Describe the weather in Saudi Arabia in each season (spring, summer, fall, winter). Write 4 sentences."
+      vocab:[{en:"country",emoji:"\ud83c\udf0d",ar:"دولة",ex:"Country."},{en:"city",emoji:"\ud83c\udfd9\ufe0f",ar:"مدينة",ex:"City."},{en:"world",emoji:"\ud83c\udf10",ar:"عالم",ex:"World."},{en:"people",emoji:"\ud83d\udc65",ar:"ناس",ex:"People."},{en:"nationality",emoji:"\ud83e\udeaa",ar:"جنسية",ex:"Nationality."},{en:"language",emoji:"\ud83d\udcac",ar:"لغة",ex:"Language."},{en:"tourist",emoji:"\ud83e\uddf3",ar:"سائح",ex:"Tourist."},{en:"Saudi Arabia",emoji:"\ud83c\uddf8\ud83c\udde6",ar:"السعودية",ex:"Saudi arabia."},{en:"Egypt",emoji:"\ud83c\uddea\ud83c\uddec",ar:"مصر",ex:"Egypt."},{en:"Jordan",emoji:"\ud83c\uddef\ud83c\uddf4",ar:"الأردن",ex:"Jordan."},{en:"address",emoji:"\ud83c\udfe0",ar:"عنوان",ex:"Address."},{en:"street",emoji:"\ud83d\udee3\ufe0f",ar:"شارع",ex:"Street."},{en:"home",emoji:"\ud83c\udfe1",ar:"منزل",ex:"Home."},{en:"bus",emoji:"\ud83d\ude8c",ar:"حافلة",ex:"Bus."},{en:"email",emoji:"\ud83d\udce7",ar:"بريد إلكتروني",ex:"Email."},{en:"capital",emoji:"\ud83c\udfdb\ufe0f",ar:"عاصمة",ex:"Capital."},{en:"phone number",emoji:"\ud83d\udcf1",ar:"رقم هاتف",ex:"Phone number."},{en:"believe",emoji:"\ud83d\udcad",ar:"يصدّق",ex:"Believe."},{en:"say",emoji:"\ud83d\udde3\ufe0f",ar:"يقول",ex:"Say."}],
+      grammar:{rule:"Where are you from? + Nationalities",code:"I'm from Saudi Arabia. / I'm Saudi.",note:"سؤال: Where are you from? الإجابة: I'm from [البلد] أو I'm [الجنسية]. الجنسيات تنتهي عادة بـ -i, -an, -ese, -ish."},
+      reading:"Hello! I'm from Taif, a beautiful city in Saudi Arabia. The capital of my country is Riyadh. Many tourists visit my country every year. My address is 125 King Fahd Street, Taif. My cell phone number is 05-xxx-xxxx. My email is my.name@school.sa. I believe my country is the best! What is your nationality?",
+      questions:[{q:"What is the capital?",opts:["Taif", "Jeddah", "Riyadh", "Madinah"],ans:2},{q:"What is the street name?",opts:["King Fahd", "King Abdullah", "King Salman", "Prince"],ans:0},{q:"'Where are you ___?'",opts:["in", "from", "on", "at"],ans:1},{q:"A person from Saudi Arabia is ___",opts:["Saudish", "Saudian", "Saudi", "Saudite"],ans:2},{q:"Which word means '\u062c\u0646\u0633\u064a\u0629'?",opts:["country", "nationality", "capital", "language"],ans:1}],
+      task:"Write your full address in English + your nationality."
     },
-    stretch:{
-      title:"Skills Challenge",
-      prompt:"Compare two cities you know (or imagine). Use at least 4 comparative sentences. Mention: weather, size, people, famous places.",
-      hints:["Use -er for short words: bigger, hotter.","Use 'more' for long words: more beautiful.","Add 'than' after the comparison.","Mention which city you prefer and why."],
-      bonus:"Where would you most like to travel? Write one sentence with a reason."
+    stretch:{title:"Skills Challenge",prompt:"Write a short paragraph (5-7 sentences) using vocabulary and grammar from this unit.",hints:["Use at least 5 new vocabulary words.","Apply the grammar rule in 2 sentences.","Add linking words: and, but, also.","Make it personal."],bonus:"Can you expand to 10 sentences?"},
+    support:{title:"Guided Practice",steps:["Read each vocabulary word out loud 3 times.","Match each English word to its Arabic meaning.","Write 3 words you find easiest.","Write 3 words you need more practice with.","Make one simple sentence."]},
+    accessible:{title:"Accessible Mission (Audio-First)",intro:"Listen and repeat each sentence.",audioLines:["Hello.", "I'm from Taif, a beautiful city in Saudi Arabia.", "The capital of my country is Riyadh."]}
+  },
+  {
+    n:5, color:"sky", icon:"\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66",
+    title:"Families, Families",
+    arTitle:"عائلات، عائلات",
+    summary:"Family members, possessive 's, and have/has.",
+    core:{
+      vocab:[{en:"family",emoji:"\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66",ar:"عائلة",ex:"Family."},{en:"parent",emoji:"\ud83d\udc68\u200d\ud83d\udc69",ar:"أحد الوالدين",ex:"Parent."},{en:"mother",emoji:"\ud83d\udc69",ar:"أم",ex:"Mother."},{en:"father",emoji:"\ud83d\udc68",ar:"أب",ex:"Father."},{en:"sister",emoji:"\ud83d\udc67",ar:"أخت",ex:"Sister."},{en:"brother",emoji:"\ud83d\udc66",ar:"أخ",ex:"Brother."},{en:"son",emoji:"\ud83e\uddd2",ar:"ابن",ex:"Son."},{en:"daughter",emoji:"\ud83d\udc67",ar:"ابنة",ex:"Daughter."},{en:"baby",emoji:"\ud83d\udc76",ar:"طفل رضيع",ex:"Baby."},{en:"child",emoji:"\ud83e\uddd2",ar:"طفل",ex:"Child."},{en:"children",emoji:"\ud83d\udc6b",ar:"أطفال",ex:"Children."},{en:"grandmother",emoji:"\ud83d\udc75",ar:"جدة",ex:"Grandmother."},{en:"grandfather",emoji:"\ud83d\udc74",ar:"جد",ex:"Grandfather."},{en:"aunt",emoji:"\ud83d\udc69",ar:"عمة/خالة",ex:"Aunt."},{en:"uncle",emoji:"\ud83d\udc68",ar:"عم/خال",ex:"Uncle."},{en:"cousin",emoji:"\ud83e\uddd1",ar:"ابن/بنت العم",ex:"Cousin."},{en:"husband",emoji:"\ud83e\udd35",ar:"زوج",ex:"Husband."},{en:"wife",emoji:"\ud83d\udc70",ar:"زوجة",ex:"Wife."},{en:"nephew",emoji:"\ud83d\udc66",ar:"ابن الأخ",ex:"Nephew."},{en:"niece",emoji:"\ud83d\udc67",ar:"بنت الأخ",ex:"Niece."}],
+      grammar:{rule:"Possessive 's + have/has",code:"Sara's brother / I have / She has",note:"الملكية بإضافة 's. الفعل have مع I/you/we/they، has مع he/she/it."},
+      reading:"My name is Shahd. I have a big family. My father is Khalid and my mother is Fatima. I have two brothers (Omar and Ali) and one sister (Jana). My grandparents live with us. My grandfather's name is Abdullah. I have many cousins. My aunt Sara has three daughters. I love my family very much!",
+      questions:[{q:"How many brothers does Shahd have?",opts:["one", "two", "three", "four"],ans:1},{q:"Who lives with Shahd's family?",opts:["her aunt", "her cousins", "her grandparents", "her teacher"],ans:2},{q:"How many daughters does aunt Sara have?",opts:["one", "two", "three", "four"],ans:2},{q:"'This is ___ book.' (Sara)",opts:["Sara", "Saras", "Sara's", "Sara is"],ans:2},{q:"'She ___ two brothers.'",opts:["have", "has", "is", "are"],ans:1}],
+      task:"Draw your family tree. Label each person in English."
     },
-    support:{
-      title:"Guided Practice",
-      steps:[
-        "Name 3 countries in English.",
-        "Describe today's weather in one word (hot, cold, sunny, rainy).",
-        "Try: 'Summer is ___ than winter.' (hot/hotter/hottest)",
-        "Draw a sun and write 'hot'. Draw a cloud and write 'cold'.",
-        "Say: 'The weather today is ___.'"
-      ]
+    stretch:{title:"Skills Challenge",prompt:"Write a short paragraph (5-7 sentences) using vocabulary and grammar from this unit.",hints:["Use at least 5 new vocabulary words.","Apply the grammar rule in 2 sentences.","Add linking words: and, but, also.","Make it personal."],bonus:"Can you expand to 10 sentences?"},
+    support:{title:"Guided Practice",steps:["Read each vocabulary word out loud 3 times.","Match each English word to its Arabic meaning.","Write 3 words you find easiest.","Write 3 words you need more practice with.","Make one simple sentence."]},
+    accessible:{title:"Accessible Mission (Audio-First)",intro:"Listen and repeat each sentence.",audioLines:["My name is Shahd.", "I have a big family.", "My father is Khalid and my mother is Fatima."]}
+  },
+  {
+    n:6, color:"purple", icon:"\ud83e\ude9f",
+    title:"Is There a View?",
+    arTitle:"هل هناك إطلالة؟",
+    summary:"Houses, rooms, furniture, and describing your home.",
+    core:{
+      vocab:[{en:"house",emoji:"\ud83c\udfe0",ar:"بيت",ex:"House."},{en:"apartment",emoji:"\ud83c\udfe2",ar:"شقة",ex:"Apartment."},{en:"balcony",emoji:"\ud83e\ude9f",ar:"شرفة",ex:"Balcony."},{en:"yard",emoji:"\ud83c\udf33",ar:"فناء",ex:"Yard."},{en:"garden",emoji:"\ud83c\udf37",ar:"حديقة",ex:"Garden."},{en:"view",emoji:"\ud83c\udfde\ufe0f",ar:"إطلالة",ex:"View."},{en:"flower",emoji:"\ud83c\udf38",ar:"زهرة",ex:"Flower."},{en:"bedroom",emoji:"\ud83d\udecf\ufe0f",ar:"غرفة نوم",ex:"Bedroom."},{en:"kitchen",emoji:"\ud83c\udf7d\ufe0f",ar:"مطبخ",ex:"Kitchen."},{en:"bathroom",emoji:"\ud83d\udec1",ar:"حمام",ex:"Bathroom."},{en:"living room",emoji:"\ud83d\udecb\ufe0f",ar:"غرفة معيشة",ex:"Living room."},{en:"dining room",emoji:"\ud83c\udf74",ar:"غرفة طعام",ex:"Dining room."},{en:"garage",emoji:"\ud83d\ude97",ar:"مرآب",ex:"Garage."},{en:"bed",emoji:"\ud83d\udecf\ufe0f",ar:"سرير",ex:"Bed."},{en:"chair",emoji:"\ud83d\udcba",ar:"كرسي",ex:"Chair."},{en:"table",emoji:"\ud83e\ude91",ar:"طاولة",ex:"Table."},{en:"sofa",emoji:"\ud83d\udecb\ufe0f",ar:"أريكة",ex:"Sofa."},{en:"desk",emoji:"\ud83d\udda5\ufe0f",ar:"مكتب",ex:"Desk."},{en:"lamp",emoji:"\ud83d\udca1",ar:"مصباح",ex:"Lamp."},{en:"mirror",emoji:"\ud83e\ude9e",ar:"مرآة",ex:"Mirror."},{en:"refrigerator",emoji:"\ud83e\uddca",ar:"ثلاجة",ex:"Refrigerator."},{en:"TV",emoji:"\ud83d\udcfa",ar:"تلفاز",ex:"Tv."}],
+      grammar:{rule:"There is / There are + Prepositions",code:"There is (\u0645\u0641\u0631\u062f), There are (\u062c\u0645\u0639), in, on, under, next to",note:"There is مع المفرد، There are مع الجمع. حروف الجر: in, on, under, next to, behind."},
+      reading:"Welcome to my apartment! My apartment is on the fourth floor. It has three bedrooms, one kitchen, two bathrooms, and a beautiful living room. There is a big sofa in the living room. There are many flowers on the balcony. My bedroom has a view of the garden. Under my bed, there is a small box of souvenirs. The kitchen is next to the dining room.",
+      questions:[{q:"On which floor is the apartment?",opts:["second", "third", "fourth", "fifth"],ans:2},{q:"How many bedrooms?",opts:["two", "three", "four", "five"],ans:1},{q:"What is under the bed?",opts:["a box", "a chair", "a lamp", "a book"],ans:0},{q:"'There ___ many flowers.'",opts:["is", "are", "am", "be"],ans:1},{q:"'The lamp is ___ the table.' (on top)",opts:["in", "on", "under", "behind"],ans:1}],
+      task:"Describe your bedroom in 4 sentences using 'there is', 'there are'."
     },
-    accessible:{
-      title:"Accessible Mission (Audio-First)",
-      intro:"Feel the temperature in your mind as you listen to each line.",
-      audioLines:[
-        "The weather in Taif is hot in summer and cold in winter.",
-        "In London, it rains a lot.",
-        "I want to travel to a country with four seasons."
-      ]
-    }
+    stretch:{title:"Skills Challenge",prompt:"Write a short paragraph (5-7 sentences) using vocabulary and grammar from this unit.",hints:["Use at least 5 new vocabulary words.","Apply the grammar rule in 2 sentences.","Add linking words: and, but, also.","Make it personal."],bonus:"Can you expand to 10 sentences?"},
+    support:{title:"Guided Practice",steps:["Read each vocabulary word out loud 3 times.","Match each English word to its Arabic meaning.","Write 3 words you find easiest.","Write 3 words you need more practice with.","Make one simple sentence."]},
+    accessible:{title:"Accessible Mission (Audio-First)",intro:"Listen and repeat each sentence.",audioLines:["Welcome to my apartment.", "My apartment is on the fourth floor.", "It has three bedrooms, one kitchen, two bathrooms, and a beautiful living room."]}
+  },
+  {
+    n:7, color:"mint", icon:"\ud83d\uddfa\ufe0f",
+    title:"Where Do You Live?",
+    arTitle:"أين تسكنين؟",
+    summary:"Neighborhood places and giving directions.",
+    core:{
+      vocab:[{en:"neighborhood",emoji:"\ud83c\udfd8\ufe0f",ar:"حي",ex:"Neighborhood."},{en:"block",emoji:"\ud83c\udfec",ar:"مربع سكني",ex:"Block."},{en:"corner",emoji:"\ud83d\udcd0",ar:"زاوية",ex:"Corner."},{en:"town",emoji:"\ud83c\udfd9\ufe0f",ar:"بلدة",ex:"Town."},{en:"mall",emoji:"\ud83d\udecd\ufe0f",ar:"مركز تسوق",ex:"Mall."},{en:"park",emoji:"\ud83c\udf33",ar:"حديقة",ex:"Park."},{en:"bank",emoji:"\ud83c\udfe6",ar:"بنك",ex:"Bank."},{en:"bookstore",emoji:"\ud83d\udcda",ar:"مكتبة",ex:"Bookstore."},{en:"restaurant",emoji:"\ud83c\udf7d\ufe0f",ar:"مطعم",ex:"Restaurant."},{en:"supermarket",emoji:"\ud83d\uded2",ar:"سوق مركزي",ex:"Supermarket."},{en:"pharmacy",emoji:"\ud83d\udc8a",ar:"صيدلية",ex:"Pharmacy."},{en:"post office",emoji:"\ud83d\udcee",ar:"مكتب بريد",ex:"Post office."},{en:"hospital",emoji:"\ud83c\udfe5",ar:"مستشفى",ex:"Hospital."},{en:"bus stop",emoji:"\ud83d\ude8f",ar:"موقف حافلة",ex:"Bus stop."},{en:"airport",emoji:"\u2708\ufe0f",ar:"مطار",ex:"Airport."},{en:"gym",emoji:"\ud83c\udfcb\ufe0f",ar:"نادي رياضي",ex:"Gym."},{en:"swimming pool",emoji:"\ud83c\udfca",ar:"مسبح",ex:"Swimming pool."},{en:"go",emoji:"\u27a1\ufe0f",ar:"يذهب",ex:"Go."},{en:"turn",emoji:"\u21a9\ufe0f",ar:"ينعطف",ex:"Turn."},{en:"live",emoji:"\ud83c\udfe0",ar:"يسكن",ex:"Live."}],
+      grammar:{rule:"Prepositions of location + Directions",code:"next to, between, across from, near",note:"next to (بجانب)، between (بين)، across from (مقابل)، near (قرب). التوجيهات: Go straight. Turn right/left."},
+      reading:"I live in a lovely neighborhood in Taif. My school is near my home. There is a big supermarket next to my school. Across from the supermarket, there is a pharmacy. On the corner of King Fahd Street and Al-Hada Road, there is a new restaurant. To go to the park, turn left at the bank and go straight for two blocks. The park is between the mall and the hospital.",
+      questions:[{q:"What is next to the school?",opts:["the park", "the supermarket", "the bank", "the mall"],ans:1},{q:"What is across from the supermarket?",opts:["the restaurant", "the pharmacy", "the bank", "the park"],ans:1},{q:"Where is the park?",opts:["next to the school", "across from the bank", "between the mall and the hospital", "on the corner"],ans:2},{q:"'Go ___ for two blocks.' (don't turn)",opts:["left", "right", "straight", "up"],ans:2},{q:"'The bank is ___ the pharmacy.' (opposite)",opts:["next to", "between", "across from", "behind"],ans:2}],
+      task:"Draw a simple map of your neighborhood. Label 5 places in English."
+    },
+    stretch:{title:"Skills Challenge",prompt:"Write a short paragraph (5-7 sentences) using vocabulary and grammar from this unit.",hints:["Use at least 5 new vocabulary words.","Apply the grammar rule in 2 sentences.","Add linking words: and, but, also.","Make it personal."],bonus:"Can you expand to 10 sentences?"},
+    support:{title:"Guided Practice",steps:["Read each vocabulary word out loud 3 times.","Match each English word to its Arabic meaning.","Write 3 words you find easiest.","Write 3 words you need more practice with.","Make one simple sentence."]},
+    accessible:{title:"Accessible Mission (Audio-First)",intro:"Listen and repeat each sentence.",audioLines:["I live in a lovely neighborhood in Taif.", "My school is near my home.", "There is a big supermarket next to my school."]}
+  },
+  {
+    n:8, color:"coral", icon:"\ud83d\udcf1",
+    title:"What Are You Doing?",
+    arTitle:"ماذا تفعلين؟",
+    summary:"Present continuous and daily activities right now.",
+    core:{
+      vocab:[{en:"do",emoji:"\u2753",ar:"يفعل",ex:"Do."},{en:"watch",emoji:"\ud83d\udc41\ufe0f",ar:"يشاهد",ex:"Watch."},{en:"read",emoji:"\ud83d\udcd6",ar:"يقرأ",ex:"Read."},{en:"write",emoji:"\u270d\ufe0f",ar:"يكتب",ex:"Write."},{en:"study",emoji:"\ud83d\udcda",ar:"يدرس",ex:"Study."},{en:"eat",emoji:"\ud83c\udf74",ar:"يأكل",ex:"Eat."},{en:"drink",emoji:"\ud83e\udd64",ar:"يشرب",ex:"Drink."},{en:"play",emoji:"\ud83c\udfae",ar:"يلعب",ex:"Play."},{en:"listen to",emoji:"\ud83d\udc42",ar:"يستمع إلى",ex:"Listen to."},{en:"talk",emoji:"\ud83d\udde3\ufe0f",ar:"يتحدث",ex:"Talk."},{en:"call",emoji:"\ud83d\udcde",ar:"يتصل",ex:"Call."},{en:"chat",emoji:"\ud83d\udcac",ar:"يدردش",ex:"Chat."},{en:"send",emoji:"\ud83d\udce4",ar:"يرسل",ex:"Send."},{en:"text message",emoji:"\ud83d\udcac",ar:"رسالة نصية",ex:"Text message."},{en:"homework",emoji:"\ud83d\udcdd",ar:"واجب منزلي",ex:"Homework."},{en:"magazine",emoji:"\ud83d\udcf0",ar:"مجلة",ex:"Magazine."},{en:"action film",emoji:"\ud83c\udfac",ar:"فيلم أكشن",ex:"Action film."},{en:"comedy",emoji:"\ud83d\ude02",ar:"فيلم كوميدي",ex:"Comedy."},{en:"science fiction",emoji:"\ud83d\ude80",ar:"خيال علمي",ex:"Science fiction."},{en:"right now",emoji:"\u23f0",ar:"الآن",ex:"Right now."},{en:"busy",emoji:"\ud83d\udcbc",ar:"مشغول",ex:"Busy."}],
+      grammar:{rule:"Present Continuous (am/is/are + verb+ing)",code:"I am studying / She is reading / They are playing",note:"المضارع المستمر يصف ما يحدث الآن. التركيب: am/is/are + فعل+ing. الإشارات: now, right now, at the moment."},
+      reading:"It's Friday evening. Everyone in my family is busy. My father is reading a magazine. My mother is talking on the phone with my aunt. My brother is watching an action film. My sister is doing her homework. I am chatting with my friend Jana. She is at the mall. She is buying a new book. Right now, my dog is eating. What a busy evening!",
+      questions:[{q:"What is the father doing?",opts:["watching TV", "reading a magazine", "talking on phone", "eating"],ans:1},{q:"Where is Jana?",opts:["at school", "at home", "at the mall", "at the park"],ans:2},{q:"What kind of film is the brother watching?",opts:["comedy", "science fiction", "action", "cartoon"],ans:2},{q:"'She ___ her homework right now.'",opts:["do", "does", "is doing", "are doing"],ans:2},{q:"'They ___ to music.'",opts:["listen", "listens", "is listening", "are listening"],ans:3}],
+      task:"Write 5 sentences about what your family members are doing right now."
+    },
+    stretch:{title:"Skills Challenge",prompt:"Write a short paragraph (5-7 sentences) using vocabulary and grammar from this unit.",hints:["Use at least 5 new vocabulary words.","Apply the grammar rule in 2 sentences.","Add linking words: and, but, also.","Make it personal."],bonus:"Can you expand to 10 sentences?"},
+    support:{title:"Guided Practice",steps:["Read each vocabulary word out loud 3 times.","Match each English word to its Arabic meaning.","Write 3 words you find easiest.","Write 3 words you need more practice with.","Make one simple sentence."]},
+    accessible:{title:"Accessible Mission (Audio-First)",intro:"Listen and repeat each sentence.",audioLines:["It's Friday evening.", "Everyone in my family is busy.", "My father is reading a magazine."]}
   }
 ];
 
