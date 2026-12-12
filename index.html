@@ -574,13 +574,40 @@ section{padding:112px clamp(20px,4vw,56px)}
 .lesson-block h4 .icon{width:30px;height:30px;border-radius:10px;background:var(--purple-soft);display:grid;place-items:center;color:var(--purple)}
 .vocab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
 .vocab-item{
-  background:var(--purple-soft);padding:12px 14px;border-radius:12px;
-  text-align:center;cursor:pointer;transition:all .2s;
-  border:2px solid transparent;
+  background:var(--purple-wash);padding:14px 10px;border-radius:14px;
+  text-align:center;cursor:pointer;transition:all .25s var(--ease-bounce);
+  border:2px solid transparent;position:relative;
 }
-.vocab-item:hover{background:var(--purple);color:white;transform:translateY(-2px)}
-.vocab-item b{display:block;font-size:15px;margin-bottom:2px}
-.vocab-item small{font-size:11.5px;opacity:0.8}
+.vocab-item:hover{background:var(--purple);color:white;transform:translateY(-3px);box-shadow:var(--shadow)}
+.vocab-item b{display:block;font-size:15px;margin-bottom:2px;font-weight:600}
+.vocab-item small{font-size:11.5px;opacity:0.85;font-family:"Noto Kufi Arabic",sans-serif}
+.vocab-with-img .vocab-emoji{
+  font-size:36px;line-height:1;margin-bottom:8px;
+  display:block;transition:transform .3s var(--ease-bounce);
+}
+.vocab-item:hover .vocab-emoji{transform:scale(1.2) rotate(-6deg)}
+
+/* Missing Letter + Grammar Drills styles */
+.ml-card{background:linear-gradient(135deg,var(--purple-wash),#FFE8E8);padding:32px 24px;border-radius:16px;text-align:center;margin-bottom:16px}
+.ml-emoji{font-size:64px;margin-bottom:8px}
+.ml-word{font-family:"Geist Mono",monospace;font-size:38px;font-weight:700;letter-spacing:12px;color:var(--ink);margin:14px 0;direction:ltr}
+.ml-word .ml-blank{display:inline-block;width:40px;border-bottom:4px solid var(--purple);padding:0 4px;color:var(--purple)}
+.ml-word .ml-blank.filled{color:var(--ink);background:var(--purple-wash);border-radius:6px 6px 0 0}
+.ml-ar{font-size:14px;color:var(--muted);margin-bottom:16px;font-family:"Noto Kufi Arabic",sans-serif}
+.ml-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:400px;margin:0 auto}
+.ml-opt{padding:16px;background:var(--surface);border:2px solid var(--line);border-radius:12px;font-family:"Geist Mono",monospace;font-size:22px;font-weight:700;cursor:pointer;transition:all .15s var(--ease);text-transform:uppercase}
+.ml-opt:hover{border-color:var(--purple);background:var(--purple-wash);transform:translateY(-2px)}
+.ml-opt.correct{background:#D1F5E8;border-color:#20B585;color:#0F5940}
+.ml-opt.wrong{background:#FEE4E4;border-color:#B91C1C;color:#B91C1C;animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ml-progress{display:flex;gap:4px;justify-content:center;margin-bottom:16px}
+.ml-progress span{width:20px;height:4px;border-radius:2px;background:var(--line-2)}
+.ml-progress span.active{background:var(--purple)}
+.ml-progress span.done{background:var(--accent-mint-deep)}
+.ml-score{text-align:center;padding:40px 20px}
+.ml-score .score-big{font-family:"Instrument Serif",serif;font-style:italic;font-size:64px;color:var(--purple);line-height:1}
+.ml-score h4{font-size:22px;font-weight:600;margin:14px 0 8px}
+.ml-score p{color:var(--muted);font-size:14px;margin-bottom:20px}
 
 .grammar-box{
   background:linear-gradient(135deg,#eef3fd,#fdf8f3);
@@ -1760,15 +1787,15 @@ const UNITS = [
     summary:"Greetings, introductions, classroom objects, and basic questions.",
     core:{
       vocab:[
-        {en:'hello',ar:'مرحباً',ex:'Hello, my name is Reem.'},
-        {en:'name',ar:'اسم',ex:'What is your name?'},
-        {en:'teacher',ar:'معلمة',ex:'She is my English teacher.'},
-        {en:'student',ar:'طالبة',ex:'I am a student in Grade 7.'},
-        {en:'classroom',ar:'فصل دراسي',ex:'This is our classroom.'},
-        {en:'book',ar:'كتاب',ex:'Open your book, please.'},
-        {en:'pen',ar:'قلم',ex:'I have a blue pen.'},
-        {en:'notebook',ar:'دفتر',ex:'Her notebook is new.'}
-      ,{en:'hello',ar:'مرحباً',ex:'Hello: مرحباً.'},{en:'welcome',ar:'أهلاً',ex:'Welcome: أهلاً.'},{en:'please',ar:'من فضلكِ',ex:'Please: من فضلكِ.'},{en:'thank you',ar:'شكراً',ex:'Thank you: شكراً.'},{en:'yes',ar:'نعم',ex:'Yes: نعم.'},{en:'no',ar:'لا',ex:'No: لا.'},{en:'class',ar:'فصل',ex:'Class: فصل.'},{en:'desk',ar:'مكتب',ex:'Desk: مكتب.'}],
+        {en:'hello',emoji:'👋',ar:'مرحباً',ex:'Hello, my name is Reem.'},
+        {en:'name',emoji:'📛',ar:'اسم',ex:'What is your name?'},
+        {en:'teacher',emoji:'👩‍🏫',ar:'معلمة',ex:'She is my English teacher.'},
+        {en:'student',emoji:'🎒',ar:'طالبة',ex:'I am a student in Grade 7.'},
+        {en:'classroom',emoji:'🏫',ar:'فصل دراسي',ex:'This is our classroom.'},
+        {en:'book',emoji:'📕',ar:'كتاب',ex:'Open your book, please.'},
+        {en:'pen',emoji:'✏️',ar:'قلم',ex:'I have a blue pen.'},
+        {en:'notebook',emoji:'📓',ar:'دفتر',ex:'Her notebook is new.'}
+      ,{en:'hello',emoji:'👋',ar:'مرحباً',ex:'Hello: مرحباً.'},{en:'welcome',emoji:'🤗',ar:'أهلاً',ex:'Welcome: أهلاً.'},{en:'please',emoji:'🙏',ar:'من فضلكِ',ex:'Please: من فضلكِ.'},{en:'thank you',emoji:'💗',ar:'شكراً',ex:'Thank you: شكراً.'},{en:'yes',emoji:'✅',ar:'نعم',ex:'Yes: نعم.'},{en:'no',emoji:'❌',ar:'لا',ex:'No: لا.'},{en:'class',emoji:'📚',ar:'فصل',ex:'Class: فصل.'},{en:'desk',emoji:'🖥️',ar:'مكتب',ex:'Desk: مكتب.'}],
       grammar:{rule:"Subject Pronouns + Verb 'to be'",code:"I am · You are · He/She/It is",note:"Use am with I. Use are with you and we and they. Use is with he, she, and it."},
       reading:"Hi! I am Reem. I am a student at Al-Arba'een Intermediate School. This is my friend Jana. She is my classmate. Our teacher is Ms. Manal. She is kind and funny. We have English class every day. Our classroom is bright and clean.",
       questions:[
@@ -1813,15 +1840,15 @@ const UNITS = [
     summary:"Personal information, countries, nationalities, and age.",
     core:{
       vocab:[
-        {en:'country',ar:'دولة',ex:'My country is Saudi Arabia.'},
-        {en:'city',ar:'مدينة',ex:'I live in Taif.'},
-        {en:'age',ar:'عمر',ex:'My age is 13.'},
-        {en:'family',ar:'عائلة',ex:'I love my family.'},
-        {en:'brother',ar:'أخ',ex:'I have two brothers.'},
-        {en:'sister',ar:'أخت',ex:'My sister is 10 years old.'},
-        {en:'address',ar:'عنوان',ex:'This is my home address.'},
-        {en:'phone',ar:'هاتف',ex:'Please write your phone number.'}
-      ,{en:'age',ar:'عمر',ex:'Age: عمر.'},{en:'old',ar:'كبير/سنة',ex:'Old: كبير/سنة.'},{en:'young',ar:'صغير',ex:'Young: صغير.'},{en:'city',ar:'مدينة',ex:'City: مدينة.'},{en:'village',ar:'قرية',ex:'Village: قرية.'},{en:'phone',ar:'هاتف',ex:'Phone: هاتف.'},{en:'email',ar:'بريد',ex:'Email: بريد.'},{en:'friend',ar:'صديقة',ex:'Friend: صديقة.'}],
+        {en:'country',emoji:'🌍',ar:'دولة',ex:'My country is Saudi Arabia.'},
+        {en:'city',emoji:'🏙️',ar:'مدينة',ex:'I live in Taif.'},
+        {en:'age',emoji:'🎂',ar:'عمر',ex:'My age is 13.'},
+        {en:'family',emoji:'👨‍👩‍👧',ar:'عائلة',ex:'I love my family.'},
+        {en:'brother',emoji:'👦',ar:'أخ',ex:'I have two brothers.'},
+        {en:'sister',emoji:'👧',ar:'أخت',ex:'My sister is 10 years old.'},
+        {en:'address',emoji:'🏠',ar:'عنوان',ex:'This is my home address.'},
+        {en:'phone',emoji:'📱',ar:'هاتف',ex:'Please write your phone number.'}
+      ,{en:'age',emoji:'🎂',ar:'عمر',ex:'Age: عمر.'},{en:'old',emoji:'👵',ar:'كبير/سنة',ex:'Old: كبير/سنة.'},{en:'young',emoji:'👶',ar:'صغير',ex:'Young: صغير.'},{en:'city',emoji:'🏙️',ar:'مدينة',ex:'City: مدينة.'},{en:'village',emoji:'🏘️',ar:'قرية',ex:'Village: قرية.'},{en:'phone',emoji:'📱',ar:'هاتف',ex:'Phone: هاتف.'},{en:'email',emoji:'📧',ar:'بريد',ex:'Email: بريد.'},{en:'friend',emoji:'👭',ar:'صديقة',ex:'Friend: صديقة.'}],
       grammar:{rule:"Possessive Adjectives",code:"my · your · his · her · its · our · their",note:"These words show who something belongs to. Use my with I, your with you, his with he, her with she."},
       reading:"My name is Noor. I am 13 years old. I am from Taif, Saudi Arabia. My father's name is Ahmed. My mother's name is Fatima. I have one sister, Sara, and one brother, Khalid. My sister is 10. My brother is 15. I love my family very much.",
       questions:[
@@ -1866,15 +1893,15 @@ const UNITS = [
     summary:"Daily routines, times of day, and the present simple tense.",
     core:{
       vocab:[
-        {en:'morning',ar:'صباح',ex:'Good morning!'},
-        {en:'afternoon',ar:'بعد الظهر',ex:'I study in the afternoon.'},
-        {en:'evening',ar:'مساء',ex:'We have dinner in the evening.'},
-        {en:'night',ar:'ليل',ex:'Good night.'},
-        {en:'wake up',ar:'يستيقظ',ex:'I wake up at 6 am.'},
-        {en:'breakfast',ar:'فطور',ex:'I eat breakfast with my family.'},
-        {en:'school',ar:'مدرسة',ex:'I go to school at 7:30.'},
-        {en:'sleep',ar:'ينام',ex:'I sleep at 10 pm.'}
-      ,{en:'hour',ar:'ساعة',ex:'Hour: ساعة.'},{en:'minute',ar:'دقيقة',ex:'Minute: دقيقة.'},{en:'early',ar:'مبكر',ex:'Early: مبكر.'},{en:'late',ar:'متأخر',ex:'Late: متأخر.'},{en:'clock',ar:'ساعة حائط',ex:'Clock: ساعة حائط.'},{en:'alarm',ar:'منبه',ex:'Alarm: منبه.'},{en:'watch',ar:'ساعة يد',ex:'Watch: ساعة يد.'},{en:'schedule',ar:'جدول',ex:'Schedule: جدول.'}],
+        {en:'morning',emoji:'🌅',ar:'صباح',ex:'Good morning!'},
+        {en:'afternoon',emoji:'☀️',ar:'بعد الظهر',ex:'I study in the afternoon.'},
+        {en:'evening',emoji:'🌆',ar:'مساء',ex:'We have dinner in the evening.'},
+        {en:'night',emoji:'🌙',ar:'ليل',ex:'Good night.'},
+        {en:'wake up',emoji:'⏰',ar:'يستيقظ',ex:'I wake up at 6 am.'},
+        {en:'breakfast',emoji:'🍳',ar:'فطور',ex:'I eat breakfast with my family.'},
+        {en:'school',emoji:'🏫',ar:'مدرسة',ex:'I go to school at 7:30.'},
+        {en:'sleep',emoji:'😴',ar:'ينام',ex:'I sleep at 10 pm.'}
+      ,{en:'hour',emoji:'⏰',ar:'ساعة',ex:'Hour: ساعة.'},{en:'minute',emoji:'⏱️',ar:'دقيقة',ex:'Minute: دقيقة.'},{en:'early',emoji:'🐥',ar:'مبكر',ex:'Early: مبكر.'},{en:'late',emoji:'🐢',ar:'متأخر',ex:'Late: متأخر.'},{en:'clock',emoji:'🕰️',ar:'ساعة حائط',ex:'Clock: ساعة حائط.'},{en:'alarm',emoji:'🔔',ar:'منبه',ex:'Alarm: منبه.'},{en:'watch',emoji:'⌚',ar:'ساعة يد',ex:'Watch: ساعة يد.'},{en:'schedule',emoji:'📅',ar:'جدول',ex:'Schedule: جدول.'}],
       grammar:{rule:"Present Simple Tense",code:"I/You/We/They + verb · He/She/It + verb+s",note:"Use the present simple to talk about daily routines and habits. Add -s or -es when the subject is he, she, or it."},
       reading:"I wake up at 6:00 in the morning. I pray Fajr. Then I eat breakfast with my family. I go to school at 7:30. My classes start at 8:00. I eat lunch at 1:00 pm. After school, I do my homework. In the evening, I help my mother. I sleep at 10:00 pm.",
       questions:[
@@ -1919,15 +1946,15 @@ const UNITS = [
     summary:"Likes and dislikes, hobbies, colors, and simple adjectives.",
     core:{
       vocab:[
-        {en:'favorite',ar:'مفضل',ex:'Blue is my favorite color.'},
-        {en:'like',ar:'يحب',ex:'I like reading books.'},
-        {en:'love',ar:'يعشق',ex:'I love my cat.'},
-        {en:'hobby',ar:'هواية',ex:'My hobby is drawing.'},
-        {en:'color',ar:'لون',ex:'What color is your bag?'},
-        {en:'music',ar:'موسيقى',ex:'I like soft music.'},
-        {en:'sport',ar:'رياضة',ex:'Football is a popular sport.'},
-        {en:'draw',ar:'يرسم',ex:'She draws beautiful pictures.'}
-      ,{en:'song',ar:'أغنية',ex:'Song: أغنية.'},{en:'movie',ar:'فيلم',ex:'Movie: فيلم.'},{en:'game',ar:'لعبة',ex:'Game: لعبة.'},{en:'sing',ar:'يغني',ex:'Sing: يغني.'},{en:'dance',ar:'يرقص',ex:'Dance: يرقص.'},{en:'paint',ar:'يرسم بالألوان',ex:'Paint: يرسم بالألوان.'},{en:'photo',ar:'صورة',ex:'Photo: صورة.'},{en:'camera',ar:'كاميرا',ex:'Camera: كاميرا.'}],
+        {en:'favorite',emoji:'⭐',ar:'مفضل',ex:'Blue is my favorite color.'},
+        {en:'like',emoji:'😊',ar:'يحب',ex:'I like reading books.'},
+        {en:'love',emoji:'💗',ar:'يعشق',ex:'I love my cat.'},
+        {en:'hobby',emoji:'🎨',ar:'هواية',ex:'My hobby is drawing.'},
+        {en:'color',emoji:'🎨',ar:'لون',ex:'What color is your bag?'},
+        {en:'music',emoji:'🎵',ar:'موسيقى',ex:'I like soft music.'},
+        {en:'sport',emoji:'⚽',ar:'رياضة',ex:'Football is a popular sport.'},
+        {en:'draw',emoji:'🖌️',ar:'يرسم',ex:'She draws beautiful pictures.'}
+      ,{en:'song',emoji:'🎶',ar:'أغنية',ex:'Song: أغنية.'},{en:'movie',emoji:'🎬',ar:'فيلم',ex:'Movie: فيلم.'},{en:'game',emoji:'🎮',ar:'لعبة',ex:'Game: لعبة.'},{en:'sing',emoji:'🎤',ar:'يغني',ex:'Sing: يغني.'},{en:'dance',emoji:'💃',ar:'يرقص',ex:'Dance: يرقص.'},{en:'paint',emoji:'🖼️',ar:'يرسم بالألوان',ex:'Paint: يرسم بالألوان.'},{en:'photo',emoji:'📷',ar:'صورة',ex:'Photo: صورة.'},{en:'camera',emoji:'📸',ar:'كاميرا',ex:'Camera: كاميرا.'}],
       grammar:{rule:"Like / Love / Don't like",code:"I like · I love · I don't like · I hate",note:"Add -ing to the verb after like/love: I like reading. I love swimming."},
       reading:"My favorite color is purple. I like reading books and drawing pictures. I love painting with watercolors. My favorite subject at school is English. I also like science. I don't like math because it is difficult for me. My favorite sport is swimming. I swim every weekend.",
       questions:[
@@ -1972,15 +1999,15 @@ const UNITS = [
     summary:"Rooms in the house, furniture, and prepositions of place.",
     core:{
       vocab:[
-        {en:'house',ar:'بيت',ex:'This is my house.'},
-        {en:'room',ar:'غرفة',ex:'My room is big.'},
-        {en:'kitchen',ar:'مطبخ',ex:'Mom is in the kitchen.'},
-        {en:'bedroom',ar:'غرفة نوم',ex:'My bedroom has a window.'},
-        {en:'table',ar:'طاولة',ex:'The book is on the table.'},
-        {en:'chair',ar:'كرسي',ex:'Sit on the chair.'},
-        {en:'window',ar:'نافذة',ex:'Open the window, please.'},
-        {en:'door',ar:'باب',ex:'Please close the door.'}
-      ,{en:'garden',ar:'حديقة',ex:'Garden: حديقة.'},{en:'floor',ar:'طابق',ex:'Floor: طابق.'},{en:'wall',ar:'جدار',ex:'Wall: جدار.'},{en:'ceiling',ar:'سقف',ex:'Ceiling: سقف.'},{en:'stairs',ar:'درج',ex:'Stairs: درج.'},{en:'lamp',ar:'مصباح',ex:'Lamp: مصباح.'},{en:'mirror',ar:'مرآة',ex:'Mirror: مرآة.'},{en:'carpet',ar:'سجاد',ex:'Carpet: سجاد.'}],
+        {en:'house',emoji:'🏠',ar:'بيت',ex:'This is my house.'},
+        {en:'room',emoji:'🚪',ar:'غرفة',ex:'My room is big.'},
+        {en:'kitchen',emoji:'🍽️',ar:'مطبخ',ex:'Mom is in the kitchen.'},
+        {en:'bedroom',emoji:'🛏️',ar:'غرفة نوم',ex:'My bedroom has a window.'},
+        {en:'table',emoji:'🪑',ar:'طاولة',ex:'The book is on the table.'},
+        {en:'chair',emoji:'💺',ar:'كرسي',ex:'Sit on the chair.'},
+        {en:'window',emoji:'🪟',ar:'نافذة',ex:'Open the window, please.'},
+        {en:'door',emoji:'🚪',ar:'باب',ex:'Please close the door.'}
+      ,{en:'garden',emoji:'🌷',ar:'حديقة',ex:'Garden: حديقة.'},{en:'floor',emoji:'🏗️',ar:'طابق',ex:'Floor: طابق.'},{en:'wall',emoji:'🧱',ar:'جدار',ex:'Wall: جدار.'},{en:'ceiling',emoji:'📐',ar:'سقف',ex:'Ceiling: سقف.'},{en:'stairs',emoji:'🪜',ar:'درج',ex:'Stairs: درج.'},{en:'lamp',emoji:'💡',ar:'مصباح',ex:'Lamp: مصباح.'},{en:'mirror',emoji:'🪞',ar:'مرآة',ex:'Mirror: مرآة.'},{en:'carpet',emoji:'🧶',ar:'سجاد',ex:'Carpet: سجاد.'}],
       grammar:{rule:"Prepositions of Place",code:"in · on · under · next to · behind · between",note:"Use 'in' for inside something, 'on' for on top of, 'under' for below. 'Next to' = beside."},
       reading:"This is my house. It has three bedrooms, one kitchen, and two bathrooms. My bedroom is next to the kitchen. There is a bed, a desk, and a chair in my room. My books are on the desk. My cat sleeps under the chair. The window in my room is big. I can see the garden from the window.",
       questions:[
@@ -2025,15 +2052,15 @@ const UNITS = [
     summary:"Foods, drinks, meals, and healthy habits.",
     core:{
       vocab:[
-        {en:'food',ar:'طعام',ex:'I love Saudi food.'},
-        {en:'water',ar:'ماء',ex:'Drink more water.'},
-        {en:'fruit',ar:'فاكهة',ex:'Apples are my favorite fruit.'},
-        {en:'vegetable',ar:'خضار',ex:'Eat your vegetables.'},
-        {en:'healthy',ar:'صحي',ex:'Salad is a healthy meal.'},
-        {en:'lunch',ar:'غداء',ex:'Lunch is at 1 pm.'},
-        {en:'dinner',ar:'عشاء',ex:'We have dinner together.'},
-        {en:'tea',ar:'شاي',ex:'My father drinks tea every day.'}
-      ,{en:'cheese',ar:'جبن',ex:'Cheese: جبن.'},{en:'egg',ar:'بيضة',ex:'Egg: بيضة.'},{en:'rice',ar:'أرز',ex:'Rice: أرز.'},{en:'meat',ar:'لحم',ex:'Meat: لحم.'},{en:'fish',ar:'سمك',ex:'Fish: سمك.'},{en:'salad',ar:'سلطة',ex:'Salad: سلطة.'},{en:'juice',ar:'عصير',ex:'Juice: عصير.'},{en:'sugar',ar:'سكر',ex:'Sugar: سكر.'}],
+        {en:'food',emoji:'🍽️',ar:'طعام',ex:'I love Saudi food.'},
+        {en:'water',emoji:'💧',ar:'ماء',ex:'Drink more water.'},
+        {en:'fruit',emoji:'🍎',ar:'فاكهة',ex:'Apples are my favorite fruit.'},
+        {en:'vegetable',emoji:'🥦',ar:'خضار',ex:'Eat your vegetables.'},
+        {en:'healthy',emoji:'🥗',ar:'صحي',ex:'Salad is a healthy meal.'},
+        {en:'lunch',emoji:'🍱',ar:'غداء',ex:'Lunch is at 1 pm.'},
+        {en:'dinner',emoji:'🍝',ar:'عشاء',ex:'We have dinner together.'},
+        {en:'tea',emoji:'🍵',ar:'شاي',ex:'My father drinks tea every day.'}
+      ,{en:'cheese',emoji:'🧀',ar:'جبن',ex:'Cheese: جبن.'},{en:'egg',emoji:'🥚',ar:'بيضة',ex:'Egg: بيضة.'},{en:'rice',emoji:'🍚',ar:'أرز',ex:'Rice: أرز.'},{en:'meat',emoji:'🥩',ar:'لحم',ex:'Meat: لحم.'},{en:'fish',emoji:'🐟',ar:'سمك',ex:'Fish: سمك.'},{en:'salad',emoji:'🥗',ar:'سلطة',ex:'Salad: سلطة.'},{en:'juice',emoji:'🧃',ar:'عصير',ex:'Juice: عصير.'},{en:'sugar',emoji:'🍬',ar:'سكر',ex:'Sugar: سكر.'}],
       grammar:{rule:"Countable and Uncountable Nouns",code:"an apple · some milk · many apples · much water",note:"Countable nouns have singular and plural: one apple, two apples. Uncountable nouns (like water, milk, bread) don't. Use 'some' with both, 'many' with countable, 'much' with uncountable."},
       reading:"Hala has a healthy lifestyle. For breakfast, she eats two eggs, some bread, and drinks a glass of milk. For lunch, she has rice with chicken and vegetables. She drinks water with her meals. For dinner, she eats soup or salad. She eats fruit as a snack. She doesn't drink coffee, but she loves tea with mint.",
       questions:[
@@ -2078,15 +2105,15 @@ const UNITS = [
     summary:"Weekend activities, hobbies, and 'can' for ability.",
     core:{
       vocab:[
-        {en:'weekend',ar:'نهاية الأسبوع',ex:'I rest on the weekend.'},
-        {en:'visit',ar:'يزور',ex:'We visit grandma.'},
-        {en:'park',ar:'حديقة',ex:'We go to the park.'},
-        {en:'play',ar:'يلعب',ex:'Children play games.'},
-        {en:'ride',ar:'يركب',ex:'I can ride a bike.'},
-        {en:'swim',ar:'يسبح',ex:'She swims very well.'},
-        {en:'cook',ar:'يطبخ',ex:'My mother cooks dinner.'},
-        {en:'read',ar:'يقرأ',ex:'I read one book a week.'}
-      ,{en:'cycle',ar:'يركب الدراجة',ex:'Cycle: يركب الدراجة.'},{en:'jump',ar:'يقفز',ex:'Jump: يقفز.'},{en:'run',ar:'يجري',ex:'Run: يجري.'},{en:'climb',ar:'يتسلق',ex:'Climb: يتسلق.'},{en:'build',ar:'يبني',ex:'Build: يبني.'},{en:'collect',ar:'يجمع',ex:'Collect: يجمع.'},{en:'listen',ar:'يستمع',ex:'Listen: يستمع.'},{en:'watch',ar:'يشاهد',ex:'Watch: يشاهد.'}],
+        {en:'weekend',emoji:'🎉',ar:'نهاية الأسبوع',ex:'I rest on the weekend.'},
+        {en:'visit',emoji:'🚶‍♀️',ar:'يزور',ex:'We visit grandma.'},
+        {en:'park',emoji:'🌳',ar:'حديقة',ex:'We go to the park.'},
+        {en:'play',emoji:'🎲',ar:'يلعب',ex:'Children play games.'},
+        {en:'ride',emoji:'🚴',ar:'يركب',ex:'I can ride a bike.'},
+        {en:'swim',emoji:'🏊‍♀️',ar:'يسبح',ex:'She swims very well.'},
+        {en:'cook',emoji:'👩‍🍳',ar:'يطبخ',ex:'My mother cooks dinner.'},
+        {en:'read',emoji:'📖',ar:'يقرأ',ex:'I read one book a week.'}
+      ,{en:'cycle',emoji:'🚴‍♀️',ar:'يركب الدراجة',ex:'Cycle: يركب الدراجة.'},{en:'jump',emoji:'🤸',ar:'يقفز',ex:'Jump: يقفز.'},{en:'run',emoji:'🏃',ar:'يجري',ex:'Run: يجري.'},{en:'climb',emoji:'🧗',ar:'يتسلق',ex:'Climb: يتسلق.'},{en:'build',emoji:'🔨',ar:'يبني',ex:'Build: يبني.'},{en:'collect',emoji:'📦',ar:'يجمع',ex:'Collect: يجمع.'},{en:'listen',emoji:'👂',ar:'يستمع',ex:'Listen: يستمع.'},{en:'watch',emoji:'⌚',ar:'يشاهد',ex:'Watch: يشاهد.'}],
       grammar:{rule:"Can / Can't for Ability",code:"I can swim · She can't cook · Can you ride a bike?",note:"'Can' means 'is able to'. Use 'can' for ability, 'can't' (cannot) for inability. Form questions by putting 'Can' at the start."},
       reading:"On weekends, my family does many things together. My father can drive us anywhere. My mother can cook amazing dishes. My older brother can play football very well. My little sister can draw but she can't ride a bike yet. I can swim and I can read in two languages. On Saturdays, we visit my grandmother. We all help her in the garden.",
       questions:[
@@ -2131,15 +2158,15 @@ const UNITS = [
     summary:"Countries, nationalities, weather, and simple comparisons.",
     core:{
       vocab:[
-        {en:'world',ar:'عالم',ex:'The world is big.'},
-        {en:'weather',ar:'طقس',ex:'The weather is nice today.'},
-        {en:'hot',ar:'حار',ex:'Summer is hot in Taif.'},
-        {en:'cold',ar:'بارد',ex:'Winter can be cold.'},
-        {en:'rain',ar:'مطر',ex:'I love the rain.'},
-        {en:'sun',ar:'شمس',ex:'The sun is bright.'},
-        {en:'travel',ar:'يسافر',ex:'I want to travel to Japan.'},
-        {en:'tourist',ar:'سائح',ex:'Many tourists visit Al-Ula.'}
-      ,{en:'mountain',ar:'جبل',ex:'Mountain: جبل.'},{en:'sea',ar:'بحر',ex:'Sea: بحر.'},{en:'desert',ar:'صحراء',ex:'Desert: صحراء.'},{en:'island',ar:'جزيرة',ex:'Island: جزيرة.'},{en:'snow',ar:'ثلج',ex:'Snow: ثلج.'},{en:'wind',ar:'رياح',ex:'Wind: رياح.'},{en:'cloud',ar:'سحابة',ex:'Cloud: سحابة.'},{en:'storm',ar:'عاصفة',ex:'Storm: عاصفة.'}],
+        {en:'world',emoji:'🌐',ar:'عالم',ex:'The world is big.'},
+        {en:'weather',emoji:'🌤️',ar:'طقس',ex:'The weather is nice today.'},
+        {en:'hot',emoji:'🔥',ar:'حار',ex:'Summer is hot in Taif.'},
+        {en:'cold',emoji:'❄️',ar:'بارد',ex:'Winter can be cold.'},
+        {en:'rain',emoji:'🌧️',ar:'مطر',ex:'I love the rain.'},
+        {en:'sun',emoji:'☀️',ar:'شمس',ex:'The sun is bright.'},
+        {en:'travel',emoji:'✈️',ar:'يسافر',ex:'I want to travel to Japan.'},
+        {en:'tourist',emoji:'🧳',ar:'سائح',ex:'Many tourists visit Al-Ula.'}
+      ,{en:'mountain',emoji:'🏔️',ar:'جبل',ex:'Mountain: جبل.'},{en:'sea',emoji:'🌊',ar:'بحر',ex:'Sea: بحر.'},{en:'desert',emoji:'🏜️',ar:'صحراء',ex:'Desert: صحراء.'},{en:'island',emoji:'🏝️',ar:'جزيرة',ex:'Island: جزيرة.'},{en:'snow',emoji:'❄️',ar:'ثلج',ex:'Snow: ثلج.'},{en:'wind',emoji:'💨',ar:'رياح',ex:'Wind: رياح.'},{en:'cloud',emoji:'☁️',ar:'سحابة',ex:'Cloud: سحابة.'},{en:'storm',emoji:'⛈️',ar:'عاصفة',ex:'Storm: عاصفة.'}],
       grammar:{rule:"Simple Comparisons",code:"hot → hotter · big → bigger · nice → nicer",note:"To compare two things, add -er to short adjectives. For longer words, use 'more': more beautiful, more interesting."},
       reading:"I love learning about different countries. Saudi Arabia is my home. It is a big country. The weather here is usually hot and sunny. In Taif, it is cooler than in other cities because we are in the mountains. In winter, it is cold at night. In Egypt, the weather is similar to Saudi Arabia. But in Japan, the weather is different. They have four clear seasons. London is colder and rainier than Taif most of the year.",
       questions:[
@@ -2363,24 +2390,31 @@ function renderCore(u){
   const c = u.core;
   return `
     <div class="lesson-block">
-      <h4><span class="icon">📚</span>Vocabulary</h4>
+      <h4><span class="icon">📚</span>Vocabulary · المفردات</h4>
       <div class="vocab-grid">
         ${c.vocab.map(v=>`
-          <div class="vocab-item" onclick="speakWord('${v.en}')" title="${v.ex}">
+          <div class="vocab-item vocab-with-img" onclick="speakWord('${v.en}')" title="${v.ex}">
+            <div class="vocab-emoji">${v.emoji||'📘'}</div>
             <b>${v.en}</b>
             <small class="ar">${v.ar}</small>
           </div>
         `).join('')}
       </div>
-      <p style="margin-top:14px;font-size:13px;color:var(--muted)">💡 Click any word to hear its pronunciation.</p>
+      <p style="margin-top:14px;font-size:13px;color:var(--muted)">💡 اضغطي على الكلمة لسماع النطق · Click any word to hear its pronunciation</p>
+      <button class="btn btn-primary" style="margin-top:12px;width:100%;justify-content:center" onclick="startMissingLetter(${u.n})">
+        ✏️ تمرين الحرف الناقص · Missing Letter Challenge
+      </button>
     </div>
     <div class="lesson-block">
-      <h4><span class="icon">📖</span>Grammar Rule</h4>
+      <h4><span class="icon">📖</span>Grammar Rule · القاعدة النحوية</h4>
       <div class="grammar-box">
         <b>${c.grammar.rule}</b>
         <div style="margin:8px 0"><code>${c.grammar.code}</code></div>
         <p style="margin:0;font-size:14px">${c.grammar.note}</p>
       </div>
+      <button class="btn btn-ghost" style="margin-top:12px;width:100%;justify-content:center" onclick="startGrammarDrill(${u.n})">
+        🎯 تدريبات النحو · Grammar Drills (10 أسئلة)
+      </button>
     </div>
     <div class="lesson-block">
       <h4><span class="icon">📄</span>Reading Passage</h4>
@@ -2927,6 +2961,281 @@ function shareLink(){
   } else {
     prompt('انسخي الرابط · Copy this link:', url);
   }
+}
+
+/* ═══════════════════ MISSING LETTER EXERCISE ═══════════════════ */
+let mlState = {unitN:null, idx:0, questions:[], correct:0};
+function startMissingLetter(unitN){
+  const unit = UNITS[unitN-1];
+  // Pick up to 10 words with at least 3 letters
+  const pool = unit.core.vocab.filter(v=>v.en.length>=3 && !v.en.includes(' '));
+  const picks = [...pool].sort(()=>Math.random()-0.5).slice(0,Math.min(10,pool.length));
+  const questions = picks.map(v=>{
+    const word = v.en;
+    // Pick a random letter position (not first, not last for easier reading)
+    const idx = 1 + Math.floor(Math.random() * (word.length-2));
+    const correctLetter = word[idx].toLowerCase();
+    // Generate 3 wrong letters
+    const alphabet = 'abcdefghijklmnopqrstuvwxyz';
+    const wrong = [];
+    while(wrong.length < 3){
+      const l = alphabet[Math.floor(Math.random()*26)];
+      if(l !== correctLetter && !wrong.includes(l)) wrong.push(l);
+    }
+    const opts = [correctLetter, ...wrong].sort(()=>Math.random()-0.5);
+    return {word, blankIdx:idx, correctLetter, opts, emoji:v.emoji||'📘', ar:v.ar};
+  });
+  mlState = {unitN, idx:0, questions, correct:0};
+  renderMissingLetter();
+}
+function renderMissingLetter(){
+  const q = mlState.questions[mlState.idx];
+  const total = mlState.questions.length;
+  const container = document.getElementById('trackContent');
+  const wordHTML = q.word.split('').map((ch,i)=>
+    i===q.blankIdx ? `<span class="ml-blank" id="mlBlank">_</span>` : `<span>${ch}</span>`
+  ).join('');
+  container.innerHTML = `
+    <div class="track-panel active">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <button class="btn btn-ghost" style="height:36px" onclick="renderTrack()">← رجوع</button>
+        <span style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--muted)">${mlState.idx+1} / ${total}</span>
+      </div>
+      <div class="ml-progress">
+        ${mlState.questions.map((_,i)=>`<span class="${i<mlState.idx?'done':i===mlState.idx?'active':''}"></span>`).join('')}
+      </div>
+      <div class="ml-card">
+        <div class="ml-emoji">${q.emoji}</div>
+        <div class="ml-ar">${q.ar}</div>
+        <div class="ml-word">${wordHTML}</div>
+        <p style="color:var(--muted);font-size:13px;margin-top:8px">اختاري الحرف الناقص · Pick the missing letter</p>
+      </div>
+      <div class="ml-opts" id="mlOpts">
+        ${q.opts.map(l=>`<button class="ml-opt" onclick="pickMLLetter('${l}',this)">${l}</button>`).join('')}
+      </div>
+    </div>
+  `;
+}
+function pickMLLetter(letter, btn){
+  const q = mlState.questions[mlState.idx];
+  const opts = document.querySelectorAll('.ml-opt');
+  opts.forEach(o=>o.style.pointerEvents='none');
+  if(letter === q.correctLetter){
+    btn.classList.add('correct');
+    mlState.correct++;
+    document.getElementById('mlBlank').classList.add('filled');
+    document.getElementById('mlBlank').textContent = letter;
+    awardXP(5, `Missing letter · Unit ${mlState.unitN}`);
+    setTimeout(nextMLQ, 900);
+  } else {
+    btn.classList.add('wrong');
+    // show correct
+    opts.forEach(o=>{if(o.textContent.trim()===q.correctLetter){o.classList.add('correct')}});
+    setTimeout(nextMLQ, 1400);
+  }
+}
+function nextMLQ(){
+  if(mlState.idx < mlState.questions.length-1){
+    mlState.idx++;
+    renderMissingLetter();
+  } else {
+    showMLScore();
+  }
+}
+function showMLScore(){
+  const score = mlState.correct;
+  const total = mlState.questions.length;
+  const pct = Math.round(score/total*100);
+  const container = document.getElementById('trackContent');
+  container.innerHTML = `
+    <div class="track-panel active">
+      <div class="ml-score">
+        <div style="font-size:52px;margin-bottom:8px">${pct>=80?'🎉':pct>=60?'🌟':pct>=40?'💪':'📚'}</div>
+        <div class="score-big">${score}<span style="font-size:36px;color:var(--muted-2)">/${total}</span></div>
+        <h4>${pct>=80?'ممتازة! Excellent':pct>=60?'جيد جداً · Well done':pct>=40?'جيد · Keep going':'حاولي مرة أخرى · Try again'}</h4>
+        <p>أجبتِ ${score} من ${total} صحيحة · ${pct}%</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="startMissingLetter(${mlState.unitN})">🔁 إعادة · Try again</button>
+          <button class="btn btn-ghost" onclick="renderTrack()">← رجوع · Back to lesson</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ═══════════════════ GRAMMAR DRILLS ═══════════════════ */
+const GRAMMAR_DRILLS = {
+  1: [ // to be
+    {q:"I ___ a student.",opts:["am","is","are","be"],a:0},
+    {q:"She ___ my teacher.",opts:["am","is","are","be"],a:1},
+    {q:"They ___ my friends.",opts:["am","is","are","be"],a:2},
+    {q:"We ___ in the classroom.",opts:["am","is","are","be"],a:2},
+    {q:"He ___ my brother.",opts:["am","is","are","be"],a:1},
+    {q:"You ___ a nice person.",opts:["am","is","are","be"],a:2},
+    {q:"It ___ my book.",opts:["am","is","are","be"],a:1},
+    {q:"Ms. Manal ___ our teacher.",opts:["am","is","are","be"],a:1},
+    {q:"The students ___ here.",opts:["am","is","are","be"],a:2},
+    {q:"I ___ from Saudi Arabia.",opts:["am","is","are","be"],a:0}
+  ],
+  2: [ // possessive adjectives
+    {q:"This is ___ book. (I)",opts:["my","your","his","her"],a:0},
+    {q:"That is ___ pen. (she)",opts:["my","your","his","her"],a:3},
+    {q:"Ahmed loves ___ family. (he)",opts:["my","your","his","her"],a:2},
+    {q:"This is ___ classroom. (we)",opts:["my","our","your","their"],a:1},
+    {q:"The cat likes ___ food. (it)",opts:["his","her","its","their"],a:2},
+    {q:"The girls love ___ school. (they)",opts:["our","your","their","his"],a:2},
+    {q:"What is ___ name? (you)",opts:["my","your","his","her"],a:1},
+    {q:"Fatima is 13. ___ sister is 10.",opts:["His","Her","My","Their"],a:1},
+    {q:"Khalid and Omar — ___ school is new.",opts:["Their","His","Her","Our"],a:0},
+    {q:"I love ___ mother and father. (I)",opts:["my","your","his","our"],a:0}
+  ],
+  3: [ // present simple
+    {q:"I ___ up at 6 am.",opts:["wake","wakes","waking","woke"],a:0},
+    {q:"She ___ breakfast every day.",opts:["eat","eats","eating","ate"],a:1},
+    {q:"He ___ to school at 7.",opts:["go","goes","going","went"],a:1},
+    {q:"We ___ English on Mondays.",opts:["study","studies","studying","studied"],a:0},
+    {q:"They ___ TV in the evening.",opts:["watch","watches","watching","watched"],a:0},
+    {q:"My teacher ___ us new words.",opts:["teach","teaches","teaching","taught"],a:1},
+    {q:"The sun ___ in the east.",opts:["rise","rises","rising","rose"],a:1},
+    {q:"Noor ___ her homework daily.",opts:["do","does","doing","did"],a:1},
+    {q:"I usually ___ at 10 pm.",opts:["sleep","sleeps","sleeping","slept"],a:0},
+    {q:"The bus ___ at 7:30.",opts:["leave","leaves","leaving","left"],a:1}
+  ],
+  4: [ // like/love + -ing
+    {q:"I like ___ books.",opts:["read","reads","reading","to reads"],a:2},
+    {q:"She loves ___ pictures.",opts:["draw","draws","drawing","drew"],a:2},
+    {q:"We ___ swimming.",opts:["like","likes","liking","liked"],a:0},
+    {q:"He ___ football.",opts:["like","likes","liking","liked"],a:1},
+    {q:"Do you ___ chocolate?",opts:["like","likes","liking","liked"],a:0},
+    {q:"My favorite ___ is blue.",opts:["color","colour","colors","coloring"],a:0},
+    {q:"I don't ___ cold weather.",opts:["like","likes","liking","liked"],a:0},
+    {q:"She loves ___ music.",opts:["listen","listens","listening","to listening"],a:2},
+    {q:"They like ___ games.",opts:["play","plays","playing","played"],a:2},
+    {q:"What ___ you like?",opts:["do","does","is","are"],a:0}
+  ],
+  5: [ // prepositions of place
+    {q:"The book is ___ the table.",opts:["in","on","under","between"],a:1},
+    {q:"The cat is ___ the chair. (below)",opts:["in","on","under","next to"],a:2},
+    {q:"The pen is ___ the box. (inside)",opts:["in","on","under","between"],a:0},
+    {q:"My room is ___ the kitchen. (beside)",opts:["in","on","under","next to"],a:3},
+    {q:"The clock is ___ the wall.",opts:["in","on","under","between"],a:1},
+    {q:"Fatima sits ___ Noor and Jana.",opts:["in","on","behind","between"],a:3},
+    {q:"The car is ___ the house.",opts:["in front of","on","under","between"],a:0},
+    {q:"The food is ___ the fridge.",opts:["in","on","under","between"],a:0},
+    {q:"The flowers are ___ the vase.",opts:["in","on","under","between"],a:0},
+    {q:"The bag is ___ the desk. (below)",opts:["in","on","under","between"],a:2}
+  ],
+  6: [ // countable/uncountable
+    {q:"How ___ apples do you have?",opts:["much","many","any","some"],a:1},
+    {q:"How ___ water is there?",opts:["much","many","any","some"],a:0},
+    {q:"I don't eat ___ meat.",opts:["much","many","any","some"],a:0},
+    {q:"There are ___ books on the shelf.",opts:["much","many","a","an"],a:1},
+    {q:"Would you like ___ tea?",opts:["any","some","many","much"],a:1},
+    {q:"I have ___ milk left.",opts:["little","few","many","any"],a:0},
+    {q:"She has ___ friends at school.",opts:["little","few","much","any"],a:1},
+    {q:"There is ___ rice on the plate.",opts:["many","a few","some","any"],a:2},
+    {q:"We don't have ___ bread.",opts:["much","many","a","an"],a:0},
+    {q:"Please give me ___ sugar.",opts:["a few","some","many","a"],a:1}
+  ],
+  7: [ // can/can't
+    {q:"I ___ swim very well.",opts:["can","cans","can't","must"],a:0},
+    {q:"She ___ ride a bike.",opts:["can","cans","canning","cant"],a:0},
+    {q:"They ___ speak English and Arabic.",opts:["can","cans","is","are"],a:0},
+    {q:"He ___ cook (negative).",opts:["can","can't","cans","don't can"],a:1},
+    {q:"___ you play the piano?",opts:["Can","Cans","Is","Are"],a:0},
+    {q:"My sister ___ draw well.",opts:["can","cans","canning","is can"],a:0},
+    {q:"We ___ run fast when we're tired.",opts:["can","cant","can't","aren't"],a:2},
+    {q:"The baby ___ walk yet.",opts:["can","can't","cans","doesn't can"],a:1},
+    {q:"Yes, I ___. (ability answer)",opts:["can","cans","do","am"],a:0},
+    {q:"Birds ___ fly.",opts:["can","cans","is","are"],a:0}
+  ],
+  8: [ // comparatives
+    {q:"Summer is ___ than winter. (hot)",opts:["hot","hotter","hottest","more hot"],a:1},
+    {q:"Riyadh is ___ than Taif. (big)",opts:["big","bigger","biggest","more big"],a:1},
+    {q:"English is ___ than math for me. (interesting)",opts:["interest","interesting","more interesting","most interesting"],a:2},
+    {q:"The desert is ___ than the mountains. (hot)",opts:["hot","hotter","hottest","more hot"],a:1},
+    {q:"My brother is ___ than me. (tall)",opts:["tall","taller","tallest","more tall"],a:1},
+    {q:"London is ___ than Dubai. (cold)",opts:["cold","colder","coldest","more cold"],a:1},
+    {q:"This book is ___ than that one. (good)",opts:["good","gooder","better","more good"],a:2},
+    {q:"Flowers are ___ than stones. (beautiful)",opts:["beautiful","more beautiful","most beautiful","beautifuler"],a:1},
+    {q:"The red car is ___ than the blue one. (fast)",opts:["fast","faster","fastest","more fast"],a:1},
+    {q:"My phone is ___ than yours. (new)",opts:["new","newer","newest","more new"],a:1}
+  ]
+};
+let gdState = {unitN:null, idx:0, correct:0, answers:[]};
+function startGrammarDrill(unitN){
+  const drills = GRAMMAR_DRILLS[unitN] || [];
+  if(drills.length===0){alert('No drills for this unit yet');return;}
+  gdState = {unitN, idx:0, correct:0, answers:new Array(drills.length).fill(-1), drills};
+  renderGrammarDrill();
+}
+function renderGrammarDrill(){
+  const d = gdState.drills[gdState.idx];
+  const total = gdState.drills.length;
+  const container = document.getElementById('trackContent');
+  container.innerHTML = `
+    <div class="track-panel active">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <button class="btn btn-ghost" style="height:36px" onclick="renderTrack()">← رجوع</button>
+        <span style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--muted)">Grammar · ${gdState.idx+1}/${total}</span>
+      </div>
+      <div class="ml-progress">
+        ${gdState.drills.map((_,i)=>`<span class="${i<gdState.idx?'done':i===gdState.idx?'active':''}"></span>`).join('')}
+      </div>
+      <div class="lesson-block" style="margin-top:16px">
+        <h4 style="color:var(--purple-deep);font-family:'Fraunces',serif"><span class="icon">🎯</span>Grammar Challenge</h4>
+        <div class="quiz-question" style="border:none;padding:0;margin-bottom:0">
+          <div class="q-text" style="font-size:19px;font-weight:600;margin-bottom:16px;line-height:1.5;color:var(--ink)">${d.q}</div>
+          <div class="quiz-options">
+            ${d.opts.map((o,i)=>`<div class="quiz-option" onclick="pickGrammar(${i},${d.a},this)"><span class="opt-letter">${String.fromCharCode(65+i)}</span><span>${o}</span></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+function pickGrammar(picked, correct, el){
+  if(el.closest('.quiz-question').dataset.done) return;
+  el.closest('.quiz-question').dataset.done='1';
+  const opts = el.parentElement.querySelectorAll('.quiz-option');
+  opts.forEach((o,j)=>{
+    if(j===correct) o.classList.add('correct');
+    else if(j===picked) o.classList.add('wrong');
+    o.style.pointerEvents='none';
+  });
+  if(picked===correct){
+    gdState.correct++;
+    awardXP(10, `Grammar · Unit ${gdState.unitN}`);
+  }
+  gdState.answers[gdState.idx] = picked;
+  setTimeout(()=>{
+    if(gdState.idx < gdState.drills.length-1){
+      gdState.idx++;
+      renderGrammarDrill();
+    } else {
+      showGDScore();
+    }
+  }, 1100);
+}
+function showGDScore(){
+  const score = gdState.correct;
+  const total = gdState.drills.length;
+  const pct = Math.round(score/total*100);
+  const container = document.getElementById('trackContent');
+  container.innerHTML = `
+    <div class="track-panel active">
+      <div class="ml-score">
+        <div style="font-size:52px;margin-bottom:8px">${pct>=80?'🏆':pct>=60?'⭐':pct>=40?'👍':'📖'}</div>
+        <div class="score-big">${score}<span style="font-size:36px;color:var(--muted-2)">/${total}</span></div>
+        <h4>${pct>=80?'بطلة النحو! Grammar Champion':pct>=60?'أحسنتِ · Great job':pct>=40?'جيد · Nice try':'راجعي القاعدة · Review the rule'}</h4>
+        <p>${pct}% صحيحة · ${pct}% correct</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="startGrammarDrill(${gdState.unitN})">🔁 إعادة · Try again</button>
+          <button class="btn btn-ghost" onclick="renderTrack()">← رجوع · Back</button>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 /* ═══════════════════ ASSESSMENT (Pre/Post) ═══════════════════ */
