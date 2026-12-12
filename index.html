@@ -1151,6 +1151,7 @@ footer::before{
   <div class="nav-links">
     <a href="#units-section" class="active">Units</a>
     <a href="#leaderboard">Geeks</a>
+    <a href="#" onclick="event.preventDefault();openMyCertificates()" style="color:var(--purple-deep);font-weight:600">🏅 Certificates</a>
     <a href="#games-section">Games</a>
     <a href="#translator">Translator</a>
     <a href="#parents">Family</a>
@@ -3090,12 +3091,33 @@ function getXP(){return parseInt(localStorage.getItem('ll_xp')||'0',10)}
 function awardXP(amount, reason){
   const current = getXP();
   const now = current + amount;
+  const oldTitle = getStudentTitle(current);
+  const newTitle = getStudentTitle(now);
   localStorage.setItem('ll_xp', String(now));
   const log = JSON.parse(localStorage.getItem('ll_xp_log')||'[]');
   log.push({amount, reason, at:new Date().toISOString()});
   localStorage.setItem('ll_xp_log', JSON.stringify(log.slice(-50)));
   showXPToast(amount, reason);
   updateLeaderboardLive();
+  // Title promotion!
+  if(newTitle.en !== oldTitle.en){
+    setTimeout(()=>showTitlePromotion(newTitle), 1500);
+  }
+}
+function showTitlePromotion(title){
+  const d = document.createElement('div');
+  d.style.cssText = `position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.5);z-index:300;background:linear-gradient(135deg,${title.color},${title.color}DD);color:white;padding:36px 44px;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,0.3);text-align:center;opacity:0;transition:all .5s cubic-bezier(.34,1.56,.64,1);max-width:380px`;
+  d.innerHTML = `
+    <div style="font-size:72px;margin-bottom:10px;animation:bounce 1s infinite">${title.emoji}</div>
+    <div style="font-size:12px;letter-spacing:0.15em;opacity:0.9;margin-bottom:6px">🎉 ترقيّة جديدة · PROMOTION!</div>
+    <div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:38px;line-height:1.1;margin-bottom:6px">${title.ar}</div>
+    <div style="font-size:15px;opacity:0.9;margin-bottom:16px">${title.en}</div>
+    <button onclick="this.closest('div').remove();openMyCertificates()" style="padding:10px 20px;background:white;color:${title.color};border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;letter-spacing:-0.01em">🏅 اطبعي شهادتكِ</button>
+    <button onclick="this.closest('div').remove()" style="margin-right:8px;padding:10px 16px;background:rgba(255,255,255,0.2);color:white;border:none;border-radius:10px;cursor:pointer;font-size:13px">إغلاق</button>
+  `;
+  document.body.appendChild(d);
+  requestAnimationFrame(()=>{d.style.opacity='1';d.style.transform='translate(-50%,-50%) scale(1)'});
+  setTimeout(()=>{if(d.parentNode){d.style.opacity='0';setTimeout(()=>d.remove(),500)}},8000);
 }
 function showXPToast(amount, reason){
   let toast = document.getElementById('xpToast');
@@ -3130,6 +3152,282 @@ function updateLeaderboardLive(){
     firstSpot.querySelector('.podium-bar').classList.remove('empty');
     firstSpot.querySelector('.podium-bar').style.background = 'linear-gradient(180deg,#F4B942,#E09810)';
   }
+}
+
+/* ═══════════════════ TITLES & BADGES SYSTEM ═══════════════════ */
+const TITLE_TIERS = [
+  {min:0,    ar:'مبتدئة',       en:'Beginner',        emoji:'🌱', color:'#9A9AAD'},
+  {min:100,  ar:'مجتهدة',       en:'Dedicated Learner',emoji:'📚', color:'#4FB3F0'},
+  {min:300,  ar:'متميزة',       en:'Rising Star',     emoji:'⭐', color:'#20B585'},
+  {min:600,  ar:'نجمة الفصل',   en:'Class Star',      emoji:'✨', color:'#F4B942'},
+  {min:1000, ar:'ملكة اللغة',   en:'Language Queen',  emoji:'👑', color:'#F06AA6'},
+  {min:2000, ar:'أسطورة ليجو',  en:'Lingo Legend',    emoji:'🏆', color:'#7C5CE8'}
+];
+function getStudentTitle(xp){
+  xp = xp || getXP();
+  let title = TITLE_TIERS[0];
+  for(const t of TITLE_TIERS) if(xp >= t.min) title = t;
+  // Next title
+  const nextIdx = TITLE_TIERS.indexOf(title) + 1;
+  const next = nextIdx < TITLE_TIERS.length ? TITLE_TIERS[nextIdx] : null;
+  return {...title, next, xpToNext: next ? next.min - xp : 0};
+}
+function getStudentBadges(){
+  const badges = [];
+  const xp = getXP();
+  const pre = JSON.parse(localStorage.getItem('ll_pre_result')||'null');
+  const post = JSON.parse(localStorage.getItem('ll_post_result')||'null');
+  const progress = state.progress || {};
+  const unitsDone = Object.values(progress).filter(p=>p.completed).length;
+  const perfectUnits = Object.entries(progress).filter(([n,p])=>p.completed && p.correct === UNITS[+n-1].core.questions.length).length;
+  if(pre) badges.push({ar:'بدأت الرحلة',en:'Journey Started',emoji:'🚀',desc:'أنهت الاختبار القبلي'});
+  if(post) badges.push({ar:'أنهت الفصل',en:'Semester Complete',emoji:'🎓',desc:'أنهت الاختبار البعدي'});
+  if(pre && post && (post.score - pre.score) >= 4) badges.push({ar:'تحسّن ممتاز',en:'Growth Star',emoji:'📈',desc:'تحسّن بـ 20%+ بين القبلي والبعدي'});
+  if(unitsDone >= 1) badges.push({ar:'بطلة الوحدة',en:'Unit Hero',emoji:'🏛️',desc:`أنهت ${unitsDone} وحدة`});
+  if(unitsDone >= 4) badges.push({ar:'نصف الفصل',en:'Halfway Hero',emoji:'🎯',desc:'أنهت نصف الوحدات'});
+  if(unitsDone === 8) badges.push({ar:'الفصل كامل',en:'Full Semester',emoji:'📘',desc:'أنهت كل الوحدات الثماني'});
+  if(perfectUnits >= 1) badges.push({ar:'إجابة مثالية',en:'Perfect Score',emoji:'💯',desc:`${perfectUnits} وحدة بنتيجة كاملة`});
+  if(xp >= 500) badges.push({ar:'متحمسة',en:'XP Enthusiast',emoji:'⚡',desc:'جمعت 500 XP+'});
+  if(xp >= 1000) badges.push({ar:'بطلة النقاط',en:'XP Champion',emoji:'💎',desc:'جمعت 1000 XP+'});
+  return badges;
+}
+
+/* ═══════════════════ MY CERTIFICATES ═══════════════════ */
+function openMyCertificates(){
+  const box = document.getElementById('modalBox');
+  const title = getStudentTitle();
+  const badges = getStudentBadges();
+  const xp = getXP();
+  const pre = JSON.parse(localStorage.getItem('ll_pre_result')||'null');
+  const post = JSON.parse(localStorage.getItem('ll_post_result')||'null');
+  const unitsDone = Object.values(state.progress||{}).filter(p=>p.completed).length;
+  const name = state.student || localStorage.getItem('ll_student') || '';
+  if(!name){
+    box.innerHTML = `
+      <div class="modal-header" style="background:linear-gradient(135deg,#30224F,#5B3FD1)">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="tag">CERTIFICATES</div>
+        <h2>شهاداتي · My Certificates</h2>
+      </div>
+      <div style="padding:40px 30px;text-align:center">
+        <div style="font-size:52px;margin-bottom:14px">🎓</div>
+        <h3 style="font-size:19px;margin-bottom:8px">سجّلي دخولكِ أولاً · Sign in first</h3>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:20px">اختاري "I'm a student" وأدخلي اسمكِ لعرض شهاداتكِ.</p>
+        <button class="btn btn-primary" onclick="closeModal();scrollToDoors()">ابدئي من هنا →</button>
+      </div>`;
+    document.getElementById('modalOverlay').classList.add('show');
+    document.body.style.overflow='hidden';
+    return;
+  }
+  box.innerHTML = `
+    <div class="modal-header" style="background:linear-gradient(135deg,${title.color},${title.color}DD)">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="tag">MY ACHIEVEMENTS · إنجازاتي</div>
+      <h2 style="margin-bottom:6px">${title.emoji} ${name}</h2>
+      <div class="ar-sub" style="opacity:.92;font-size:15px">
+        <b style="font-size:17px">${title.ar}</b> · ${title.en}
+        ${title.next?`<br><span style="font-size:12px;opacity:0.8">المرحلة التالية: ${title.next.emoji} ${title.next.ar} (${title.xpToNext} XP متبقية)</span>`:''}
+      </div>
+    </div>
+    <div style="padding:26px 28px;background:var(--surface-2)">
+
+      <!-- Current title card -->
+      <div style="background:linear-gradient(135deg,${title.color}15,${title.color}08);border:2px solid ${title.color}40;border-radius:14px;padding:20px;margin-bottom:22px;text-align:center">
+        <div style="font-size:52px;margin-bottom:8px">${title.emoji}</div>
+        <div style="font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase">اللقب الحالي · Current Title</div>
+        <div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:30px;color:${title.color};margin:6px 0">${title.ar}</div>
+        <div style="font-size:14px;color:var(--muted)">${xp.toLocaleString()} XP · ${unitsDone}/8 وحدات</div>
+      </div>
+
+      <!-- Badges earned -->
+      <h3 style="font-size:15px;font-weight:600;margin-bottom:12px;direction:rtl;text-align:right">شاراتي · My Badges (${badges.length})</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:24px">
+        ${badges.length === 0 ? '<p style="color:var(--muted);font-size:13px;grid-column:1/-1;text-align:center;padding:20px">أنجزي وحدات واختبارات لكسب شاراتكِ الأولى</p>' :
+          badges.map(b=>`
+            <div style="background:white;border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;box-shadow:var(--shadow-xs)">
+              <div style="font-size:32px;margin-bottom:6px">${b.emoji}</div>
+              <div style="font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-0.01em">${b.ar}</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4;direction:rtl">${b.desc}</div>
+            </div>
+          `).join('')
+        }
+      </div>
+
+      <!-- Available certificates -->
+      <h3 style="font-size:15px;font-weight:600;margin-bottom:12px;direction:rtl;text-align:right">الشهادات المتاحة · Available Certificates</h3>
+      <div style="display:grid;gap:10px">
+        <button class="t-action" onclick="printCertificate('title')">
+          <div class="t-ico" style="background:${title.color}20;color:${title.color};font-size:22px">🎖️</div>
+          <div class="t-info">
+            <b>شهادة اللقب — ${title.ar}</b>
+            <span>${title.en} Title Certificate · جاهزة الآن</span>
+          </div>
+        </button>
+
+        <button class="t-action" onclick="printCertificate('units')" ${unitsDone===0?'disabled style="opacity:.4;cursor:not-allowed"':''}>
+          <div class="t-ico" style="background:#D1F5E8;color:#0F5940;font-size:22px">📘</div>
+          <div class="t-info">
+            <b>شهادة إنجاز الوحدات</b>
+            <span>${unitsDone>0?`${unitsDone} وحدة منجزة · Units Completion`:'لم تنجزي أي وحدة بعد'}</span>
+          </div>
+        </button>
+
+        <button class="t-action" onclick="printCertificate('growth')" ${!(pre&&post)?'disabled style="opacity:.4;cursor:not-allowed"':''}>
+          <div class="t-ico" style="background:#D4EBFA;color:#1F4E73;font-size:22px">📈</div>
+          <div class="t-info">
+            <b>شهادة قياس الأثر</b>
+            <span>${pre&&post?`+${post.score-pre.score} نقطة تحسّن · Growth Certificate`:'يلزم إنهاء الاختبار القبلي والبعدي'}</span>
+          </div>
+        </button>
+      </div>
+
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+
+function printCertificate(type){
+  const name = state.student || localStorage.getItem('ll_student') || 'Student';
+  const classroom = localStorage.getItem('ll_classroom') || '—';
+  const title = getStudentTitle();
+  const xp = getXP();
+  const pre = JSON.parse(localStorage.getItem('ll_pre_result')||'null');
+  const post = JSON.parse(localStorage.getItem('ll_post_result')||'null');
+  const unitsDone = Object.values(state.progress||{}).filter(p=>p.completed).length;
+  const badges = getStudentBadges();
+  const date = new Date().toLocaleDateString('ar-SA-u-ca-gregory',{year:'numeric',month:'long',day:'numeric'});
+  const dateEn = new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});
+
+  let certTitleAr, certTitleEn, bodyAr, bodyEn, mainColor, mainEmoji;
+
+  if(type==='title'){
+    certTitleAr = 'شهادة اللقب';
+    certTitleEn = 'Title Certificate';
+    mainColor = title.color;
+    mainEmoji = title.emoji;
+    bodyAr = `تمنح هذه الشهادة تقديراً لجهدها وتميزها في منصة Lingo Lane، وقد استحقت لقب <b>${title.ar}</b> بعد جمع <b>${xp.toLocaleString()}</b> نقطة من التعلم النشط.`;
+    bodyEn = `This certificate is awarded in recognition of her dedication and excellence on Lingo Lane, earning the title of <b>${title.en}</b> with <b>${xp.toLocaleString()} XP</b>.`;
+  } else if(type==='units'){
+    certTitleAr = 'شهادة إنجاز الوحدات';
+    certTitleEn = 'Units Completion Certificate';
+    mainColor = '#20B585';
+    mainEmoji = '📘';
+    bodyAr = `تمنح هذه الشهادة تقديراً لإنجازها <b>${unitsDone}</b> من أصل <b>8</b> وحدات دراسية في منهج Super Goal 1، مع التزامها وجديتها في التعلم.`;
+    bodyEn = `This certificate is awarded for completing <b>${unitsDone}</b> out of <b>8</b> units of the Super Goal 1 curriculum with dedication and commitment.`;
+  } else { // growth
+    const delta = post ? post.score - pre.score : 0;
+    const pct = pre ? Math.round((post.score-pre.score)/pre.total*100) : 0;
+    certTitleAr = 'شهادة قياس الأثر';
+    certTitleEn = 'Growth Certificate';
+    mainColor = '#4FB3F0';
+    mainEmoji = '📈';
+    bodyAr = `تمنح هذه الشهادة تقديراً لتحسّنها الملموس في اللغة الإنجليزية، حيث ارتفعت نتيجتها من <b>${pre.score}/${pre.total}</b> في الاختبار القبلي إلى <b>${post.score}/${post.total}</b> في الاختبار البعدي، بنسبة نمو <b>${pct>=0?'+':''}${pct}%</b>.`;
+    bodyEn = `This certificate recognizes measurable growth: from <b>${pre.score}/${pre.total}</b> on the pre-test to <b>${post.score}/${post.total}</b> on the post-test — a growth of <b>${pct>=0?'+':''}${pct}%</b>.`;
+  }
+
+  const w = window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Certificate · ${name}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @page{size:A4 landscape;margin:0}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Geist','Noto Kufi Arabic',sans-serif;background:#f0f0f0;padding:0}
+    .cert{
+      width:297mm;height:210mm;background:white;position:relative;
+      padding:20mm 25mm;overflow:hidden;
+      background:
+        radial-gradient(ellipse at top right,${mainColor}15 0%,transparent 60%),
+        radial-gradient(ellipse at bottom left,${mainColor}10 0%,transparent 60%),
+        linear-gradient(180deg,#fff 0%,#fafafa 100%);
+      border:12px solid ${mainColor};
+      outline:2px solid ${mainColor};outline-offset:-20px;
+    }
+    .corner{position:absolute;width:80px;height:80px;border:3px solid ${mainColor}}
+    .c1{top:30px;left:30px;border-right:none;border-bottom:none}
+    .c2{top:30px;right:30px;border-left:none;border-bottom:none}
+    .c3{bottom:30px;left:30px;border-right:none;border-top:none}
+    .c4{bottom:30px;right:30px;border-left:none;border-top:none}
+    .header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;position:relative;z-index:2}
+    .school-info{text-align:right;direction:rtl}
+    .school-name{font-family:'Noto Kufi Arabic';font-size:16px;font-weight:700;color:#30224F}
+    .school-en{font-size:11px;color:#71717A;margin-top:2px}
+    .brand{font-family:'Instrument Serif',serif;font-size:32px;color:${mainColor};font-style:italic;letter-spacing:-0.02em}
+    .brand span{color:#30224F;font-style:normal;font-family:'Geist';font-weight:700}
+    .body{text-align:center;position:relative;z-index:2;margin-top:10px}
+    .big-emoji{font-size:72px;margin-bottom:8px;line-height:1}
+    .cert-title{font-family:'Instrument Serif',serif;font-size:44px;color:${mainColor};font-style:italic;margin-bottom:4px;letter-spacing:-0.02em}
+    .cert-subtitle{font-size:14px;color:#71717A;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:25px;font-family:'Geist Mono',monospace}
+    .awarded-to{font-size:13px;color:#71717A;margin-bottom:8px;font-family:'Noto Kufi Arabic';direction:rtl}
+    .student-name{font-family:'Instrument Serif',serif;font-size:56px;color:#30224F;font-style:italic;letter-spacing:-0.02em;margin-bottom:6px;line-height:1.1}
+    .student-class{font-size:13px;color:${mainColor};font-weight:600;margin-bottom:18px;direction:rtl;font-family:'Noto Kufi Arabic'}
+    .body-ar{font-family:'Noto Kufi Arabic';font-size:14.5px;line-height:1.9;color:#1a1a1a;max-width:200mm;margin:0 auto 10px;direction:rtl}
+    .body-en{font-size:13px;line-height:1.7;color:#71717A;max-width:200mm;margin:0 auto;font-style:italic}
+    .stats{display:flex;justify-content:center;gap:40px;margin:22px 0 10px}
+    .stat{text-align:center}
+    .stat b{display:block;font-family:'Instrument Serif',serif;font-style:italic;font-size:30px;color:${mainColor};line-height:1}
+    .stat span{display:block;font-size:11px;color:#71717A;margin-top:4px;letter-spacing:0.05em;font-family:'Geist Mono',monospace}
+    .footer{position:absolute;bottom:40px;left:50px;right:50px;display:flex;justify-content:space-between;align-items:flex-end;z-index:2}
+    .sig{text-align:center;min-width:180px}
+    .sig .line{border-top:1.5px solid #30224F;margin-bottom:6px;padding-top:4px}
+    .sig .name{font-size:13px;font-weight:700;color:#30224F;direction:rtl;font-family:'Noto Kufi Arabic'}
+    .sig .role{font-size:10.5px;color:#71717A;margin-top:2px;direction:rtl;font-family:'Noto Kufi Arabic'}
+    .date-seal{text-align:center}
+    .date-seal .seal{
+      width:70px;height:70px;border-radius:50%;border:3px solid ${mainColor};
+      display:grid;place-items:center;font-size:30px;margin:0 auto 6px;
+      background:white;color:${mainColor};
+    }
+    .date-seal .date{font-size:11px;color:#71717A;font-family:'Geist Mono',monospace;direction:rtl}
+    .signature{font-family:'Instrument Serif',serif;font-style:italic;color:${mainColor};font-size:14px;letter-spacing:-0.01em}
+  </style></head><body>
+    <div class="cert">
+      <div class="corner c1"></div><div class="corner c2"></div>
+      <div class="corner c3"></div><div class="corner c4"></div>
+      <div class="header">
+        <div class="brand">Lingo <span>Lane</span></div>
+        <div class="school-info">
+          <div class="school-name">المتوسطة الأربعون بالطائف</div>
+          <div class="school-en">Al-Arba'een Intermediate · Taif</div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="big-emoji">${mainEmoji}</div>
+        <div class="cert-title">${certTitleAr}</div>
+        <div class="cert-subtitle">${certTitleEn}</div>
+        <div class="awarded-to">تُمنح هذه الشهادة إلى · Awarded to</div>
+        <div class="student-name">${name}</div>
+        <div class="student-class">${classroom!=='—'?'أول متوسط '+classroom:'Super Goal 1'} · 1st Intermediate</div>
+        <div class="body-ar">${bodyAr}</div>
+        <div class="body-en">${bodyEn}</div>
+        <div class="stats">
+          <div class="stat"><b>${xp.toLocaleString()}</b><span>Total XP</span></div>
+          <div class="stat"><b>${unitsDone}/8</b><span>Units</span></div>
+          <div class="stat"><b>${badges.length}</b><span>Badges</span></div>
+        </div>
+      </div>
+      <div class="footer">
+        <div class="sig">
+          <div class="signature">Manal Al-Thubaiti</div>
+          <div class="line"></div>
+          <div class="name">أ. منال الثبيتي</div>
+          <div class="role">معلمة اللغة الإنجليزية · English Teacher</div>
+        </div>
+        <div class="date-seal">
+          <div class="seal">${mainEmoji}</div>
+          <div class="date">${dateEn}</div>
+        </div>
+        <div class="sig">
+          <div class="signature">Abeer Al-Sufyani</div>
+          <div class="line"></div>
+          <div class="name">أ. عبير السفياني</div>
+          <div class="role">المديرة · Principal</div>
+        </div>
+      </div>
+    </div>
+    <script>setTimeout(()=>window.print(),600)<\/script>
+  </body></html>`);
+  w.document.close();
 }
 
 /* ═══════════════════ PDF REPORT ═══════════════════ */
