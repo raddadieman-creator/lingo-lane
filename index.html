@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
 :root{
   /* Premium palette with youthful energy — Geist typography + refined colors */
@@ -2214,6 +2215,9 @@ function checkAnswer(unitN,qIdx,picked,correct,el){
     awardXP(10, `Unit ${unitN} question`);
   }
   saveProgress();
+  // Sync progress to Supabase
+  const p = state.progress[unitN];
+  sbSaveProgress(unitN, p.correct, p.total, !!p.completed);
   // Show final result + unit completion XP
   const total = UNITS[unitN-1].core.questions.length;
   const doneCount = document.querySelectorAll(`#quiz-${unitN} .quiz-question[data-done="1"]`).length;
@@ -2556,6 +2560,14 @@ function openTeacher(){
           </div>
         </button>
 
+        <button class="t-action" onclick="openClassReport()">
+          <div class="t-ico" style="background:#FFE8A3;color:#78520A">📊</div>
+          <div class="t-info">
+            <b>تقرير نتائج الفصل</b>
+            <span>Class results & Impact Report</span>
+          </div>
+        </button>
+
         <button class="t-action" onclick="downloadMyReport()">
           <div class="t-ico" style="background:#D4EBFA;color:#1F4E73">📄</div>
           <div class="t-info">
@@ -2656,6 +2668,108 @@ function resetAllProgress(){
   Object.keys(localStorage).filter(k=>k.startsWith('ll_teacher_pwd_')).forEach(k=>localStorage.removeItem(k));
   alert('✓ تم مسح البيانات');
   location.reload();
+}
+
+async function openClassReport(){
+  const box = document.getElementById('modalBox');
+  box.innerHTML = `
+    <div class="modal-header" style="background:linear-gradient(135deg,#30224F,#5B3FD1)">
+      <button class="modal-close" onclick="openTeacher()">✕</button>
+      <div class="tag">تقرير الفصل · CLASS REPORT</div>
+      <h2>نتائج الطالبات</h2>
+      <div class="ar-sub">Live data from Supabase</div>
+    </div>
+    <div style="padding:24px 28px;background:var(--surface-2);text-align:center">
+      <div style="padding:30px"><div style="font-size:36px;margin-bottom:10px">⏳</div><p style="color:var(--muted)">جاري تحميل البيانات...</p></div>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('show');
+  document.body.style.overflow='hidden';
+
+  if(!SB_ENABLED){
+    document.querySelector('#modalBox > div:last-child').innerHTML = `
+      <div style="padding:30px;text-align:center">
+        <div style="font-size:48px;margin-bottom:12px">⚠️</div>
+        <h3>الخادم غير متصل</h3>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;max-width:420px;margin:0 auto">
+          لم يتم الاتصال بـ Supabase. تأكدي من تنفيذ ملف SQL schema في مشروع Supabase الخاص بكِ.
+        </p>
+        <button class="btn btn-ghost" onclick="openTeacher()" style="margin-top:20px">← رجوع</button>
+      </div>`;
+    return;
+  }
+
+  // Fetch data from Supabase
+  const report = await sbFetchImpactReport();
+  const leaderboard = await sbFetchLeaderboard(50);
+
+  const totalStudents = leaderboard.length;
+  const withPre = report.filter(r=>r.pre_score != null).length;
+  const withPost = report.filter(r=>r.post_score != null).length;
+  const avgGrowth = report.filter(r=>r.growth_pct != null).reduce((s,r)=>s+r.growth_pct,0) / (report.filter(r=>r.growth_pct != null).length || 1);
+
+  document.querySelector('#modalBox > div:last-child').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px">
+      <div class="t-stat"><b>${totalStudents}</b><span>طالبة نشطة<br>Active</span></div>
+      <div class="t-stat"><b>${withPre}</b><span>اختبار قبلي<br>Pre-tests</span></div>
+      <div class="t-stat"><b>${withPost}</b><span>اختبار بعدي<br>Post-tests</span></div>
+      <div class="t-stat"><b>${avgGrowth>0?'+':''}${avgGrowth.toFixed(1)}%</b><span>متوسط التحسن<br>Avg Growth</span></div>
+    </div>
+
+    <h3 style="font-size:15px;font-weight:600;margin-bottom:12px;direction:rtl;text-align:right">لوحة الصدارة · Leaderboard</h3>
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;max-height:300px;overflow-y:auto;margin-bottom:22px">
+      ${leaderboard.length === 0 ? '<p style="padding:30px;text-align:center;color:var(--muted);font-size:13px">لا توجد طالبات مسجلات بعد</p>' :
+        leaderboard.slice(0,20).map((s,i)=>`
+          <div style="display:grid;grid-template-columns:40px 1fr 80px 80px;padding:10px 14px;align-items:center;border-bottom:1px solid var(--line);direction:rtl">
+            <span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:18px;color:${i<3?['#F4B942','#9A9AAD','#B88A6E'][i]:'var(--muted)'}">${i+1}</span>
+            <span style="font-size:13.5px;font-weight:500;text-align:right">${s.name}</span>
+            <span style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--muted)">${s.classroom}</span>
+            <span style="font-family:'Geist Mono',monospace;font-size:13px;font-weight:700;color:var(--purple)">${s.xp} XP</span>
+          </div>
+        `).join('')
+      }
+    </div>
+
+    ${withPre > 0 ? `
+      <h3 style="font-size:15px;font-weight:600;margin-bottom:12px;direction:rtl;text-align:right">قياس الأثر · Impact Report</h3>
+      <div style="background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;max-height:280px;overflow-y:auto;margin-bottom:16px">
+        ${report.filter(r=>r.pre_score != null).map(r=>`
+          <div style="padding:12px 16px;border-bottom:1px solid var(--line);direction:rtl">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <span style="font-weight:600;font-size:13.5px">${r.name}</span>
+              <span style="font-size:11px;color:var(--muted);font-family:'Geist Mono',monospace">${r.classroom}</span>
+            </div>
+            <div style="display:flex;gap:16px;font-size:12px;color:var(--muted);direction:ltr;justify-content:flex-start">
+              <span>Pre: <b style="color:var(--ink)">${r.pre_score}/${r.pre_total}</b></span>
+              <span>Post: <b style="color:var(--ink)">${r.post_score != null ? r.post_score+'/'+r.post_total : '—'}</b></span>
+              ${r.growth_pct != null ? `<span>Growth: <b style="color:${r.growth_pct>=0?'var(--accent-mint-deep)':'var(--accent-peach-deep)'}">${r.growth_pct>=0?'+':''}${r.growth_pct}%</b></span>` : ''}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <button class="btn btn-primary" onclick="exportReportCSV(${JSON.stringify(report).replace(/"/g,'&quot;')})" style="width:100%;justify-content:center">📥 تحميل التقرير كـ Excel/CSV</button>
+    ` : ''}
+
+    <div style="margin-top:16px"><button class="btn btn-ghost" onclick="openTeacher()" style="width:100%;justify-content:center">← رجوع للوحة</button></div>
+  `;
+}
+
+function exportReportCSV(report){
+  const rows = [['الاسم','الفصل','القبلي','البعدي','التحسن','النسبة','XP']];
+  report.forEach(r=>{
+    rows.push([r.name, r.classroom,
+      r.pre_score != null ? r.pre_score+'/'+r.pre_total : '',
+      r.post_score != null ? r.post_score+'/'+r.post_total : '',
+      r.growth != null ? r.growth : '',
+      r.growth_pct != null ? r.growth_pct+'%' : '',
+      r.xp || 0
+    ]);
+  });
+  const csv = '﻿' + rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `تقرير_الفصل_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
 }
 
 function shareLink(){
@@ -3039,6 +3153,8 @@ function finishAssess(){
   const total = ASSESSMENT_QUESTIONS.length;
   const result = {score, correct, total, date:new Date().toISOString(), kind:assessState.kind};
   localStorage.setItem('ll_'+assessState.kind+'_result', JSON.stringify(result));
+  // Sync to Supabase
+  sbSaveAssessment(assessState.kind, score, total, correct);
   // Award XP for taking assessment
   awardXP(assessState.kind==='pre'?50:150, assessState.kind+'-test');
   // Show results
@@ -3099,6 +3215,9 @@ function awardXP(amount, reason){
   localStorage.setItem('ll_xp_log', JSON.stringify(log.slice(-50)));
   showXPToast(amount, reason);
   updateLeaderboardLive();
+  // Sync to Supabase in background
+  sbUpdateXP(now);
+  sbLogActivity(reason, amount);
   // Title promotion!
   if(newTitle.en !== oldTitle.en){
     setTimeout(()=>showTitlePromotion(newTitle), 1500);
@@ -3507,6 +3626,127 @@ function downloadMyReport(){
   w.document.close();
 }
 
+/* ═══════════════════ SUPABASE INTEGRATION ═══════════════════ */
+const SUPABASE_URL = 'https://zntpoplwpnhiuugcsbpu.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_gLyESkirdRC1Sl6i11tfRQ_KRdai1W-';
+let SB = null;
+let SB_ENABLED = false;
+
+try {
+  if(window.supabase && SUPABASE_URL && SUPABASE_KEY){
+    SB = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    SB_ENABLED = true;
+    console.log('[Lingo Lane] Supabase connected');
+  }
+} catch(e) {
+  console.warn('[Lingo Lane] Supabase init failed, using localStorage only:', e.message);
+}
+
+// Get or create student row in Supabase, return row id
+async function sbEnsureStudent(name, classroom){
+  if(!SB_ENABLED) return null;
+  try {
+    // Try find existing
+    let { data: existing } = await SB.from('ll_students').select('id, xp').eq('name', name).eq('classroom', classroom).maybeSingle();
+    if(existing){
+      localStorage.setItem('ll_sb_id', existing.id);
+      // Sync local XP if higher
+      const localXP = getXP();
+      if(localXP > (existing.xp || 0)){
+        await SB.from('ll_students').update({xp: localXP, updated_at: new Date().toISOString()}).eq('id', existing.id);
+      } else if((existing.xp || 0) > localXP){
+        localStorage.setItem('ll_xp', String(existing.xp));
+      }
+      return existing.id;
+    }
+    // Create new
+    const { data: created, error } = await SB.from('ll_students').insert({name, classroom, xp: getXP()}).select().single();
+    if(created){
+      localStorage.setItem('ll_sb_id', created.id);
+      return created.id;
+    }
+    if(error) console.warn('[Supabase] create student failed:', error.message);
+  } catch(e){
+    console.warn('[Supabase] ensureStudent error:', e.message);
+  }
+  return null;
+}
+
+// Update XP in Supabase
+async function sbUpdateXP(newTotal){
+  if(!SB_ENABLED) return;
+  const id = localStorage.getItem('ll_sb_id');
+  if(!id) return;
+  try {
+    await SB.from('ll_students').update({xp: newTotal, updated_at: new Date().toISOString(), last_active: new Date().toISOString().slice(0,10)}).eq('id', id);
+  } catch(e){console.warn('[Supabase] updateXP:', e.message)}
+}
+
+// Log activity
+async function sbLogActivity(action, xpDelta, meta){
+  if(!SB_ENABLED) return;
+  const id = localStorage.getItem('ll_sb_id');
+  if(!id) return;
+  try {
+    await SB.from('ll_activity').insert({student_id: id, action, xp_delta: xpDelta, meta: meta||null});
+  } catch(e){}
+}
+
+// Save assessment result
+async function sbSaveAssessment(kind, score, total, correct){
+  if(!SB_ENABLED) return;
+  const id = localStorage.getItem('ll_sb_id');
+  if(!id) return;
+  try {
+    await SB.from('ll_assessments').upsert({student_id: id, kind, score, total, correct, taken_at: new Date().toISOString()}, {onConflict: 'student_id,kind'});
+  } catch(e){console.warn('[Supabase] saveAssessment:', e.message)}
+}
+
+// Save unit progress
+async function sbSaveProgress(unitN, correct, total, completed){
+  if(!SB_ENABLED) return;
+  const id = localStorage.getItem('ll_sb_id');
+  if(!id) return;
+  try {
+    await SB.from('ll_progress').upsert({student_id: id, unit_num: unitN, correct, total, completed, updated_at: new Date().toISOString()}, {onConflict: 'student_id,unit_num'});
+  } catch(e){console.warn('[Supabase] saveProgress:', e.message)}
+}
+
+// Fetch leaderboard (top 20)
+async function sbFetchLeaderboard(limit){
+  if(!SB_ENABLED) return [];
+  try {
+    const { data } = await SB.from('ll_leaderboard').select('*').limit(limit||20);
+    return data || [];
+  } catch(e){
+    console.warn('[Supabase] fetchLeaderboard:', e.message);
+    return [];
+  }
+}
+
+// Teacher: fetch all students for classroom
+async function sbFetchClassroomStudents(classroom){
+  if(!SB_ENABLED) return [];
+  try {
+    const { data } = await SB.from('ll_students').select('*').eq('classroom', classroom).order('xp', {ascending:false});
+    return data || [];
+  } catch(e){return []}
+}
+
+// Teacher: fetch impact report
+async function sbFetchImpactReport(classroom){
+  if(!SB_ENABLED) return [];
+  try {
+    let query = SB.from('ll_impact_report').select('*');
+    if(classroom) query = query.eq('classroom', classroom);
+    const { data } = await query;
+    return data || [];
+  } catch(e){return []}
+}
+
+// Hook into existing XP engine
+const _origAwardXP = typeof awardXP === 'function' ? awardXP : null;
+
 /* ═══════════════════ LUMI LIVE ANIMATIONS ═══════════════════ */
 const LUMI_PHRASES = [
   "Hi there! 👋",
@@ -3702,8 +3942,11 @@ function pickStudent(n,c){
   state.student = n;
   localStorage.setItem('ll_student',n);
   localStorage.setItem('ll_classroom',c);
+  // Register in Supabase (fire and forget — doesn't block)
+  sbEnsureStudent(n, c);
   const form = document.getElementById('form-student');
-  form.innerHTML = `<div style="text-align:center;padding:14px"><div style="font-size:42px;margin-bottom:10px">🎉</div><h3 style="font-size:19px;margin-bottom:6px">Welcome, ${n}!</h3><p style="color:var(--muted);font-size:14px">Classroom ${c} · Scroll down to pick any unit</p></div>`;
+  const syncHint = SB_ENABLED ? '<p style="color:var(--accent-mint-deep);font-size:12px;margin-top:4px">✓ متصلة بالخادم — بياناتكِ تحفظ تلقائياً</p>' : '';
+  form.innerHTML = `<div style="text-align:center;padding:14px"><div style="font-size:42px;margin-bottom:10px">🎉</div><h3 style="font-size:19px;margin-bottom:6px">Welcome, ${n}!</h3><p style="color:var(--muted);font-size:14px">Classroom ${c} · Scroll down to pick any unit</p>${syncHint}</div>`;
   setTimeout(()=>document.getElementById('units-section').scrollIntoView({behavior:'smooth'}),800);
 }
 function checkTeacherEmail(){
