@@ -1,0 +1,3234 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lingo Lane — English Learning Studio · Super Goal 1</title>
+<meta name="description" content="Interactive English learning platform for Grade 7 students at Al-Arba'een Intermediate School, Taif. Super Goal 1, Term 1.">
+<link rel="icon" type="image/png" href="lumi-mascot.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Premium palette with youthful energy — Geist typography + refined colors */
+  --purple:#7C5CE8;
+  --purple-deep:#5B3FD1;
+  --purple-ink:#30224F;
+  --purple-wash:#F2EDFF;
+  --purple-tint:#E0D4FB;
+  --accent-mint:#D1F5E8;
+  --accent-mint-deep:#20B585;
+  --accent-mint-ink:#0F5940;
+  --accent-peach:#FFDCCC;
+  --accent-peach-deep:#FF8566;
+  --accent-peach-ink:#8B3A1E;
+  --accent-amber:#FFE8A3;
+  --accent-amber-deep:#F4B942;
+  --accent-amber-ink:#78520A;
+  --accent-sky:#D4EBFA;
+  --accent-sky-deep:#4FB3F0;
+  --accent-sky-ink:#1F4E73;
+  --accent-pink:#FFD6E8;
+  --accent-pink-deep:#F06AA6;
+  --accent-pink-ink:#8B1E54;
+  --ink:#0A0A0A;
+  --ink-2:#1A1A1A;
+  --muted:#71717A;
+  --muted-2:#A1A1AA;
+  --line:#EDEDF0;
+  --line-2:#E4E4E7;
+  --surface:#FFFFFF;
+  --surface-2:#FAFAFA;
+  --surface-3:#F4F4F5;
+  --cream:#FDF8F0;
+  --lavender:#F5EFFF;
+  --peach-bg:#FFF3EC;
+  --sky-bg:#EEF7FD;
+  --mint-bg:#EBFAF2;
+  --pink-bg:#FFEEF5;
+  --radius-sm:8px;
+  --radius:12px;
+  --radius-lg:16px;
+  --radius-xl:24px;
+  --shadow-xs:0 1px 2px rgba(0,0,0,.04);
+  --shadow-sm:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow:0 4px 16px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.04);
+  --shadow-lg:0 20px 48px -12px rgba(0,0,0,.14),0 6px 20px -6px rgba(0,0,0,.08);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-bounce:cubic-bezier(.34,1.56,.64,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  font-family:"Geist","Noto Kufi Arabic",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  background:var(--lavender);
+  color:var(--ink);
+  line-height:1.5;
+  overflow-x:hidden;
+  letter-spacing:-0.011em;
+  font-feature-settings:"ss01","ss03","cv11";
+}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font:inherit;border:none;background:none;letter-spacing:inherit;font-family:inherit}
+input,select,textarea{font-family:"Geist","Noto Kufi Arabic",system-ui,sans-serif}
+img{max-width:100%;display:block}
+.ar{font-family:"Noto Kufi Arabic",system-ui,sans-serif;letter-spacing:0}
+.serif{font-family:"Instrument Serif",Georgia,serif;letter-spacing:-0.02em;font-weight:400}
+.mono{font-family:"Geist Mono",ui-monospace,SFMono-Regular,monospace;letter-spacing:-0.01em;font-size:0.92em}
+::selection{background:var(--ink);color:white}
+
+/* ───────── TOP ANNOUNCEMENT STRIP (RTL — school right, teachers left) ───────── */
+.top-strip{
+  background:linear-gradient(270deg,var(--purple-ink) 0%,#3F2B8A 50%,var(--purple-deep) 100%);
+  color:white;padding:0 clamp(16px,3vw,28px);min-height:52px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  font-size:13px;letter-spacing:0;font-family:"Noto Kufi Arabic","Geist",sans-serif;
+  position:relative;z-index:51;direction:rtl;
+}
+.top-strip-school{display:flex;align-items:center;gap:10px;min-width:0}
+.top-strip-school img{height:34px;width:auto;filter:brightness(1.1) contrast(1.05)}
+.top-strip-school .school-info{display:flex;flex-direction:column;line-height:1.2}
+.top-strip-school .school-name{font-size:13.5px;font-weight:600;color:white}
+.top-strip-school .school-sub{font-size:10.5px;color:rgba(255,255,255,0.55);margin-top:2px;letter-spacing:0;font-family:"Geist Mono",monospace;direction:ltr;text-align:right}
+.top-strip-staff{display:flex;align-items:center;gap:0}
+.top-strip-staff .staff-item{display:flex;align-items:center;gap:6px;padding:0 14px;height:52px;white-space:nowrap;border-right:1px solid rgba(255,255,255,0.15)}
+.top-strip-staff .staff-item:last-child{padding-left:0}
+.top-strip-staff .staff-label{color:rgba(255,255,255,0.6);font-size:11px;font-weight:400}
+.top-strip-staff b{font-weight:600;color:#FFF;font-size:13px}
+@media(max-width:860px){
+  .top-strip{flex-direction:column;align-items:center;padding:10px 14px;gap:6px;min-height:0}
+  .top-strip-school img{height:30px}
+  .top-strip-staff .staff-item{height:auto;padding:0 10px;font-size:12px;border-right:1px solid rgba(255,255,255,0.15)}
+  .top-strip-staff .staff-item:first-child{border-right:none}
+  .top-strip-staff b{font-size:12px}
+}
+
+/* ───────── TOP NAV (Linear/Vercel-style minimal) ───────── */
+.navbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,0.82);
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(237,237,240,0.8);
+  padding:0 clamp(20px,3vw,32px);height:64px;
+  display:flex;align-items:center;gap:32px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:-0.02em;color:var(--ink)}
+.brand-mark{
+  width:28px;height:28px;border-radius:8px;
+  background:linear-gradient(135deg,var(--purple) 0%,var(--purple-deep) 100%);
+  display:grid;place-items:center;color:white;font-size:14px;font-weight:700;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.2),0 1px 3px rgba(110,86,207,0.3);
+}
+.brand-text{display:flex;align-items:baseline;gap:8px;line-height:1}
+.brand-text small{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:-0.01em;text-transform:none}
+.nav-links{display:flex;gap:2px;margin-left:auto;align-items:center}
+.nav-links a{
+  padding:7px 12px;border-radius:7px;font-size:13.5px;font-weight:500;
+  color:var(--muted);transition:color .15s var(--ease),background .15s var(--ease);
+  letter-spacing:-0.005em;
+}
+.nav-links a:hover{color:var(--ink);background:var(--surface-3)}
+.nav-links a.active{color:var(--ink);background:var(--surface-3)}
+.teacher-btn{
+  padding:7px 14px;border-radius:8px;
+  background:var(--ink);color:white;font-weight:500;font-size:13px;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:all .15s var(--ease);letter-spacing:-0.005em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.1),0 1px 2px rgba(0,0,0,0.08);
+}
+.teacher-btn:hover{background:var(--ink-2);transform:translateY(-0.5px)}
+.teacher-btn svg{width:14px;height:14px;opacity:0.8}
+@media(max-width:860px){
+  .nav-links{display:none}
+  .navbar{gap:16px;height:58px}
+}
+
+/* ───────── HERO (Linear/Stripe editorial style) ───────── */
+.hero{
+  position:relative;
+  padding:90px clamp(20px,4vw,56px) 80px;
+  background:
+    radial-gradient(ellipse 50% 40% at 85% 10%,rgba(240,106,166,0.18) 0%,transparent 55%),
+    radial-gradient(ellipse 60% 50% at 10% 90%,rgba(124,92,232,0.18) 0%,transparent 55%),
+    radial-gradient(ellipse 40% 30% at 70% 85%,rgba(244,185,66,0.15) 0%,transparent 55%),
+    linear-gradient(180deg,#F8F1FF 0%,#FFF3EC 100%);
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(to right,rgba(10,10,15,0.025) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(10,10,15,0.025) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,black 20%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,black 20%,transparent 75%);
+}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center;position:relative;z-index:2}
+.hero-copy{position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:5px 12px 5px 8px;border-radius:999px;
+  background:var(--surface);color:var(--muted);
+  font-size:12.5px;font-weight:500;letter-spacing:-0.005em;
+  border:1px solid var(--line);box-shadow:var(--shadow-xs);
+  margin-bottom:28px;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--purple);box-shadow:0 0 0 3px rgba(110,86,207,0.15)}
+.eyebrow b{color:var(--ink);font-weight:600}
+.hero h1{
+  font-size:clamp(2.8rem,6.8vw,5.6rem);
+  font-weight:600;letter-spacing:-0.045em;line-height:1;
+  margin-bottom:24px;color:var(--ink);
+}
+.hero h1 em{
+  font-family:"Instrument Serif",serif;
+  font-style:italic;font-weight:400;
+  letter-spacing:-0.02em;
+  background:linear-gradient(100deg,var(--purple) 0%,var(--accent-pink-deep) 50%,var(--accent-peach-deep) 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+}
+.hero-sparkle{position:absolute;pointer-events:none;animation:sparkleBob 4s ease-in-out infinite}
+.hero-sparkle.s1{top:12%;left:46%;animation-delay:0s;font-size:22px}
+.hero-sparkle.s2{bottom:28%;right:8%;animation-delay:1.5s;font-size:18px}
+.hero-sparkle.s3{top:55%;left:48%;animation-delay:2.8s;font-size:16px}
+@keyframes sparkleBob{0%,100%{transform:translateY(0) scale(1);opacity:0.5}50%{transform:translateY(-10px) scale(1.15);opacity:1}}
+.hero p{font-size:1.125rem;color:var(--muted);max-width:500px;margin-bottom:32px;line-height:1.55;letter-spacing:-0.005em}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:0 18px;height:44px;border-radius:10px;font-weight:500;font-size:14.5px;
+  transition:all .2s var(--ease);letter-spacing:-0.01em;
+  position:relative;
+}
+.btn-primary{
+  background:var(--ink);color:white;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.1),0 1px 2px rgba(0,0,0,0.08);
+}
+.btn-primary:hover{background:var(--ink-2);transform:translateY(-0.5px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.1),0 4px 12px rgba(0,0,0,0.12)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line-2)}
+.btn-ghost:hover{background:var(--surface-3);border-color:var(--line)}
+.btn svg{width:14px;height:14px;opacity:0.9}
+
+.hero-art{position:relative;height:440px;display:grid;place-items:center}
+.lumi-stage{
+  position:relative;width:min(100%,360px);aspect-ratio:1;
+  display:grid;place-items:center;
+}
+.lumi-stage::before{
+  content:"";position:absolute;inset:8%;border-radius:50%;
+  background:radial-gradient(circle,rgba(110,86,207,0.22) 0%,transparent 70%);
+  filter:blur(40px);animation:auraPulse 6s ease-in-out infinite;
+}
+@keyframes auraPulse{0%,100%{transform:scale(1);opacity:0.6}50%{transform:scale(1.15);opacity:1}}
+.lumi-ring{
+  position:absolute;inset:0;border-radius:50%;
+  border:1px dashed rgba(110,86,207,0.2);
+  animation:spin 60s linear infinite;
+}
+.lumi-ring::after{
+  content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;
+  border-radius:50%;background:var(--purple);
+  box-shadow:0 0 12px var(--purple);transform:translateX(-50%);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lumi-float{
+  width:78%;position:relative;z-index:2;
+  animation:lumiDance 5s ease-in-out infinite;
+  filter:drop-shadow(0 20px 40px rgba(110,86,207,0.25));
+  transform-origin:center bottom;
+  cursor:pointer;
+}
+.lumi-float.waving{animation:lumiWave 0.9s ease-in-out}
+@keyframes lumiDance{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  25%{transform:translateY(-10px) rotate(0deg)}
+  50%{transform:translateY(-16px) rotate(2deg)}
+  75%{transform:translateY(-10px) rotate(0deg)}
+}
+@keyframes lumiWave{
+  0%,100%{transform:translateY(-14px) rotate(0deg)}
+  20%{transform:translateY(-18px) rotate(-8deg) scale(1.03)}
+  50%{transform:translateY(-22px) rotate(10deg) scale(1.06)}
+  80%{transform:translateY(-18px) rotate(-5deg) scale(1.03)}
+}
+/* Lumi speech bubble */
+.lumi-speech{
+  position:absolute;top:10%;left:-20px;z-index:4;
+  background:var(--surface);border:1.5px solid var(--purple-tint);
+  border-radius:18px 18px 18px 4px;padding:10px 14px;
+  font-size:13.5px;font-weight:500;color:var(--ink);letter-spacing:-0.005em;
+  box-shadow:var(--shadow);max-width:180px;line-height:1.4;
+  opacity:0;transform:translateY(10px) scale(.9);transition:all .3s var(--ease-bounce);
+  pointer-events:none;
+}
+.lumi-speech.show{opacity:1;transform:translateY(0) scale(1)}
+.lumi-speech::after{
+  content:"";position:absolute;bottom:-8px;left:12px;
+  width:0;height:0;border:8px solid transparent;
+  border-top-color:var(--surface);border-bottom:0;
+}
+.lumi-speech b{color:var(--purple);font-weight:600}
+
+/* Dock button more lively */
+.lumi-btn{animation:dockBreathe 2.5s ease-in-out infinite}
+.lumi-btn.wiggle{animation:dockWiggle 0.6s ease-in-out}
+@keyframes dockBreathe{
+  0%,100%{transform:scale(1);box-shadow:0 8px 24px rgba(10,10,15,0.18),inset 0 1px 0 rgba(255,255,255,0.08)}
+  50%{transform:scale(1.04);box-shadow:0 12px 32px rgba(110,86,207,0.35),inset 0 1px 0 rgba(255,255,255,0.08)}
+}
+@keyframes dockWiggle{
+  0%,100%{transform:rotate(0)}
+  25%{transform:rotate(-12deg) scale(1.1)}
+  75%{transform:rotate(12deg) scale(1.1)}
+}
+.lumi-badge{
+  position:absolute;bottom:16%;right:0;z-index:3;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:10px 14px;
+  display:flex;align-items:center;gap:10px;
+  box-shadow:var(--shadow);
+  animation:float 6s ease-in-out infinite reverse;
+}
+.lumi-badge .avatar-dot{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,0.2)}
+.lumi-badge .txt{display:flex;flex-direction:column;line-height:1.2}
+.lumi-badge .txt b{font-size:12.5px;color:var(--ink);font-weight:600;letter-spacing:-0.01em}
+.lumi-badge .txt span{font-size:11px;color:var(--muted);letter-spacing:-0.005em}
+
+.hero-marquee{
+  margin-top:72px;max-width:1200px;margin-left:auto;margin-right:auto;
+  padding:20px 28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-xs);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  position:relative;z-index:2;
+}
+.hero-marquee .stat{padding:4px 20px;text-align:left;border-right:1px solid var(--line)}
+.hero-marquee .stat:last-child{border-right:none}
+.hero-marquee .stat b{display:block;font-family:"Instrument Serif",serif;font-size:2.4rem;color:var(--ink);font-weight:400;line-height:1;letter-spacing:-0.02em}
+.hero-marquee .stat b em{font-style:italic;color:var(--purple)}
+.hero-marquee .stat span{display:block;margin-top:6px;font-size:12.5px;color:var(--muted);font-weight:500;letter-spacing:-0.005em}
+
+/* ───────── ENTRY CARDS (3 doors) ───────── */
+.entry-doors{
+  margin-top:80px;max-width:1100px;margin-left:auto;margin-right:auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+  position:relative;z-index:2;
+}
+.door{
+  background:var(--surface);border:2px solid var(--line);
+  border-radius:var(--radius-lg);padding:28px 24px 24px;
+  cursor:pointer;transition:all .25s var(--ease-bounce);
+  position:relative;overflow:hidden;text-align:left;
+  box-shadow:0 4px 0 var(--line-2);
+}
+.door:hover{transform:translateY(-4px);box-shadow:0 8px 0 var(--_doorColor,var(--purple-tint));border-color:var(--_doorColor,var(--purple))}
+.door::before{
+  content:"";position:absolute;top:0;right:0;width:120px;height:120px;
+  background:radial-gradient(circle,var(--_doorTint,var(--purple-wash)) 0%,transparent 70%);
+  transform:translate(40%,-40%);
+}
+.door-emoji{
+  width:56px;height:56px;border-radius:16px;
+  background:var(--_doorTint,var(--purple-wash));
+  display:grid;place-items:center;font-size:28px;margin-bottom:16px;
+  position:relative;z-index:1;transition:transform .3s var(--ease-bounce);
+}
+.door:hover .door-emoji{transform:scale(1.1) rotate(-5deg)}
+.door h3{font-size:19px;font-weight:700;color:var(--ink);margin-bottom:6px;letter-spacing:-0.02em;position:relative;z-index:1}
+.door p{font-size:13px;color:var(--muted);line-height:1.5;letter-spacing:-0.005em;margin-bottom:16px;position:relative;z-index:1}
+.door .door-cta{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:700;color:var(--_doorColor,var(--purple));
+  letter-spacing:-0.005em;position:relative;z-index:1;
+}
+.door .door-cta::after{content:"→";transition:transform .2s var(--ease)}
+.door:hover .door-cta::after{transform:translateX(4px)}
+.door.student{--_doorColor:var(--purple);--_doorTint:var(--purple-wash)}
+.door.teacher{--_doorColor:var(--accent-sky-deep);--_doorTint:#E8F5FF}
+.door.visitor{--_doorColor:var(--accent-amber-deep);--_doorTint:#FFF7E0}
+
+/* ───────── ENTRY FORM (shared panel) ───────── */
+.entry-form{
+  max-width:560px;margin:40px auto 0;position:relative;z-index:3;
+  background:var(--surface);padding:32px 36px;border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-lg);border:2px solid var(--line);
+  display:none;
+}
+.entry-form.show{display:block;animation:slideUp .4s var(--ease-out)}
+.entry-form .form-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.entry-form .form-head .emoji{width:48px;height:48px;border-radius:14px;background:var(--_formTint,var(--purple-wash));display:grid;place-items:center;font-size:24px}
+.entry-form h3{font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;margin:0}
+.entry-form .form-head p{font-size:13px;color:var(--muted);margin:2px 0 0}
+.entry-form label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px;margin-top:14px;letter-spacing:-0.005em}
+.entry-form input,.entry-form select{
+  width:100%;padding:12px 14px;background:var(--surface-2);border:2px solid var(--line);
+  border-radius:12px;font:inherit;font-size:14px;color:var(--ink);outline:none;
+  transition:all .15s var(--ease);
+}
+.entry-form input:focus,.entry-form select:focus{border-color:var(--purple);background:white;box-shadow:0 0 0 4px var(--purple-wash)}
+.entry-form .form-actions{display:flex;gap:10px;margin-top:22px;align-items:center;flex-wrap:wrap}
+.entry-form .form-actions .btn{flex:1;justify-content:center;min-width:120px}
+.entry-form .form-back{color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;padding:6px 10px;border-radius:8px}
+.entry-form .form-back:hover{color:var(--ink);background:var(--surface-3)}
+.password-display{
+  background:linear-gradient(135deg,#FFF7E0,#FFE8B8);
+  padding:14px 16px;border-radius:12px;margin-top:12px;
+  border:2px dashed var(--accent-amber-deep);
+  display:flex;align-items:center;gap:10px;
+}
+.password-display .pwd-label{font-size:11px;color:var(--accent-amber-ink);font-weight:700;text-transform:uppercase;letter-spacing:0.08em}
+.password-display .pwd-value{font-family:"JetBrains Mono",monospace;font-size:17px;font-weight:700;color:var(--ink);letter-spacing:0.05em;margin-top:4px}
+.password-display .pwd-copy{margin-left:auto;padding:6px 12px;background:var(--surface);border-radius:8px;font-size:11px;font-weight:700;color:var(--ink);cursor:pointer;border:1px solid var(--line-2)}
+.password-display .pwd-copy:hover{background:var(--accent-amber-deep);color:white}
+
+/* ───────── OLD NAME PICKER (kept for class picker) ───────── */
+.name-picker{
+  max-width:680px;margin:40px auto 0;position:relative;z-index:3;
+  background:var(--surface);padding:28px 32px;border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-lg);border:1px solid var(--line);
+  display:none;
+}
+.name-picker.show{display:block;animation:slideUp .4s var(--ease-out)}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.name-picker h3{font-size:19px;margin-bottom:6px;font-weight:600;letter-spacing:-0.02em;color:var(--ink)}
+.name-picker > p{color:var(--muted);font-size:13.5px;margin-bottom:16px;letter-spacing:-0.005em}
+.name-picker .pick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:6px;margin-top:10px}
+.name-chip{
+  padding:9px 12px;background:var(--surface-3);color:var(--ink);
+  border-radius:8px;text-align:center;font-weight:500;cursor:pointer;
+  font-size:13px;transition:all .15s var(--ease);letter-spacing:-0.005em;
+  border:1px solid transparent;
+}
+.name-chip:hover{background:var(--purple-wash);color:var(--purple-deep);border-color:var(--purple-tint)}
+
+/* ───────── SECTIONS ───────── */
+section{padding:112px clamp(20px,4vw,56px)}
+.wrap{max-width:1200px;margin:0 auto}
+.section-head{text-align:center;margin-bottom:64px;max-width:640px;margin-left:auto;margin-right:auto}
+.section-head.left{text-align:left;margin-left:0}
+.section-tag{
+  display:inline-block;padding:4px 10px;
+  background:var(--purple-wash);color:var(--purple-deep);
+  border-radius:6px;font-size:11.5px;font-weight:500;
+  letter-spacing:-0.005em;margin-bottom:20px;
+  border:1px solid var(--purple-tint);
+}
+.section-title{
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:600;letter-spacing:-0.04em;line-height:1.05;
+  margin-bottom:14px;color:var(--ink);
+}
+.section-title em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--purple-deep)}
+.section-sub{max-width:580px;margin:0 auto;color:var(--muted);font-size:17px;line-height:1.55;letter-spacing:-0.005em}
+
+/* ───────── UNITS GRID (Stripe/Vercel card style) ───────── */
+#units-section{background:linear-gradient(180deg,var(--lavender) 0%,#F0F7FE 100%);border-top:1px solid rgba(124,92,232,0.1);border-bottom:1px solid rgba(124,92,232,0.1)}
+.units-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.unit-card{
+  background:var(--surface);border-radius:var(--radius);padding:26px 24px 24px;
+  border:1px solid var(--line);
+  transition:transform .25s var(--ease-bounce),box-shadow .2s var(--ease),border-color .2s var(--ease);
+  cursor:pointer;position:relative;overflow:hidden;
+}
+.unit-card::before{
+  content:"";position:absolute;top:0;right:0;width:140px;height:140px;
+  background:radial-gradient(circle,var(--_tint,var(--purple-wash)) 0%,transparent 70%);
+  transform:translate(35%,-45%);opacity:0.7;transition:transform .3s var(--ease);
+}
+.unit-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--_color,var(--purple))}
+.unit-card:hover::before{transform:translate(25%,-35%);opacity:1}
+.unit-card::after{
+  content:"→";position:absolute;top:24px;right:22px;
+  color:var(--muted-2);font-size:16px;transition:all .2s var(--ease);z-index:1;
+}
+.unit-card:hover::after{color:var(--_color,var(--purple));transform:translate(2px,-2px)}
+.unit-num{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:11.5px;font-weight:500;color:var(--muted);
+  letter-spacing:-0.005em;margin-bottom:16px;
+  font-family:"JetBrains Mono",monospace;
+}
+.unit-num::before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:var(--_color,var(--purple));
+}
+.unit-card h3{font-size:19px;margin-bottom:4px;color:var(--ink);font-weight:600;letter-spacing:-0.02em}
+.unit-card .ar-title{font-size:13px;color:var(--muted);margin-bottom:14px;letter-spacing:-0.005em}
+.unit-card p{font-size:13.5px;color:var(--muted);line-height:1.6;margin-bottom:18px;letter-spacing:-0.003em}
+.unit-card .tracks{display:flex;gap:4px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line)}
+.track-pill{
+  padding:3px 8px;background:var(--surface-3);
+  color:var(--muted);
+  border-radius:5px;font-size:11px;font-weight:500;letter-spacing:-0.005em;
+}
+.unit-card.purple{--_color:var(--purple);--_tint:var(--purple-wash)}
+.unit-card.mint{--_color:var(--accent-mint-deep);--_tint:var(--accent-mint)}
+.unit-card.coral{--_color:var(--accent-peach-deep);--_tint:var(--accent-peach)}
+.unit-card.sunny{--_color:var(--accent-amber-deep);--_tint:var(--accent-amber)}
+.unit-card.sky{--_color:var(--accent-sky-deep);--_tint:var(--accent-sky)}
+.unit-card .unit-num,.unit-card h3,.unit-card .ar-title,.unit-card p,.unit-card .tracks,.unit-card .unit-icon{position:relative;z-index:1}
+.unit-card .unit-icon{
+  width:52px;height:52px;border-radius:14px;
+  background:var(--_tint,var(--purple-wash));
+  display:grid;place-items:center;font-size:28px;margin-bottom:14px;
+  transition:transform .3s var(--ease-bounce);
+}
+.unit-card:hover .unit-icon{transform:scale(1.1) rotate(-6deg)}
+
+/* ───────── UNIT VIEWER (MODAL) ───────── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(26,18,48,0.75);
+  z-index:100;display:none;align-items:center;justify-content:center;
+  padding:20px;opacity:0;transition:opacity .3s;
+  backdrop-filter:blur(8px);
+}
+.modal-overlay.show{display:flex;opacity:1}
+.modal-box{
+  background:var(--paper);border-radius:var(--radius-lg);
+  max-width:900px;width:100%;max-height:92vh;overflow-y:auto;
+  box-shadow:0 40px 100px rgba(0,0,0,0.5);
+  transform:scale(0.96);transition:transform .3s;
+  position:relative;
+}
+.modal-overlay.show .modal-box{transform:scale(1)}
+.modal-header{
+  background:linear-gradient(135deg,var(--purple) 0%,var(--purple-dark) 100%);
+  color:white;padding:34px 38px;position:relative;
+  border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+}
+.modal-header .tag{
+  display:inline-block;padding:4px 12px;background:rgba(255,255,255,0.18);
+  border-radius:999px;font-size:11px;letter-spacing:2px;font-weight:700;margin-bottom:10px;
+  font-family:"Fraunces",serif;text-transform:uppercase;
+}
+.modal-header h2{font-family:"Fraunces",serif;font-size:30px;margin-bottom:4px;letter-spacing:-0.02em}
+.modal-header .ar-sub{font-size:14px;opacity:0.9}
+.modal-close{
+  position:absolute;top:22px;right:22px;
+  width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.18);
+  color:white;font-size:20px;display:grid;place-items:center;transition:all .2s;
+}
+.modal-close:hover{background:white;color:var(--purple-dark)}
+
+.track-nav{
+  display:flex;gap:4px;padding:16px 38px 0;background:white;flex-wrap:wrap;
+}
+.track-nav button{
+  padding:12px 18px;border-radius:12px 12px 0 0;
+  font-size:13.5px;font-weight:700;color:var(--muted);
+  border-bottom:3px solid transparent;transition:all .2s;
+}
+.track-nav button.active{color:var(--purple);background:var(--paper);border-bottom-color:var(--purple)}
+.track-nav button:not(.active):hover{background:var(--purple-soft)}
+.track-panel{display:none;padding:34px 38px 40px}
+.track-panel.active{display:block}
+
+/* ───────── EXERCISE ELEMENTS ───────── */
+.lesson-block{background:white;border-radius:16px;padding:24px;margin-bottom:18px;border:1px solid var(--line)}
+.lesson-block h4{font-family:"Fraunces",serif;font-size:17px;color:var(--purple-dark);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.lesson-block h4 .icon{width:30px;height:30px;border-radius:10px;background:var(--purple-soft);display:grid;place-items:center;color:var(--purple)}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.vocab-item{
+  background:var(--purple-soft);padding:12px 14px;border-radius:12px;
+  text-align:center;cursor:pointer;transition:all .2s;
+  border:2px solid transparent;
+}
+.vocab-item:hover{background:var(--purple);color:white;transform:translateY(-2px)}
+.vocab-item b{display:block;font-size:15px;margin-bottom:2px}
+.vocab-item small{font-size:11.5px;opacity:0.8}
+
+.grammar-box{
+  background:linear-gradient(135deg,#eef3fd,#fdf8f3);
+  padding:18px 22px;border-radius:14px;
+  border-left:4px solid var(--purple);
+  margin:14px 0;
+}
+.grammar-box b{color:var(--purple-dark);display:block;margin-bottom:6px;font-size:15px}
+.grammar-box code{background:white;padding:2px 8px;border-radius:5px;font-family:"Fraunces",serif;font-weight:600;color:var(--coral-dark)}
+
+.reading-passage{
+  background:#fffbf3;padding:20px 24px;border-radius:14px;
+  border:1px solid #ffe8c6;line-height:1.9;font-size:15.5px;
+}
+.reading-passage .play-audio{
+  float:right;padding:6px 14px;background:var(--purple);color:white;
+  border-radius:999px;font-size:12px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.reading-passage .play-audio:hover{background:var(--purple-dark)}
+
+.quiz-question{background:white;border-radius:14px;padding:20px;margin-bottom:12px;border:1px solid var(--line)}
+.quiz-question .q-num{
+  display:inline-block;width:28px;height:28px;border-radius:50%;
+  background:var(--purple);color:white;text-align:center;line-height:28px;
+  font-weight:700;font-size:13px;margin-right:10px;
+}
+.quiz-question .q-text{font-weight:600;font-size:15px;margin-bottom:14px;display:inline}
+.quiz-options{display:grid;gap:8px;margin-top:10px}
+.quiz-option{
+  padding:12px 16px;background:var(--paper);border:2px solid var(--line);
+  border-radius:12px;cursor:pointer;font-weight:500;font-size:14.5px;
+  transition:all .2s;display:flex;align-items:center;gap:10px;
+}
+.quiz-option:hover{border-color:var(--purple);background:white}
+.quiz-option.correct{background:#d4f5e3;border-color:#16a34a;color:#15803d}
+.quiz-option.wrong{background:#fde2e4;border-color:#dc2626;color:#b91c1c}
+.quiz-option .opt-letter{
+  width:28px;height:28px;border-radius:50%;background:white;border:1px solid var(--line);
+  display:grid;place-items:center;font-weight:700;font-size:12px;flex-shrink:0;
+}
+
+.task-card{
+  background:linear-gradient(135deg,var(--mint),#a8e6d3);
+  padding:22px 26px;border-radius:14px;color:var(--mint-dark);
+}
+.task-card h4{color:var(--mint-dark);font-family:"Fraunces",serif;margin-bottom:8px}
+
+/* ───────── GAMES LOUNGE ───────── */
+#games-section{background:linear-gradient(180deg,var(--ink) 0%,#2a1850 100%);color:white}
+#games-section .section-title{color:white}
+#games-section .section-sub{color:rgba(255,255,255,0.7)}
+#games-section .section-tag{background:rgba(255,255,255,0.1);color:var(--sunny)}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.game-tile{
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);
+  padding:28px 24px;border-radius:var(--radius-lg);
+  cursor:pointer;transition:all .3s;backdrop-filter:blur(12px);
+  text-align:center;
+}
+.game-tile:hover{background:rgba(255,255,255,0.1);border-color:var(--sunny);transform:translateY(-6px)}
+.game-tile .game-icon{font-size:48px;margin-bottom:14px;display:block}
+.game-tile h3{font-family:"Fraunces",serif;font-size:20px;margin-bottom:8px;color:white}
+.game-tile p{color:rgba(255,255,255,0.7);font-size:13.5px;margin-bottom:16px}
+.game-tile .play-btn{
+  display:inline-block;padding:9px 22px;background:var(--sunny);color:var(--ink);
+  border-radius:999px;font-weight:700;font-size:12.5px;letter-spacing:1.5px;
+  text-transform:uppercase;font-family:"Fraunces",serif;
+}
+
+/* ───────── RESEARCH ───────── */
+#research-section{background:linear-gradient(180deg,var(--cream) 0%,var(--peach-bg) 100%)}
+.research-intro{
+  max-width:820px;margin:0 auto 50px;
+  background:white;padding:34px;border-radius:var(--radius-lg);
+  border:1px solid var(--line);border-left:5px solid var(--purple);
+  box-shadow:var(--shadow-sm);line-height:2;font-size:15.5px;
+}
+.research-blocks{display:grid;gap:24px;max-width:960px;margin:0 auto}
+.research-block{background:white;border-radius:var(--radius);padding:28px 30px;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.research-block h3{font-family:"Fraunces",serif;font-size:22px;color:var(--purple-dark);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.research-block h3 .num{
+  width:38px;height:38px;border-radius:50%;background:var(--purple);color:white;
+  display:grid;place-items:center;font-size:16px;font-weight:700;flex-shrink:0;
+}
+.research-block p{color:var(--muted);line-height:1.9;margin-bottom:10px;font-size:14.5px}
+.research-block .ref{
+  background:var(--purple-soft);padding:12px 16px;border-radius:10px;
+  margin-top:12px;font-size:13px;color:var(--purple-dark);
+}
+.research-block .ref b{color:var(--ink)}
+.research-block .ref a{color:var(--purple-dark);text-decoration:underline}
+
+/* ───────── LUMI ASSISTANT (Intercom/Linear-messenger style) ───────── */
+.lumi-dock{position:fixed;bottom:24px;right:24px;z-index:90}
+.lumi-btn{
+  width:56px;height:56px;border-radius:50%;
+  background:var(--ink);color:white;
+  box-shadow:0 8px 24px rgba(10,10,15,0.18),inset 0 1px 0 rgba(255,255,255,0.08);
+  cursor:pointer;position:relative;
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease);
+  display:grid;place-items:center;
+}
+.lumi-btn:hover{transform:scale(1.04);box-shadow:0 12px 32px rgba(10,10,15,0.25)}
+.lumi-btn img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.lumi-btn .online-dot{
+  position:absolute;bottom:2px;right:2px;
+  width:14px;height:14px;border-radius:50%;background:#22C55E;
+  border:3px solid var(--ink);
+}
+.lumi-panel{
+  position:absolute;bottom:72px;right:0;
+  width:min(380px,calc(100vw - 32px));max-height:min(620px,calc(100vh - 100px));
+  background:var(--surface);border-radius:16px;
+  box-shadow:0 24px 80px -12px rgba(10,10,15,0.3),0 0 0 1px var(--line);
+  display:none;flex-direction:column;overflow:hidden;
+  transform-origin:bottom right;
+}
+.lumi-panel.open{display:flex;animation:lumiPop .25s var(--ease-out)}
+@keyframes lumiPop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.lumi-head{
+  background:linear-gradient(135deg,var(--purple-ink) 0%,var(--purple-deep) 100%);
+  color:white;padding:22px 20px 18px;position:relative;overflow:hidden;
+}
+.lumi-head::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 20% 30%,rgba(255,255,255,0.08) 0%,transparent 50%),
+    radial-gradient(circle at 80% 70%,rgba(255,255,255,0.05) 0%,transparent 50%);
+  pointer-events:none;
+}
+.lumi-head-top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.lumi-head .avatar-stack{position:relative;width:40px;height:40px}
+.lumi-head .avatar{width:40px;height:40px;border-radius:50%;background:white;overflow:hidden;border:2px solid rgba(255,255,255,0.1)}
+.lumi-head .avatar img{width:100%;height:100%;object-fit:cover}
+.lumi-head .avatar-status{position:absolute;bottom:-1px;right:-1px;width:12px;height:12px;border-radius:50%;background:#22C55E;border:2px solid var(--purple-ink)}
+.lumi-head .info b{display:block;font-size:15px;font-weight:600;letter-spacing:-0.01em}
+.lumi-head .info small{font-size:12px;opacity:0.7;letter-spacing:-0.005em;font-weight:400;display:flex;align-items:center;gap:5px;margin-top:2px}
+.lumi-head .info small::before{content:"";width:5px;height:5px;border-radius:50%;background:#22C55E}
+.lumi-head .lang-switch{
+  margin-left:auto;background:rgba(255,255,255,0.1);
+  border-radius:7px;padding:2px;font-size:11px;
+  display:flex;gap:1px;position:relative;z-index:1;
+}
+.lumi-head .lang-switch button{color:rgba(255,255,255,0.7);padding:4px 9px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:0.02em}
+.lumi-head .lang-switch button.active{background:rgba(255,255,255,0.15);color:white}
+.lumi-greeting{margin-top:16px;position:relative;z-index:1}
+.lumi-greeting h4{font-size:19px;font-weight:600;letter-spacing:-0.02em;margin-bottom:4px;line-height:1.2}
+.lumi-greeting h4 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:#C9B7FF}
+.lumi-greeting p{font-size:13px;opacity:0.75;line-height:1.5;letter-spacing:-0.005em}
+.lumi-body{flex:1;overflow-y:auto;padding:16px;background:var(--surface-2);display:flex;flex-direction:column;gap:10px}
+.lumi-body::-webkit-scrollbar{width:4px}
+.lumi-body::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:2px}
+.lumi-msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:13.5px;line-height:1.55;letter-spacing:-0.005em;animation:msgIn .25s var(--ease-out)}
+@keyframes msgIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.lumi-msg.bot{background:var(--surface);border:1px solid var(--line);color:var(--ink);align-self:flex-start;border-bottom-left-radius:4px;box-shadow:var(--shadow-xs)}
+.lumi-msg.me{background:var(--purple);color:white;align-self:flex-end;border-bottom-right-radius:4px}
+.lumi-suggest{padding:12px 16px;border-top:1px solid var(--line);background:var(--surface)}
+.lumi-suggest .cat-label{font-size:10.5px;color:var(--muted);font-weight:500;letter-spacing:0.02em;text-transform:uppercase;margin-bottom:8px;font-family:"JetBrains Mono",monospace}
+.lumi-suggest .cat-chips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.lumi-cat-chip{padding:4px 9px;background:var(--surface-3);border-radius:6px;font-size:11.5px;font-weight:500;color:var(--muted);transition:all .15s var(--ease);letter-spacing:-0.005em}
+.lumi-cat-chip:hover{background:var(--purple-wash);color:var(--purple-deep)}
+.lumi-cat-chip.active{background:var(--ink);color:white}
+.lumi-q-chips{display:flex;flex-direction:column;gap:4px;max-height:160px;overflow-y:auto}
+.lumi-q-chips::-webkit-scrollbar{width:4px}
+.lumi-q-chips::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:2px}
+.lumi-q-chip{
+  padding:9px 12px;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:8px;font-size:12.5px;color:var(--ink);text-align:left;
+  cursor:pointer;transition:all .15s var(--ease);line-height:1.45;letter-spacing:-0.005em;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.lumi-q-chip:hover{background:var(--surface);border-color:var(--purple-tint);color:var(--purple-deep)}
+.lumi-q-chip::after{content:"↗";color:var(--muted-2);font-size:12px;flex-shrink:0;opacity:0;transition:opacity .15s var(--ease)}
+.lumi-q-chip:hover::after{opacity:1;color:var(--purple)}
+.lumi-input-bar{padding:10px 12px;border-top:1px solid var(--line);background:var(--surface);display:flex;gap:6px;align-items:center}
+.lumi-input-bar input{
+  flex:1;padding:9px 12px;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:8px;font:inherit;font-size:13px;color:var(--ink);outline:none;
+  letter-spacing:-0.005em;transition:all .15s var(--ease);
+}
+.lumi-input-bar input::placeholder{color:var(--muted-2)}
+.lumi-input-bar input:focus{border-color:var(--purple);background:var(--surface);box-shadow:0 0 0 3px var(--purple-wash)}
+.lumi-send{
+  width:34px;height:34px;border-radius:8px;background:var(--ink);color:white;
+  display:grid;place-items:center;transition:background .15s var(--ease);flex-shrink:0;
+}
+.lumi-send:hover{background:var(--purple)}
+.lumi-send svg{width:14px;height:14px}
+.lumi-close{
+  position:absolute;top:16px;right:16px;color:white;font-size:16px;
+  width:26px;height:26px;border-radius:6px;background:rgba(255,255,255,0.1);
+  display:grid;place-items:center;transition:background .15s var(--ease);z-index:2;
+}
+.lumi-close:hover{background:rgba(255,255,255,0.18)}
+.lumi-footer{padding:8px 16px;border-top:1px solid var(--line);background:var(--surface);font-size:10.5px;color:var(--muted-2);text-align:center;letter-spacing:-0.005em}
+.lumi-footer b{color:var(--muted);font-weight:500}
+
+/* ───────── FAB BACK TO TOP ───────── */
+.fab-top{
+  position:fixed;bottom:24px;left:24px;z-index:85;
+  width:40px;height:40px;border-radius:10px;background:var(--surface);
+  box-shadow:var(--shadow-sm);color:var(--ink);display:grid;place-items:center;
+  opacity:0;transform:translateY(16px);pointer-events:none;transition:all .25s var(--ease);
+  border:1px solid var(--line);
+}
+.fab-top.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.fab-top:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.fab-top svg{width:16px;height:16px}
+
+/* ───────── FOOTER (Vercel-like minimal) ───────── */
+footer{
+  background:var(--ink);color:rgba(255,255,255,0.65);
+  padding:80px clamp(20px,4vw,56px) 32px;position:relative;
+}
+footer::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);
+}
+.foot-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:56px}
+.foot-brand .brand{color:white;margin-bottom:16px;font-size:15px}
+.foot-brand .brand small{color:rgba(255,255,255,0.4)}
+.foot-brand p{color:rgba(255,255,255,0.55);font-size:13.5px;line-height:1.6;max-width:360px;letter-spacing:-0.005em}
+.foot-col h4{font-size:11.5px;color:rgba(255,255,255,0.4);text-transform:uppercase;margin-bottom:16px;font-weight:500;letter-spacing:0.08em;font-family:"JetBrains Mono",monospace}
+.foot-col a,.foot-col p{display:block;color:rgba(255,255,255,0.7);font-size:13.5px;margin-bottom:10px;line-height:1.5;letter-spacing:-0.005em;transition:color .15s var(--ease)}
+.foot-col a:hover{color:white}
+.foot-bottom{
+  max-width:1200px;margin:0 auto;padding-top:28px;
+  border-top:1px solid rgba(255,255,255,0.08);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+  font-size:12.5px;color:rgba(255,255,255,0.4);letter-spacing:-0.005em;
+}
+.foot-bottom .signature{
+  font-family:"Instrument Serif",serif;color:rgba(255,255,255,0.75);
+  font-weight:400;font-style:italic;letter-spacing:-0.01em;font-size:15px;
+}
+
+/* ───────── RESPONSIVE ───────── */
+@media(max-width:900px){
+  .hero{padding:72px clamp(20px,5vw,40px) 40px}
+  .hero-inner{grid-template-columns:1fr;text-align:center;gap:40px}
+  .hero-copy{max-width:600px;margin:0 auto}
+  .hero p{margin-left:auto;margin-right:auto}
+  .hero-ctas{justify-content:center}
+  .hero-art{height:320px;order:-1}
+  .lumi-stage{width:min(100%,260px)}
+  .lumi-badge{display:none}
+  .hero-marquee{grid-template-columns:repeat(2,1fr);gap:0;margin-top:48px}
+  .hero-marquee .stat{border-right:none;border-bottom:1px solid var(--line);padding:16px 20px}
+  .hero-marquee .stat:nth-child(odd){border-right:1px solid var(--line)}
+  .hero-marquee .stat:nth-last-child(-n+2){border-bottom:none}
+  .foot-wrap{grid-template-columns:1fr;gap:36px}
+  .modal-header{padding:26px 24px}
+  .track-nav{padding:14px 20px 0}
+  .track-panel{padding:24px 20px 30px}
+  section{padding:80px clamp(20px,4vw,40px)}
+}
+@media(max-width:520px){
+  .hero-marquee{grid-template-columns:1fr}
+  .hero-marquee .stat{border-right:none !important;border-bottom:1px solid var(--line)}
+  .hero-marquee .stat:last-child{border-bottom:none}
+  .lumi-dock{bottom:16px;right:16px}
+  .fab-top{bottom:16px;left:16px}
+}
+
+/* small helpers */
+.hidden{display:none !important}
+.fb-good{background:#d4f5e3;color:#15803d;padding:12px 16px;border-radius:12px;font-weight:600;margin-top:12px;animation:msgIn .3s}
+.fb-bad{background:#fde2e4;color:#b91c1c;padding:12px 16px;border-radius:12px;font-weight:600;margin-top:12px;animation:msgIn .3s}
+
+/* world resource cards */
+.world-card{
+  background:var(--surface);border:2px solid var(--line);
+  border-radius:var(--radius-lg);padding:22px 24px 20px;
+  cursor:pointer;transition:all .25s var(--ease-bounce);
+  position:relative;overflow:hidden;text-align:left;
+  box-shadow:0 3px 0 var(--line-2);display:block;
+}
+.world-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:var(--_c,var(--purple));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease);
+}
+.world-card:hover{transform:translateY(-4px);box-shadow:0 7px 0 var(--_c,var(--purple));border-color:var(--_c,var(--purple))}
+.world-card:hover::before{transform:scaleX(1)}
+.world-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.world-badge{padding:4px 10px;border-radius:7px;font-size:11.5px;font-weight:700;letter-spacing:-0.005em}
+.world-arrow{font-size:18px;color:var(--muted-2);transition:all .2s var(--ease);font-weight:600}
+.world-card:hover .world-arrow{color:var(--_c);transform:translate(2px,-2px)}
+.world-card h3{font-size:16.5px;font-weight:700;color:var(--ink);margin-bottom:8px;letter-spacing:-0.02em;line-height:1.3}
+.world-card p{font-size:13.5px;color:var(--muted);line-height:1.55;letter-spacing:-0.005em;margin-bottom:14px}
+.world-level{display:inline-block;font-size:11.5px;color:var(--_c,var(--purple));font-weight:700;letter-spacing:0.02em;padding:3px 9px;background:color-mix(in srgb,var(--_c,var(--purple)) 8%,transparent);border-radius:6px}
+
+/* responsive entry doors */
+@media(max-width:860px){
+  .entry-doors{grid-template-columns:1fr;gap:12px}
+}
+
+/* ───────── TRANSLATOR ───────── */
+.translator-card{
+  max-width:960px;margin:0 auto;background:var(--surface);
+  border-radius:var(--radius-lg);border:1px solid var(--line);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.trans-controls{padding:18px 24px;background:var(--surface-2);border-bottom:1px solid var(--line);display:flex;justify-content:center}
+.trans-lang-toggle{display:flex;gap:4px;background:var(--surface-3);padding:4px;border-radius:12px}
+.trans-dir{padding:9px 18px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--muted);transition:all .2s var(--ease);display:inline-flex;align-items:center;gap:8px;letter-spacing:-0.005em}
+.trans-dir .arrow{color:var(--muted-2);font-weight:400}
+.trans-dir:hover{color:var(--ink)}
+.trans-dir.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-xs)}
+.trans-dir.active .arrow{color:var(--purple)}
+.trans-body{display:grid;grid-template-columns:1fr 1fr}
+.trans-input-side,.trans-output-side{padding:24px;position:relative}
+.trans-input-side{border-right:1px solid var(--line)}
+.trans-input-side label,.trans-output-side label{display:block;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin-bottom:10px;font-family:"Geist Mono",monospace}
+.trans-input-side textarea{
+  width:100%;min-height:120px;resize:vertical;
+  border:none;background:transparent;font:inherit;font-size:22px;color:var(--ink);
+  outline:none;font-family:"Geist","Noto Kufi Arabic",sans-serif;letter-spacing:-0.01em;line-height:1.4;
+}
+.trans-input-side textarea::placeholder{color:var(--muted-2)}
+.trans-hints{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;align-items:center}
+.trans-hint-label{font-size:11.5px;color:var(--muted);font-weight:500}
+.trans-hint{padding:4px 10px;background:var(--purple-wash);color:var(--purple-deep);border-radius:6px;font-size:12px;font-weight:500;letter-spacing:-0.005em;transition:all .15s var(--ease)}
+.trans-hint:hover{background:var(--purple);color:white}
+.trans-output{
+  min-height:120px;padding:14px 16px;border-radius:12px;
+  background:linear-gradient(135deg,var(--lavender),var(--pink-bg));
+  font-size:22px;line-height:1.4;color:var(--ink);letter-spacing:-0.01em;
+  font-family:"Geist","Noto Kufi Arabic",sans-serif;
+}
+.trans-output.ar{font-family:"Noto Kufi Arabic",sans-serif;font-size:24px;direction:rtl;text-align:right}
+.trans-placeholder{color:var(--muted-2);font-size:16px}
+.trans-loader{display:inline-flex;align-items:center;gap:8px;color:var(--purple);font-size:15px}
+.trans-loader::before{content:"";width:16px;height:16px;border:2px solid var(--purple-tint);border-top-color:var(--purple);border-radius:50%;animation:spin 0.7s linear infinite}
+.trans-footer{display:flex;gap:8px;margin-top:14px}
+.trans-action{padding:7px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;font-size:12.5px;font-weight:500;color:var(--ink);display:inline-flex;align-items:center;gap:6px;transition:all .15s var(--ease);letter-spacing:-0.005em}
+.trans-action:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.trans-action svg{opacity:0.8}
+@media(max-width:720px){.trans-body{grid-template-columns:1fr}.trans-input-side{border-right:none;border-bottom:1px solid var(--line)}}
+
+/* ───────── LEADERBOARD ───────── */
+.leader-wrap{max-width:900px;margin:0 auto}
+.podium{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:12px;align-items:end;margin-bottom:40px;padding:20px 10px}
+.podium-spot{text-align:center;position:relative}
+.podium-crown{position:absolute;top:-28px;left:50%;transform:translateX(-50%);font-size:28px;animation:floatCrown 3s ease-in-out infinite}
+@keyframes floatCrown{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
+.podium-medal{font-size:28px;margin-bottom:6px}
+.podium-avatar{width:56px;height:56px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:24px;font-weight:700;color:var(--ink);border:3px solid var(--surface);box-shadow:var(--shadow-sm)}
+.podium-spot.first .podium-avatar{width:72px;height:72px;font-size:30px}
+.podium-name{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px;letter-spacing:-0.01em}
+.podium-spot.first .podium-name{font-size:14.5px}
+.podium-xp{font-size:13px;color:var(--muted);font-family:"Geist Mono",monospace;margin-bottom:12px}
+.podium-xp span{font-size:10px;letter-spacing:0.05em;opacity:0.7}
+.podium-bar{border-radius:12px 12px 0 0;color:white;display:grid;place-items:center;font-size:28px;font-weight:800;font-family:"Instrument Serif",serif;font-style:italic;box-shadow:inset 0 2px 0 rgba(255,255,255,0.3)}
+.leader-table{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--line);overflow:hidden;box-shadow:var(--shadow-xs)}
+.leader-table-head{display:grid;grid-template-columns:60px 1fr 100px 90px 90px;padding:12px 20px;background:var(--surface-2);border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;font-family:"Geist Mono",monospace}
+.leader-row{display:grid;grid-template-columns:60px 1fr 100px 90px 90px;padding:14px 20px;align-items:center;border-bottom:1px solid var(--line);transition:background .15s var(--ease)}
+.leader-row:last-child{border-bottom:none}
+.leader-row:hover{background:var(--surface-2)}
+.leader-row .rank{font-family:"Instrument Serif",serif;font-size:22px;font-style:italic;color:var(--muted)}
+.leader-row .s-name{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--ink);letter-spacing:-0.01em}
+.leader-row .avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700}
+.leader-row .s-class{font-size:12.5px;color:var(--muted);font-family:"Geist Mono",monospace}
+.leader-row .streak{font-size:13.5px;color:var(--streak-orange,#FF8E3C);font-weight:600}
+.leader-row .xp{font-size:14.5px;font-weight:700;color:var(--ink);font-family:"Geist Mono",monospace;letter-spacing:-0.01em}
+.podium-empty .podium-avatar.empty{background:linear-gradient(135deg,#F4F4F5,#E4E4E7);color:var(--muted-2);border:2px dashed var(--line-2)}
+.podium-empty .podium-bar.empty{background:linear-gradient(180deg,#E4E4E7,#D4D4D8);opacity:0.6}
+.podium-empty .muted-name,.podium-empty .muted-xp{color:var(--muted-2)}
+.empty-state{
+  background:var(--surface);border:2px dashed var(--line-2);
+  border-radius:var(--radius-lg);padding:40px 32px;text-align:center;
+  max-width:560px;margin:0 auto 24px;
+}
+.empty-state .empty-emoji{font-size:48px;margin-bottom:14px}
+.empty-state h3{font-size:22px;font-weight:600;color:var(--ink);margin-bottom:8px;letter-spacing:-0.02em}
+.empty-state p{font-size:14px;color:var(--muted);line-height:1.6;max-width:420px;margin:0 auto;letter-spacing:-0.005em}
+.leader-note{
+  margin-top:24px;padding:16px 20px;
+  background:linear-gradient(135deg,var(--accent-amber),var(--accent-peach));
+  border-radius:var(--radius);display:flex;gap:12px;align-items:flex-start;
+  border:1px solid rgba(244,185,66,0.3);
+}
+.leader-note span{font-size:24px;line-height:1}
+.leader-note p{font-size:13.5px;color:var(--ink);line-height:1.6;letter-spacing:-0.005em;margin:0}
+.leader-note b{color:var(--accent-amber-ink);font-weight:700}
+@media(max-width:720px){
+  .podium{grid-template-columns:1fr;gap:20px}
+  .podium-bar{height:16px !important;border-radius:12px}
+  .leader-table-head,.leader-row{grid-template-columns:40px 1fr 70px;font-size:12px;padding:12px}
+  .leader-table-head span:nth-child(4),.leader-table-head span:nth-child(5),.leader-row .streak,.leader-row .xp{display:none}
+}
+
+/* ───────── FAMILY CARDS with illustrations ───────── */
+.family-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:1100px;margin:0 auto}
+.family-card{
+  background:var(--surface);padding:24px 22px;border-radius:var(--radius-lg);
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  transition:all .25s var(--ease-bounce);text-align:center;
+}
+.family-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.family-illust{width:120px;height:120px;margin:0 auto 14px;transition:transform .4s var(--ease-bounce)}
+.family-card:hover .family-illust{transform:scale(1.08) rotate(-3deg)}
+.family-illust svg{width:100%;height:100%}
+.family-card h4{font-size:16.5px;font-weight:700;color:var(--ink);margin-bottom:4px;letter-spacing:-0.02em}
+.family-ar{font-size:14px;color:var(--purple-deep);font-weight:600;margin-bottom:10px;letter-spacing:0}
+.family-text{font-size:13px;color:var(--muted);line-height:1.6;letter-spacing:-0.005em;margin-bottom:6px}
+.family-text:last-child{margin-bottom:0}
+.family-text.ar{font-size:13px;color:var(--muted);line-height:1.7;direction:rtl}
+.family-card.family-mint{background:linear-gradient(145deg,#FFF 0%,var(--mint-bg) 100%);border-color:rgba(32,181,133,0.2)}
+.family-card.family-sky{background:linear-gradient(145deg,#FFF 0%,var(--sky-bg) 100%);border-color:rgba(79,179,240,0.2)}
+.family-card.family-peach{background:linear-gradient(145deg,#FFF 0%,var(--peach-bg) 100%);border-color:rgba(255,133,102,0.2)}
+.family-card.family-pink{background:linear-gradient(145deg,#FFF 0%,var(--pink-bg) 100%);border-color:rgba(240,106,166,0.2)}
+
+/* ───────── ASSESSMENT (Pre/Post) ───────── */
+.assess-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1000px;margin:0 auto}
+.assess-card{
+  background:var(--surface);border-radius:var(--radius-lg);padding:26px 24px;
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;position:relative;overflow:hidden;
+}
+.assess-card.pre{border-top:4px solid var(--purple)}
+.assess-card.post{border-top:4px solid var(--accent-amber-deep)}
+.assess-card.growth{border-top:4px solid var(--accent-mint-deep)}
+.assess-badge{
+  display:inline-block;padding:4px 10px;background:var(--surface-3);
+  color:var(--muted);border-radius:6px;font-size:11px;font-weight:500;
+  letter-spacing:-0.005em;margin-bottom:12px;width:fit-content;
+}
+.assess-card.growth .assess-badge{background:var(--mint-bg);color:var(--accent-mint-ink)}
+.assess-icon{font-size:36px;margin-bottom:10px}
+.assess-card h3{font-size:22px;font-weight:600;color:var(--ink);margin-bottom:6px;letter-spacing:-0.02em}
+.assess-card > p{font-size:13.5px;color:var(--muted);line-height:1.55;margin-bottom:14px;letter-spacing:-0.005em}
+.assess-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:var(--surface-2);padding:12px;border-radius:12px;margin-top:auto}
+.assess-stat{text-align:center}
+.assess-stat b{display:block;font-size:17px;font-weight:700;color:var(--ink);font-family:"Instrument Serif",serif;font-style:italic;letter-spacing:-0.01em}
+.assess-stat span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;letter-spacing:-0.005em}
+.growth-visual{background:var(--surface-2);padding:16px;border-radius:12px;min-height:84px;display:flex;align-items:center;justify-content:center;margin-top:auto}
+.growth-placeholder{font-size:12.5px;color:var(--muted-2);text-align:center;line-height:1.5;letter-spacing:-0.005em}
+.growth-bars{display:flex;align-items:flex-end;gap:12px;width:100%;height:60px}
+.growth-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.growth-bar{width:100%;border-radius:6px 6px 0 0;min-height:4px;position:relative;transition:height .6s var(--ease-bounce)}
+.growth-bar.pre{background:linear-gradient(180deg,var(--purple),var(--purple-deep))}
+.growth-bar.post{background:linear-gradient(180deg,var(--accent-mint-deep),#19946D)}
+.growth-bar-label{font-size:10px;color:var(--muted);font-family:"Geist Mono",monospace;letter-spacing:-0.005em}
+.growth-delta{font-size:24px;font-weight:700;font-family:"Instrument Serif",serif;font-style:italic;color:var(--accent-mint-deep);text-align:center;margin-top:8px}
+.growth-delta.negative{color:var(--accent-peach-deep)}
+@media(max-width:860px){.assess-grid{grid-template-columns:1fr}}
+
+/* ───────── ASSESSMENT MODAL ───────── */
+.assess-modal{display:none;position:fixed;inset:0;background:rgba(10,10,15,.65);z-index:200;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}
+.assess-modal.show{display:flex}
+.assess-modal-box{background:var(--surface);border-radius:20px;max-width:680px;width:100%;max-height:92vh;overflow-y:auto;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+.assess-head{padding:24px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.assess-head h3{font-size:20px;font-weight:600;letter-spacing:-0.02em}
+.assess-head .q-counter{font-size:12.5px;color:var(--muted);font-family:"Geist Mono",monospace}
+.assess-progress{height:4px;background:var(--surface-3);position:relative}
+.assess-progress-bar{height:100%;background:linear-gradient(90deg,var(--purple),var(--accent-mint-deep));transition:width .3s var(--ease);width:0}
+.assess-body{padding:28px}
+.assess-q{font-size:17px;font-weight:600;color:var(--ink);margin-bottom:18px;letter-spacing:-0.015em;line-height:1.4}
+.assess-opts{display:grid;gap:8px}
+.assess-opt{padding:14px 16px;background:var(--surface-2);border:2px solid var(--line);border-radius:12px;cursor:pointer;font-size:14.5px;font-weight:500;transition:all .15s var(--ease);text-align:left;letter-spacing:-0.005em}
+.assess-opt:hover{border-color:var(--purple);background:var(--surface)}
+.assess-opt.selected{border-color:var(--purple);background:var(--purple-wash);color:var(--purple-deep)}
+.assess-foot{padding:16px 28px 24px;display:flex;justify-content:space-between;align-items:center}
+.assess-done{text-align:center;padding:40px 30px}
+.assess-done .big-score{font-family:"Instrument Serif",serif;font-size:72px;font-style:italic;color:var(--purple);line-height:1}
+.assess-done h3{font-size:24px;margin:14px 0 8px;font-weight:600}
+.assess-done p{color:var(--muted);font-size:14px;line-height:1.6;max-width:400px;margin:0 auto 20px}
+
+/* ───────── RESEARCH DETAILS (collapsed) ───────── */
+.research-details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.research-details summary{
+  padding:16px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+  font-size:14px;color:var(--ink);list-style:none;transition:background .15s var(--ease);
+}
+.research-details summary::-webkit-details-marker{display:none}
+.research-details summary:hover{background:var(--surface-2)}
+.research-sum-left{display:flex;align-items:center;gap:12px}
+.research-badge{padding:3px 9px;background:var(--purple-wash);color:var(--purple-deep);border-radius:6px;font-size:11.5px;font-weight:600;letter-spacing:-0.005em}
+.research-details summary b{font-weight:600;letter-spacing:-0.01em}
+.research-chevron{color:var(--muted);transition:transform .2s var(--ease)}
+.research-details[open] .research-chevron{transform:rotate(180deg)}
+.research-details[open] summary{border-bottom:1px solid var(--line)}
+.research-details .ref-item{
+  padding:12px 20px;background:var(--surface-2);border-radius:10px;
+  font-size:13px;line-height:1.6;color:var(--ink);letter-spacing:-0.005em;
+}
+.research-details .ref-item b{color:var(--purple-deep)}
+.research-details .ref-item a{color:var(--purple);text-decoration:underline}
+.research-details > div{padding:0 20px 20px}
+
+/* bridge quote (no longer used in markup, kept for safety) */
+.bridge{display:none}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ TOP ANNOUNCEMENT STRIP ═══════════════════ -->
+<div class="top-strip">
+  <div class="top-strip-school">
+    <img src="school-logo.png" alt="شعار المدرسة">
+    <div class="school-info">
+      <span class="school-name">المتوسطة الأربعون بالطائف</span>
+      <span class="school-sub">Al-Arba'een Intermediate · Taif</span>
+    </div>
+  </div>
+  <div class="top-strip-staff">
+    <span class="staff-item">
+      <span class="staff-label">المديرة</span> <b>أ. عبير السفياني</b>
+    </span>
+    <span class="staff-item">
+      <span class="staff-label">المعلمة</span> <b>أ. منال الثبيتي</b>
+    </span>
+  </div>
+</div>
+
+<!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<nav class="navbar">
+  <a href="#home" class="brand">
+    <span class="brand-mark">L</span>
+    <span class="brand-text">Lingo Lane<small>Super Goal 1 · 1st Intermediate</small></span>
+  </a>
+  <div class="nav-links">
+    <a href="#units-section" class="active">Units</a>
+    <a href="#leaderboard">Geeks</a>
+    <a href="#games-section">Games</a>
+    <a href="#translator">Translator</a>
+    <a href="#parents">Family</a>
+  </div>
+  <button class="teacher-btn" onclick="openTeacher()">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+    For Teachers
+  </button>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section id="home" class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        <span>1st Intermediate · Term 1 · <b>Super Goal 1</b></span>
+      </div>
+      <h1>Learn English,<br><em>at your own pace.</em></h1>
+      <p>A full-semester English studio built for 1st Intermediate girls at المتوسطة الأربعون بالطائف. Curriculum + enrichment · pre/post measurement · interactive games · Lumi as your guide.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" onclick="scrollToDoors()">
+          Start learning
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+        <a href="#research-section" class="btn btn-ghost">
+          How it works
+        </a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="lumi-stage">
+        <span class="hero-sparkle s1">✨</span>
+        <span class="hero-sparkle s2">⭐</span>
+        <span class="hero-sparkle s3">💫</span>
+        <div class="lumi-ring"></div>
+        <div class="lumi-speech" id="lumiSpeech">Hi there! 👋</div>
+        <img src="lumi-mascot.png" alt="Lumi, your learning guide" class="lumi-float" id="lumiHero" onclick="lumiWaveNow()">
+        <div class="lumi-badge">
+          <span class="avatar-dot"></span>
+          <span class="txt"><b>Lumi is online</b><span>Click me!</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── THREE ENTRY DOORS ─── -->
+  <div class="entry-doors" id="entryDoors">
+    <button class="door student" onclick="openEntry('student')">
+      <div class="door-emoji">🎒</div>
+      <h3>I'm a student</h3>
+      <p>Pick your classroom, then your name. No password needed — your progress saves here.</p>
+      <span class="door-cta">Enter classroom</span>
+    </button>
+    <button class="door teacher" onclick="openEntry('teacher')">
+      <div class="door-emoji">👩‍🏫</div>
+      <h3>I'm the teacher</h3>
+      <p>Sign in with your email. We'll generate your password the first time.</p>
+      <span class="door-cta">Teacher sign-in</span>
+    </button>
+    <button class="door visitor" onclick="openEntry('visitor')">
+      <div class="door-emoji">👀</div>
+      <h3>Just visiting</h3>
+      <p>Take a quick tour of the platform — explore units, games, and features.</p>
+      <span class="door-cta">Start tour</span>
+    </button>
+  </div>
+
+  <!-- Student entry (class → name) -->
+  <div class="entry-form" id="form-student">
+    <div class="form-head">
+      <div class="emoji" style="background:var(--purple-wash)">🎒</div>
+      <div><h3>Welcome, student!</h3><p>Pick your classroom and your name.</p></div>
+    </div>
+    <label for="classSelect">Choose your classroom</label>
+    <select id="classSelect" onchange="loadClassRoster(this.value)">
+      <option value="">— اختاري فصلكِ · Select classroom —</option>
+      <option value="1-1">أول متوسط ١-١ · 1st Intermediate 1-1</option>
+      <option value="1-2">أول متوسط ١-٢ · 1st Intermediate 1-2</option>
+      <option value="1-3">أول متوسط ١-٣ · 1st Intermediate 1-3</option>
+    </select>
+    <label style="margin-top:14px">Find your name</label>
+    <div class="pick-grid" id="namePickGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;max-height:220px;overflow-y:auto">
+      <p style="color:var(--muted-2);font-size:13px;grid-column:1/-1;text-align:center;padding:30px 0">Pick a classroom first ↑</p>
+    </div>
+    <div class="form-actions">
+      <span class="form-back" onclick="closeEntry()">← Back</span>
+    </div>
+  </div>
+
+  <!-- Teacher entry (email + generated password) -->
+  <div class="entry-form" id="form-teacher">
+    <div class="form-head">
+      <div class="emoji" style="background:#E8F5FF">👩‍🏫</div>
+      <div><h3>Teacher sign-in</h3><p>Enter your email — we'll generate a secure password for you.</p></div>
+    </div>
+    <label for="teacherEmail">Teacher email · البريد الإلكتروني للمعلمة</label>
+    <input type="email" id="teacherEmail" placeholder="black0mn0@gmail.com" autocomplete="email">
+    <div id="pwdResult" style="display:none"></div>
+    <div class="form-actions">
+      <span class="form-back" onclick="closeEntry()">← Back</span>
+      <button class="btn btn-primary" style="height:46px;padding:0 20px" onclick="teacherSignIn()">Sign in</button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:14px;line-height:1.5">First time? We'll generate your password automatically. Save it — you'll use it next time with the same email.</p>
+  </div>
+
+  <!-- Visitor entry -->
+  <div class="entry-form" id="form-visitor">
+    <div class="form-head">
+      <div class="emoji" style="background:#FFF7E0">👀</div>
+      <div><h3>You're a visitor</h3><p>Explore freely — your progress won't be saved.</p></div>
+    </div>
+    <p style="color:var(--muted);font-size:14px;line-height:1.6;margin:10px 0 18px">You can preview every unit, try the games, and chat with Lumi. For saved progress and personalized reports, enter as a student with your classroom.</p>
+    <div class="form-actions">
+      <span class="form-back" onclick="closeEntry()">← Back</span>
+      <button class="btn btn-primary" style="height:46px;padding:0 20px" onclick="visitorStart()">Start tour</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ UNITS GRID ═══════════════════ -->
+<section id="units-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">01 — Curriculum</div>
+      <h2 class="section-title">The <em>semester</em>, mapped.</h2>
+      <p class="section-sub">Eight units, in the order your textbook covers them. Each one has four tracks — pick the pace that fits you today.</p>
+    </div>
+    <div class="units-grid" id="unitsGrid"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PRE/POST ASSESSMENT ═══════════════════ -->
+<section id="assessment" style="background:linear-gradient(180deg,#F8F3FF 0%,#EFF7FE 100%)">
+  <div class="wrap" style="max-width:1000px">
+    <div class="section-head">
+      <div class="section-tag">02 — Measure the impact · قياس الأثر</div>
+      <h2 class="section-title">Pre &amp; Post <em>Assessment</em>.</h2>
+      <p class="section-sub">Take the pre-test before you start, then the post-test at the end of the semester. Your growth is tracked automatically and printed in your personal report.</p>
+    </div>
+    <div class="assess-grid">
+      <div class="assess-card pre">
+        <div class="assess-badge">Start of semester</div>
+        <div class="assess-icon">📝</div>
+        <h3>Pre-test</h3>
+        <p>20 questions covering all 8 units. Take it once, before you start the lessons.</p>
+        <div class="assess-stats" id="preStats">
+          <div class="assess-stat"><b>—</b><span>Score</span></div>
+          <div class="assess-stat"><b>—</b><span>Correct</span></div>
+          <div class="assess-stat"><b>Not taken</b><span>Status</span></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px" onclick="startAssessment('pre')">
+          Take pre-test
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+
+      <div class="assess-card post">
+        <div class="assess-badge">End of semester</div>
+        <div class="assess-icon">🎯</div>
+        <h3>Post-test</h3>
+        <p>Same 20 questions — retake to measure your growth across the semester.</p>
+        <div class="assess-stats" id="postStats">
+          <div class="assess-stat"><b>—</b><span>Score</span></div>
+          <div class="assess-stat"><b>—</b><span>Correct</span></div>
+          <div class="assess-stat"><b>Locked</b><span>Status</span></div>
+        </div>
+        <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:16px" onclick="startAssessment('post')">
+          Take post-test
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+
+      <div class="assess-card growth" id="growthCard">
+        <div class="assess-badge growth-badge">Your growth · تقدّمكِ</div>
+        <div class="assess-icon">📈</div>
+        <h3>Impact</h3>
+        <p>Your improvement from pre to post — the measure of your learning.</p>
+        <div class="growth-visual" id="growthVisual">
+          <div class="growth-placeholder">Complete both tests to see your growth</div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px;background:var(--accent-mint-deep)" onclick="downloadMyReport()">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:14px;height:14px"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+          Download report (PDF)
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ LEADERBOARD (moved up for visibility) ═══════════════════ -->
+<section id="leaderboard" style="background:linear-gradient(180deg,#FFF3EC 0%,#FFEEF5 100%)">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">02 — Geek of the Week · متفوقة الأسبوع</div>
+      <h2 class="section-title">Meet this week's <em>Geeks</em>.</h2>
+      <p class="section-sub">Earn XP by completing lessons, quizzes, and games. Keep your streak alive to climb the ranks and claim the title of <b>Geek of the Week</b>.</p>
+    </div>
+    <div class="leader-wrap">
+      <div class="podium podium-empty">
+        <div class="podium-spot second">
+          <div class="podium-medal">🥈</div>
+          <div class="podium-avatar empty">?</div>
+          <div class="podium-name muted-name">Awaiting Geek</div>
+          <div class="podium-xp muted-xp">— <span>XP</span></div>
+          <div class="podium-bar empty" style="height:70px"><span>2</span></div>
+        </div>
+        <div class="podium-spot first">
+          <div class="podium-medal">👑</div>
+          <div class="podium-avatar empty">?</div>
+          <div class="podium-name muted-name">Awaiting Geek</div>
+          <div class="podium-xp muted-xp">— <span>XP</span></div>
+          <div class="podium-bar empty" style="height:100px"><span>1</span></div>
+        </div>
+        <div class="podium-spot third">
+          <div class="podium-medal">🥉</div>
+          <div class="podium-avatar empty">?</div>
+          <div class="podium-name muted-name">Awaiting Geek</div>
+          <div class="podium-xp muted-xp">— <span>XP</span></div>
+          <div class="podium-bar empty" style="height:50px"><span>3</span></div>
+        </div>
+      </div>
+      <div class="empty-state">
+        <div class="empty-emoji">🤓</div>
+        <h3>Be the first Geek of the Week</h3>
+        <p>No scores yet. As soon as you and your classmates start learning, your names will appear here — ranked by XP earned from lessons, quizzes, and games.</p>
+        <button class="btn btn-primary" onclick="scrollToDoors()" style="margin-top:18px">
+          Start earning XP
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+      <div class="leader-note">
+        <span>🏆</span>
+        <p><b>How to climb the ranks:</b> Complete a unit (+100 XP) · Ace a quiz (+50 XP) · Win a game (+30 XP) · Maintain your daily streak for bonus multipliers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ GAMES LOUNGE ═══════════════════ -->
+<section id="games-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">03 — Practice</div>
+      <h2 class="section-title">Learn by <em>playing</em>.</h2>
+      <p class="section-sub">Four quick games to practice vocabulary, grammar, and listening when you have ten minutes to spare.</p>
+    </div>
+    <div class="games-grid">
+      <div class="game-tile" onclick="openGame('match')">
+        <span class="game-icon">🎯</span>
+        <h3>Word Match</h3>
+        <p>Match English words with their meanings as fast as you can.</p>
+        <span class="play-btn">Play Now</span>
+      </div>
+      <div class="game-tile" onclick="openGame('scramble')">
+        <span class="game-icon">🔤</span>
+        <h3>Sentence Scramble</h3>
+        <p>Rebuild scrambled sentences in the correct order.</p>
+        <span class="play-btn">Play Now</span>
+      </div>
+      <div class="game-tile" onclick="openGame('listen')">
+        <span class="game-icon">🎧</span>
+        <h3>Listen & Pick</h3>
+        <p>Hear the sentence and choose what you heard.</p>
+        <span class="play-btn">Play Now</span>
+      </div>
+      <div class="game-tile" onclick="openGame('grammar')">
+        <span class="game-icon">⚡</span>
+        <h3>Grammar Zap</h3>
+        <p>Quick-fire grammar challenges with instant feedback.</p>
+        <span class="play-btn">Play Now</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ TRANSLATOR TOOL ═══════════════════ -->
+<section id="translator" style="background:linear-gradient(180deg,#F0F7FE 0%,#FDF8F0 100%)">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">04 — Your Translator · مترجمك</div>
+      <h2 class="section-title">Translate <em>instantly</em>.</h2>
+      <p class="section-sub">Stuck on a word? Type it here. Translate between English and Arabic with examples from your units.</p>
+    </div>
+    <div class="translator-card">
+      <div class="trans-controls">
+        <div class="trans-lang-toggle">
+          <button class="trans-dir active" data-dir="en-ar" onclick="setTransDir('en-ar',this)">
+            <span>English</span> <span class="arrow">→</span> <span>عربي</span>
+          </button>
+          <button class="trans-dir" data-dir="ar-en" onclick="setTransDir('ar-en',this)">
+            <span>عربي</span> <span class="arrow">→</span> <span>English</span>
+          </button>
+        </div>
+      </div>
+      <div class="trans-body">
+        <div class="trans-input-side">
+          <label>Type here · اكتبي هنا</label>
+          <textarea id="transInput" placeholder="hello" oninput="handleTransInput()" rows="4"></textarea>
+          <div class="trans-hints">
+            <span class="trans-hint-label">Try:</span>
+            <button class="trans-hint" onclick="setTransExample('hello')">hello</button>
+            <button class="trans-hint" onclick="setTransExample('family')">family</button>
+            <button class="trans-hint" onclick="setTransExample('favorite color')">favorite color</button>
+            <button class="trans-hint" onclick="setTransExample('good morning')">good morning</button>
+          </div>
+        </div>
+        <div class="trans-output-side">
+          <label>Translation · الترجمة</label>
+          <div id="transOutput" class="trans-output">
+            <span class="trans-placeholder">Translation will appear here...</span>
+          </div>
+          <div class="trans-footer">
+            <button class="trans-action" onclick="speakTransOutput()">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              Listen
+            </button>
+            <button class="trans-action" onclick="copyTransOutput()">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ RESEARCH (collapsed, for teachers) ═══════════════════ -->
+<section id="research-section" style="padding:50px clamp(20px,4vw,56px);background:var(--surface-2);border-top:1px solid var(--line)">
+  <div class="wrap" style="max-width:860px">
+    <details class="research-details">
+      <summary>
+        <span class="research-sum-left">
+          <span class="research-badge">📚 For educators</span>
+          <b>Research foundations · المرجعية العلمية</b>
+        </span>
+        <span class="research-chevron">↓</span>
+      </summary>
+      <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:16px 0">Lingo Lane's design rests on four established frameworks in language-learning pedagogy and educational measurement:</p>
+      <div style="display:grid;gap:14px">
+        <div class="ref-item"><b>CEFR Framework</b> — Council of Europe (2020). <i>Common European Framework of Reference for Languages, Companion Volume.</i> <a href="https://www.coe.int/en/web/common-european-framework-reference-languages" target="_blank">coe.int</a></div>
+        <div class="ref-item"><b>Differentiated Instruction</b> — Tomlinson, C. A. (2017). <i>How to Differentiate Instruction in Academically Diverse Classrooms</i> (3rd ed.). ASCD.</div>
+        <div class="ref-item"><b>Comprehensible Input (i+1)</b> — Krashen, S. D. (1985). <i>The Input Hypothesis: Issues and Implications.</i> Longman.</div>
+        <div class="ref-item"><b>Formative Assessment</b> — Hattie, J. (2023). <i>Visible Learning: The Sequel.</i> Routledge.</div>
+        <div class="ref-item"><b>Saudi Vision 2030</b> — <i>Human Capability Development Program 2021-2025.</i> <a href="https://www.vision2030.gov.sa" target="_blank">vision2030.gov.sa</a></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ═══════════════════ WORLD RESOURCES ═══════════════════ -->
+<section id="world-resources" style="background:linear-gradient(180deg,var(--pink-bg) 0%,var(--lavender) 100%)">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">05 — Explore · استكشفي</div>
+      <h2 class="section-title">Learn beyond <em>the classroom</em>.</h2>
+      <p class="section-sub">Six trusted global websites to practice English every day. Free, safe, and designed for learners at your level.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:1200px;margin:0 auto">
+
+      <a href="https://learnenglishteens.britishcouncil.org" target="_blank" rel="noopener" class="world-card" style="--_c:#E31837">
+        <div class="world-head">
+          <div class="world-badge" style="background:#FFE5E8;color:#B5162B">🇬🇧 Trusted</div>
+          <span class="world-arrow">↗</span>
+        </div>
+        <h3>British Council — LearnEnglish Teens</h3>
+        <p>Lessons, listening, games and grammar for teens. Written by Cambridge-trained experts.</p>
+        <span class="world-level">A1 → B2 · Free</span>
+      </a>
+
+      <a href="https://www.bbc.co.uk/learningenglish" target="_blank" rel="noopener" class="world-card" style="--_c:#BB1919">
+        <div class="world-head">
+          <div class="world-badge" style="background:#FFE5E8;color:#8B1515">📺 BBC</div>
+          <span class="world-arrow">↗</span>
+        </div>
+        <h3>BBC Learning English</h3>
+        <p>Short videos and audio lessons. Daily news in simple English — perfect for listening practice.</p>
+        <span class="world-level">A1 → C1 · Free</span>
+      </a>
+
+      <a href="https://www.duolingo.com" target="_blank" rel="noopener" class="world-card" style="--_c:#58CC02">
+        <div class="world-head">
+          <div class="world-badge" style="background:#E8F8E0;color:#2E7A00">🦉 App</div>
+          <span class="world-arrow">↗</span>
+        </div>
+        <h3>Duolingo</h3>
+        <p>Fun 10-minute daily lessons. Build a streak, earn XP, and compete with friends — on web or mobile.</p>
+        <span class="world-level">All levels · Free</span>
+      </a>
+
+      <a href="https://www.oxfordlearnersdictionaries.com" target="_blank" rel="noopener" class="world-card" style="--_c:#002147">
+        <div class="world-head">
+          <div class="world-badge" style="background:#E0E7F5;color:#001E42">📚 Dictionary</div>
+          <span class="world-arrow">↗</span>
+        </div>
+        <h3>Oxford Learner's Dictionary</h3>
+        <p>Every word with meaning, pronunciation (US + UK), and example sentences. Your essential tool.</p>
+        <span class="world-level">All levels · Free</span>
+      </a>
+
+      <a href="https://www.khanacademy.org" target="_blank" rel="noopener" class="world-card" style="--_c:#14BF96">
+        <div class="world-head">
+          <div class="world-badge" style="background:#E0F7F0;color:#0F7A60">🎓 Academy</div>
+          <span class="world-arrow">↗</span>
+        </div>
+        <h3>Khan Academy</h3>
+        <p>Free video lessons in English on every subject — math, science, grammar. Great for school and beyond.</p>
+        <span class="world-level">All levels · Free</span>
+      </a>
+
+      <a href="https://elllo.org" target="_blank" rel="noopener" class="world-card" style="--_c:#F59E0B">
+        <div class="world-head">
+          <div class="world-badge" style="background:#FFF4D4;color:#8A5A0F">🎧 Listening</div>
+          <span class="world-arrow">↗</span>
+        </div>
+        <h3>ELLLO — English Listening</h3>
+        <p>Thousands of listening lessons with real conversations from native speakers worldwide.</p>
+        <span class="world-level">A1 → C1 · Free</span>
+      </a>
+
+    </div>
+    <p style="text-align:center;margin-top:36px;font-size:13.5px;color:var(--muted);max-width:620px;margin-left:auto;margin-right:auto;line-height:1.6">
+      ℹ️ These are external websites, independent from Lingo Lane. Ask your teacher or a family member before creating accounts.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════ FAMILY CORNER ═══════════════════ -->
+<section id="parents" style="background:linear-gradient(180deg,var(--mint-bg) 0%,var(--cream) 100%);border-top:1px solid rgba(32,181,133,0.15)">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">06 — Family · الأسرة</div>
+      <h2 class="section-title">For parents · <em>للوالدين</em></h2>
+      <p class="section-sub">Your involvement multiplies your daughter's learning — even when you don't speak English yourself.<br><span class="ar" style="color:var(--muted);font-size:15px;display:inline-block;margin-top:8px">مشاركتكم تضاعف تعلّم ابنتكم — حتى لو لم تتحدثوا الإنجليزية.</span></p>
+    </div>
+    <div class="family-grid">
+
+      <div class="family-card family-mint">
+        <div class="family-illust">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="56" fill="#D1F5E8"/>
+            <rect x="32" y="48" width="56" height="42" rx="4" fill="#20B585"/>
+            <rect x="36" y="52" width="48" height="26" rx="2" fill="#FFF"/>
+            <circle cx="60" cy="38" r="12" fill="#FFE8A3"/>
+            <path d="M48 34 Q60 28 72 34" stroke="#F4B942" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <rect x="26" y="88" width="68" height="4" rx="2" fill="#0F5940" opacity="0.3"/>
+          </svg>
+        </div>
+        <h4>Create a quiet space</h4>
+        <p class="family-ar ar">هيّئي مكاناً هادئاً</p>
+        <p class="family-text">Twenty focused minutes a day beat two distracted hours.</p>
+        <p class="family-text ar">عشرون دقيقة بتركيز خير من ساعتين مع التشتّت.</p>
+      </div>
+
+      <div class="family-card family-sky">
+        <div class="family-illust">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="56" fill="#D4EBFA"/>
+            <rect x="30" y="38" width="60" height="50" rx="6" fill="#FFF"/>
+            <polyline points="38,78 50,62 62,70 76,48 86,54" stroke="#4FB3F0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="50" cy="62" r="3" fill="#4FB3F0"/>
+            <circle cx="62" cy="70" r="3" fill="#4FB3F0"/>
+            <circle cx="76" cy="48" r="3" fill="#4FB3F0"/>
+            <circle cx="86" cy="54" r="4" fill="#20B585"/>
+            <text x="82" y="42" font-size="16" fill="#20B585">★</text>
+          </svg>
+        </div>
+        <h4>Check her progress</h4>
+        <p class="family-ar ar">تابعي تقدّمها</p>
+        <p class="family-text">Ask about her pre/post scores. Celebrate every improvement.</p>
+        <p class="family-text ar">اسأليها عن نتائجها القبلية والبعدية. احتفلي بكل تحسّن.</p>
+      </div>
+
+      <div class="family-card family-peach">
+        <div class="family-illust">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="56" fill="#FFDCCC"/>
+            <path d="M40 45 L60 45 Q74 45 74 60 L74 78 Q74 82 70 82 L62 82 Q58 82 58 78 L58 70 Q58 66 62 66 L68 66" stroke="#FF8566" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M40 45 Q40 30 60 30 Q80 30 80 45" stroke="#FF8566" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="42" cy="75" r="8" fill="#FF8566"/>
+            <path d="M34 70 Q42 65 50 70" stroke="#FFF" stroke-width="2" fill="none"/>
+            <text x="22" y="55" font-size="14">🎵</text>
+            <text x="86" y="50" font-size="14">🎵</text>
+          </svg>
+        </div>
+        <h4>Listen together</h4>
+        <p class="family-ar ar">استمعي معها</p>
+        <p class="family-text">Let her read aloud. You don't need to understand every word.</p>
+        <p class="family-text ar">اطلبي منها القراءة بصوت مرتفع. لا حاجة لفهم كل كلمة.</p>
+      </div>
+
+      <div class="family-card family-pink">
+        <div class="family-illust">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="56" fill="#FFD6E8"/>
+            <path d="M28 48 Q28 38 38 38 L72 38 Q82 38 82 48 L82 68 Q82 78 72 78 L50 78 L40 86 L40 78 Q28 78 28 68 Z" fill="#F06AA6"/>
+            <circle cx="45" cy="58" r="3" fill="#FFF"/>
+            <circle cx="55" cy="58" r="3" fill="#FFF"/>
+            <circle cx="65" cy="58" r="3" fill="#FFF"/>
+            <path d="M90 50 Q96 50 96 58 L96 70 Q96 78 88 78 L80 78" fill="#FFB4D4"/>
+          </svg>
+        </div>
+        <h4>Talk to her teacher</h4>
+        <p class="family-ar ar">تواصلي مع المعلمة</p>
+        <p class="family-text">Ms. Manal shares your daughter's full report any time.</p>
+        <p class="family-text ar">الأستاذة منال ترسل تقريراً كاملاً عن ابنتكم في أي وقت.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div class="foot-wrap">
+    <div class="foot-brand">
+      <a href="#home" class="brand" style="margin-bottom:16px;display:inline-flex">
+        <span class="brand-mark">L</span>
+        <span class="brand-text">Lingo Lane<small style="color:rgba(255,255,255,0.4)">Super Goal 1</small></span>
+      </a>
+      <p>An interactive English learning studio built for Grade 7 students at Al-Arba'een Intermediate School, Taif. Grounded in CEFR progression and differentiated instruction.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Platform</h4>
+      <a href="#units-section">Units</a>
+      <a href="#games-section">Games</a>
+      <a href="#research-section">Research</a>
+      <a href="#parents">For Families</a>
+    </div>
+    <div class="foot-col">
+      <h4>Classroom</h4>
+      <p>المتوسطة الأربعون بالطائف</p>
+      <p>المديرة: أ. عبير السفياني</p>
+      <p>المعلمة: أ. منال الثبيتي</p>
+      <p>English · 1st Intermediate</p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div>© 2026 · Lingo Lane</div>
+    <div class="signature">تصميم: Research by Eman</div>
+  </div>
+</footer>
+
+<!-- ═══════════════════ MODAL OVERLAY ═══════════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<!-- ═══════════════════ LUMI ASSISTANT ═══════════════════ -->
+<div class="lumi-dock">
+  <button class="lumi-btn" onclick="toggleLumi()" aria-label="Open Lumi assistant">
+    <img src="lumi-mascot.png" alt="Lumi">
+    <span class="online-dot"></span>
+  </button>
+  <div class="lumi-panel" id="lumiPanel">
+    <button class="lumi-close" onclick="toggleLumi()" aria-label="Close">✕</button>
+    <div class="lumi-head">
+      <div class="lumi-head-top">
+        <div class="avatar-stack">
+          <div class="avatar"><img src="lumi-mascot.png" alt="Lumi"></div>
+          <span class="avatar-status"></span>
+        </div>
+        <div class="info">
+          <b>Lumi</b>
+          <small>Online · replies instantly</small>
+        </div>
+        <div class="lang-switch">
+          <button class="active" onclick="setLumiLang('en',this)">EN</button>
+          <button onclick="setLumiLang('ar',this)">AR</button>
+        </div>
+      </div>
+      <div class="lumi-greeting">
+        <h4>Hey there 👋 <em>How can I help?</em></h4>
+        <p>Ask about any lesson, word, or grammar point. I'll keep it short.</p>
+      </div>
+    </div>
+    <div class="lumi-body" id="lumiBody"></div>
+    <div class="lumi-suggest">
+      <div class="cat-label">Browse topics</div>
+      <div class="cat-chips" id="lumiCats"></div>
+      <div class="lumi-q-chips" id="lumiQs"></div>
+    </div>
+    <div class="lumi-input-bar">
+      <input type="text" id="lumiInput" placeholder="Message Lumi..." onkeydown="if(event.key==='Enter')lumiSend()">
+      <button class="lumi-send" onclick="lumiSend()" aria-label="Send">
+        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
+      </button>
+    </div>
+    <div class="lumi-footer">Powered by <b>Lingo Lane</b></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ FAB TOP ═══════════════════ -->
+<button class="fab-top" id="fabTop" onclick="scrollToTop()" aria-label="Back to top">
+  <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
+
+<script>
+/* ═══════════════════ UNITS DATA — Super Goal 1 Term 1 ═══════════════════ */
+const UNITS = [
+  {
+    n:1, color:'purple', icon:'🎒',
+    title:"Welcome to School",
+    arTitle:"أهلاً بك في المدرسة",
+    summary:"Greetings, introductions, classroom objects, and basic questions.",
+    core:{
+      vocab:[
+        {en:'hello',ar:'مرحباً',ex:'Hello, my name is Reem.'},
+        {en:'name',ar:'اسم',ex:'What is your name?'},
+        {en:'teacher',ar:'معلمة',ex:'She is my English teacher.'},
+        {en:'student',ar:'طالبة',ex:'I am a student in Grade 7.'},
+        {en:'classroom',ar:'فصل دراسي',ex:'This is our classroom.'},
+        {en:'book',ar:'كتاب',ex:'Open your book, please.'},
+        {en:'pen',ar:'قلم',ex:'I have a blue pen.'},
+        {en:'notebook',ar:'دفتر',ex:'Her notebook is new.'}
+      ,{en:'hello',ar:'مرحباً',ex:'Hello: مرحباً.'},{en:'welcome',ar:'أهلاً',ex:'Welcome: أهلاً.'},{en:'please',ar:'من فضلكِ',ex:'Please: من فضلكِ.'},{en:'thank you',ar:'شكراً',ex:'Thank you: شكراً.'},{en:'yes',ar:'نعم',ex:'Yes: نعم.'},{en:'no',ar:'لا',ex:'No: لا.'},{en:'class',ar:'فصل',ex:'Class: فصل.'},{en:'desk',ar:'مكتب',ex:'Desk: مكتب.'}],
+      grammar:{rule:"Subject Pronouns + Verb 'to be'",code:"I am · You are · He/She/It is",note:"Use am with I. Use are with you and we and they. Use is with he, she, and it."},
+      reading:"Hi! I am Reem. I am a student at Al-Arba'een Intermediate School. This is my friend Jana. She is my classmate. Our teacher is Ms. Manal. She is kind and funny. We have English class every day. Our classroom is bright and clean.",
+      questions:[
+        {q:"What is Reem?",opts:["a teacher","a student","a classmate","a friend"],ans:1},
+        {q:"Who is Jana?",opts:["her teacher","her sister","her classmate","her mother"],ans:2},
+        {q:"What is the teacher's name?",opts:["Reem","Jana","Ms. Manal","Al-Arba'een"],ans:2},
+        {q:"Which word completes: 'She ___ my teacher.'",opts:["am","are","is","be"],ans:2},
+        {q:"Which is NOT a classroom object?",opts:["book","pen","notebook","chair"],ans:3}
+      ],
+      task:"Introduce yourself in three sentences. Include your name, your school, and one thing you like."
+    },
+    stretch:{
+      title:"Skills Challenge",
+      prompt:"Write a 5-sentence paragraph introducing yourself and your best friend. Use at least one 'am', one 'is', and one 'are'.",
+      hints:["Start with a greeting.","Mention your grade and school.","Describe one thing you both like.","Use connecting words: and, also, too."],
+      bonus:"Can you write the same paragraph using she/her for your friend?"
+    },
+    support:{
+      title:"Guided Practice",
+      steps:[
+        "Say each vocabulary word out loud 3 times.",
+        "Match each word to its picture (in your notebook).",
+        "Fill in the blank: 'I ___ Reem.' (am / is / are)",
+        "Fill in the blank: 'She ___ my teacher.' (am / is / are)",
+        "Now try: Introduce yourself in ONE sentence only."
+      ]
+    },
+    accessible:{
+      title:"Accessible Mission (Audio-First)",
+      intro:"This track is designed for students who learn best through listening. Every element below has an audio button.",
+      audioLines:[
+        "Hello. My name is Reem. I am a student.",
+        "I say hello to my teacher. She says hello to me.",
+        "We open our books and begin the lesson."
+      ]
+    }
+  },
+  {
+    n:2, color:'mint', icon:'👋',
+    title:"All About Me",
+    arTitle:"معلوماتي الشخصية",
+    summary:"Personal information, countries, nationalities, and age.",
+    core:{
+      vocab:[
+        {en:'country',ar:'دولة',ex:'My country is Saudi Arabia.'},
+        {en:'city',ar:'مدينة',ex:'I live in Taif.'},
+        {en:'age',ar:'عمر',ex:'My age is 13.'},
+        {en:'family',ar:'عائلة',ex:'I love my family.'},
+        {en:'brother',ar:'أخ',ex:'I have two brothers.'},
+        {en:'sister',ar:'أخت',ex:'My sister is 10 years old.'},
+        {en:'address',ar:'عنوان',ex:'This is my home address.'},
+        {en:'phone',ar:'هاتف',ex:'Please write your phone number.'}
+      ,{en:'age',ar:'عمر',ex:'Age: عمر.'},{en:'old',ar:'كبير/سنة',ex:'Old: كبير/سنة.'},{en:'young',ar:'صغير',ex:'Young: صغير.'},{en:'city',ar:'مدينة',ex:'City: مدينة.'},{en:'village',ar:'قرية',ex:'Village: قرية.'},{en:'phone',ar:'هاتف',ex:'Phone: هاتف.'},{en:'email',ar:'بريد',ex:'Email: بريد.'},{en:'friend',ar:'صديقة',ex:'Friend: صديقة.'}],
+      grammar:{rule:"Possessive Adjectives",code:"my · your · his · her · its · our · their",note:"These words show who something belongs to. Use my with I, your with you, his with he, her with she."},
+      reading:"My name is Noor. I am 13 years old. I am from Taif, Saudi Arabia. My father's name is Ahmed. My mother's name is Fatima. I have one sister, Sara, and one brother, Khalid. My sister is 10. My brother is 15. I love my family very much.",
+      questions:[
+        {q:"How old is Noor?",opts:["10","13","15","12"],ans:1},
+        {q:"Where is Noor from?",opts:["Jeddah","Riyadh","Taif","Madinah"],ans:2},
+        {q:"How many sisters does Noor have?",opts:["one","two","three","none"],ans:0},
+        {q:"Noor's brother is ___",opts:["younger than her","older than her","the same age","not mentioned"],ans:1},
+        {q:"'This is ___ book.' (I am talking about myself)",opts:["my","your","his","her"],ans:0}
+      ],
+      task:"Write 4 sentences about yourself. Include your name, age, city, and one family member."
+    },
+    stretch:{
+      title:"Skills Challenge",
+      prompt:"Imagine you are writing to a pen pal in Egypt. Write 6 sentences introducing yourself and your family. Ask one question about them.",
+      hints:["Begin with 'Dear ___,'","Mention at least 2 family members.","End with 'Yours,' and your name.","Use present tense verbs."],
+      bonus:"Try writing in paragraph form without numbered sentences."
+    },
+    support:{
+      title:"Guided Practice",
+      steps:[
+        "Practice saying 'My name is ___' with your real name.",
+        "Practice saying 'I am ___ years old' with your real age.",
+        "Draw your family tree. Label each person in English.",
+        "Point to each person and say 'This is my ___'.",
+        "Write just ONE sentence about one family member."
+      ]
+    },
+    accessible:{
+      title:"Accessible Mission (Audio-First)",
+      intro:"Listen and repeat each phrase. Record yourself if you can and play it back.",
+      audioLines:[
+        "My name is Noor. I am thirteen years old.",
+        "I live in Taif in Saudi Arabia.",
+        "I have one sister and one brother."
+      ]
+    }
+  },
+  {
+    n:3, color:'coral', icon:'⏰',
+    title:"My Day",
+    arTitle:"يومي",
+    summary:"Daily routines, times of day, and the present simple tense.",
+    core:{
+      vocab:[
+        {en:'morning',ar:'صباح',ex:'Good morning!'},
+        {en:'afternoon',ar:'بعد الظهر',ex:'I study in the afternoon.'},
+        {en:'evening',ar:'مساء',ex:'We have dinner in the evening.'},
+        {en:'night',ar:'ليل',ex:'Good night.'},
+        {en:'wake up',ar:'يستيقظ',ex:'I wake up at 6 am.'},
+        {en:'breakfast',ar:'فطور',ex:'I eat breakfast with my family.'},
+        {en:'school',ar:'مدرسة',ex:'I go to school at 7:30.'},
+        {en:'sleep',ar:'ينام',ex:'I sleep at 10 pm.'}
+      ,{en:'hour',ar:'ساعة',ex:'Hour: ساعة.'},{en:'minute',ar:'دقيقة',ex:'Minute: دقيقة.'},{en:'early',ar:'مبكر',ex:'Early: مبكر.'},{en:'late',ar:'متأخر',ex:'Late: متأخر.'},{en:'clock',ar:'ساعة حائط',ex:'Clock: ساعة حائط.'},{en:'alarm',ar:'منبه',ex:'Alarm: منبه.'},{en:'watch',ar:'ساعة يد',ex:'Watch: ساعة يد.'},{en:'schedule',ar:'جدول',ex:'Schedule: جدول.'}],
+      grammar:{rule:"Present Simple Tense",code:"I/You/We/They + verb · He/She/It + verb+s",note:"Use the present simple to talk about daily routines and habits. Add -s or -es when the subject is he, she, or it."},
+      reading:"I wake up at 6:00 in the morning. I pray Fajr. Then I eat breakfast with my family. I go to school at 7:30. My classes start at 8:00. I eat lunch at 1:00 pm. After school, I do my homework. In the evening, I help my mother. I sleep at 10:00 pm.",
+      questions:[
+        {q:"What time does she wake up?",opts:["5:00 am","6:00 am","7:00 am","7:30 am"],ans:1},
+        {q:"When does she go to school?",opts:["6:00","7:00","7:30","8:00"],ans:2},
+        {q:"What does she do after school?",opts:["sleep","eat breakfast","homework","watch TV"],ans:2},
+        {q:"Which sentence is correct?",opts:["She wake up at 6.","She wakes up at 6.","She waking up at 6.","She waked up at 6."],ans:1},
+        {q:"When does she sleep?",opts:["8:00 pm","9:00 pm","10:00 pm","11:00 pm"],ans:2}
+      ],
+      task:"Write 5 sentences describing YOUR daily routine. Include at least 3 different times."
+    },
+    stretch:{
+      title:"Skills Challenge",
+      prompt:"Write about the daily routine of a doctor OR a teacher OR a pilot. Use the present simple with he/she. Write 8 sentences.",
+      hints:["Remember to add -s to verbs with he/she.","Use time expressions: at, in, before, after.","Include at least one activity for each part of the day."],
+      bonus:"Compare their routine with your own in 2 sentences."
+    },
+    support:{
+      title:"Guided Practice",
+      steps:[
+        "Draw a clock. Point to each hour and say it in English (one o'clock, two o'clock...).",
+        "Match: wake up / morning. Sleep / night. Breakfast / morning.",
+        "Fill in: 'I ___ up at 6.' (wake)",
+        "Fill in: 'She ___ to school.' (goes)",
+        "Say one thing you do in the morning. Just one sentence."
+      ]
+    },
+    accessible:{
+      title:"Accessible Mission (Audio-First)",
+      intro:"Listen to each routine. Imagine the whole day while listening.",
+      audioLines:[
+        "In the morning, I wake up and eat breakfast.",
+        "I go to school at seven thirty.",
+        "In the evening, I do my homework and help my family."
+      ]
+    }
+  },
+  {
+    n:4, color:'sunny', icon:'⭐',
+    title:"My Favorite Things",
+    arTitle:"أشيائي المفضلة",
+    summary:"Likes and dislikes, hobbies, colors, and simple adjectives.",
+    core:{
+      vocab:[
+        {en:'favorite',ar:'مفضل',ex:'Blue is my favorite color.'},
+        {en:'like',ar:'يحب',ex:'I like reading books.'},
+        {en:'love',ar:'يعشق',ex:'I love my cat.'},
+        {en:'hobby',ar:'هواية',ex:'My hobby is drawing.'},
+        {en:'color',ar:'لون',ex:'What color is your bag?'},
+        {en:'music',ar:'موسيقى',ex:'I like soft music.'},
+        {en:'sport',ar:'رياضة',ex:'Football is a popular sport.'},
+        {en:'draw',ar:'يرسم',ex:'She draws beautiful pictures.'}
+      ,{en:'song',ar:'أغنية',ex:'Song: أغنية.'},{en:'movie',ar:'فيلم',ex:'Movie: فيلم.'},{en:'game',ar:'لعبة',ex:'Game: لعبة.'},{en:'sing',ar:'يغني',ex:'Sing: يغني.'},{en:'dance',ar:'يرقص',ex:'Dance: يرقص.'},{en:'paint',ar:'يرسم بالألوان',ex:'Paint: يرسم بالألوان.'},{en:'photo',ar:'صورة',ex:'Photo: صورة.'},{en:'camera',ar:'كاميرا',ex:'Camera: كاميرا.'}],
+      grammar:{rule:"Like / Love / Don't like",code:"I like · I love · I don't like · I hate",note:"Add -ing to the verb after like/love: I like reading. I love swimming."},
+      reading:"My favorite color is purple. I like reading books and drawing pictures. I love painting with watercolors. My favorite subject at school is English. I also like science. I don't like math because it is difficult for me. My favorite sport is swimming. I swim every weekend.",
+      questions:[
+        {q:"What is her favorite color?",opts:["blue","red","purple","green"],ans:2},
+        {q:"Which subject does she NOT like?",opts:["English","Math","Science","Art"],ans:1},
+        {q:"What is her favorite sport?",opts:["running","football","swimming","tennis"],ans:2},
+        {q:"'I like ___ books.'",opts:["read","reads","reading","to read"],ans:2},
+        {q:"Which word means 'like very much'?",opts:["hate","love","want","need"],ans:1}
+      ],
+      task:"Write 5 sentences about YOUR favorite things. Include a color, a subject, a sport, a food, and a hobby."
+    },
+    stretch:{
+      title:"Skills Challenge",
+      prompt:"Describe three different people (your friend, a family member, and a famous person). Each should have different favorites. Use he likes / she likes.",
+      hints:["Remember: he likes / she likes (with -s).","Compare: 'My sister likes...but I like...'","Use connecting words: but, and, also."],
+      bonus:"What do you ALL have in common? Write one sentence."
+    },
+    support:{
+      title:"Guided Practice",
+      steps:[
+        "Name 5 colors in English. Point to things of each color.",
+        "Say 'I like ___' with three different things.",
+        "Say 'I don't like ___' with one thing.",
+        "Draw your favorite hobby. Write the name under it.",
+        "Complete: 'My favorite color is ___.'"
+      ]
+    },
+    accessible:{
+      title:"Accessible Mission (Audio-First)",
+      intro:"Listen carefully and think of your own answers.",
+      audioLines:[
+        "My favorite color is purple. What is yours?",
+        "I love reading and drawing. What do you love to do?",
+        "My favorite sport is swimming. Tell me about your favorite sport."
+      ]
+    }
+  },
+  {
+    n:5, color:'sky', icon:'🏠',
+    title:"At Home",
+    arTitle:"في المنزل",
+    summary:"Rooms in the house, furniture, and prepositions of place.",
+    core:{
+      vocab:[
+        {en:'house',ar:'بيت',ex:'This is my house.'},
+        {en:'room',ar:'غرفة',ex:'My room is big.'},
+        {en:'kitchen',ar:'مطبخ',ex:'Mom is in the kitchen.'},
+        {en:'bedroom',ar:'غرفة نوم',ex:'My bedroom has a window.'},
+        {en:'table',ar:'طاولة',ex:'The book is on the table.'},
+        {en:'chair',ar:'كرسي',ex:'Sit on the chair.'},
+        {en:'window',ar:'نافذة',ex:'Open the window, please.'},
+        {en:'door',ar:'باب',ex:'Please close the door.'}
+      ,{en:'garden',ar:'حديقة',ex:'Garden: حديقة.'},{en:'floor',ar:'طابق',ex:'Floor: طابق.'},{en:'wall',ar:'جدار',ex:'Wall: جدار.'},{en:'ceiling',ar:'سقف',ex:'Ceiling: سقف.'},{en:'stairs',ar:'درج',ex:'Stairs: درج.'},{en:'lamp',ar:'مصباح',ex:'Lamp: مصباح.'},{en:'mirror',ar:'مرآة',ex:'Mirror: مرآة.'},{en:'carpet',ar:'سجاد',ex:'Carpet: سجاد.'}],
+      grammar:{rule:"Prepositions of Place",code:"in · on · under · next to · behind · between",note:"Use 'in' for inside something, 'on' for on top of, 'under' for below. 'Next to' = beside."},
+      reading:"This is my house. It has three bedrooms, one kitchen, and two bathrooms. My bedroom is next to the kitchen. There is a bed, a desk, and a chair in my room. My books are on the desk. My cat sleeps under the chair. The window in my room is big. I can see the garden from the window.",
+      questions:[
+        {q:"How many bedrooms are in the house?",opts:["one","two","three","four"],ans:2},
+        {q:"Where is her bedroom?",opts:["next to the kitchen","behind the kitchen","above the kitchen","far from the kitchen"],ans:0},
+        {q:"Where does the cat sleep?",opts:["on the bed","under the chair","on the desk","in the kitchen"],ans:1},
+        {q:"What can she see from her window?",opts:["the street","the garden","the mountain","the sea"],ans:1},
+        {q:"'The books are ___ the desk.'",opts:["in","on","under","between"],ans:1}
+      ],
+      task:"Draw a simple floor plan of your home (or imagine one). Label each room in English. Write 3 sentences describing it."
+    },
+    stretch:{
+      title:"Skills Challenge",
+      prompt:"Describe your ideal (dream) room. What furniture would be in it? Where would each thing be placed? Use at least 5 prepositions of place.",
+      hints:["Start with 'My dream room has...'","Use 'There is' and 'There are'.","Describe colors and sizes too."],
+      bonus:"Draw it, then describe what's in your drawing."
+    },
+    support:{
+      title:"Guided Practice",
+      steps:[
+        "Name 4 rooms in a house in English.",
+        "Point to objects around you and say: 'The ___ is on the ___.'",
+        "Try: 'The pen is in the box.' Then: 'The book is under the table.'",
+        "Draw a simple room. Write 'bed', 'chair', 'desk' on it.",
+        "Say ONE sentence about where you are: 'I am in the ___.'"
+      ]
+    },
+    accessible:{
+      title:"Accessible Mission (Audio-First)",
+      intro:"Picture each room in your mind as you hear the description.",
+      audioLines:[
+        "My bedroom has a bed and a desk.",
+        "The books are on the desk. My bag is under the chair.",
+        "There is a big window in my room."
+      ]
+    }
+  },
+  {
+    n:6, color:'purple', icon:'🍎',
+    title:"Food and Health",
+    arTitle:"الطعام والصحة",
+    summary:"Foods, drinks, meals, and healthy habits.",
+    core:{
+      vocab:[
+        {en:'food',ar:'طعام',ex:'I love Saudi food.'},
+        {en:'water',ar:'ماء',ex:'Drink more water.'},
+        {en:'fruit',ar:'فاكهة',ex:'Apples are my favorite fruit.'},
+        {en:'vegetable',ar:'خضار',ex:'Eat your vegetables.'},
+        {en:'healthy',ar:'صحي',ex:'Salad is a healthy meal.'},
+        {en:'lunch',ar:'غداء',ex:'Lunch is at 1 pm.'},
+        {en:'dinner',ar:'عشاء',ex:'We have dinner together.'},
+        {en:'tea',ar:'شاي',ex:'My father drinks tea every day.'}
+      ,{en:'cheese',ar:'جبن',ex:'Cheese: جبن.'},{en:'egg',ar:'بيضة',ex:'Egg: بيضة.'},{en:'rice',ar:'أرز',ex:'Rice: أرز.'},{en:'meat',ar:'لحم',ex:'Meat: لحم.'},{en:'fish',ar:'سمك',ex:'Fish: سمك.'},{en:'salad',ar:'سلطة',ex:'Salad: سلطة.'},{en:'juice',ar:'عصير',ex:'Juice: عصير.'},{en:'sugar',ar:'سكر',ex:'Sugar: سكر.'}],
+      grammar:{rule:"Countable and Uncountable Nouns",code:"an apple · some milk · many apples · much water",note:"Countable nouns have singular and plural: one apple, two apples. Uncountable nouns (like water, milk, bread) don't. Use 'some' with both, 'many' with countable, 'much' with uncountable."},
+      reading:"Hala has a healthy lifestyle. For breakfast, she eats two eggs, some bread, and drinks a glass of milk. For lunch, she has rice with chicken and vegetables. She drinks water with her meals. For dinner, she eats soup or salad. She eats fruit as a snack. She doesn't drink coffee, but she loves tea with mint.",
+      questions:[
+        {q:"What does Hala eat for breakfast?",opts:["only bread","eggs, bread, and milk","cereal","nothing"],ans:1},
+        {q:"What does she drink with her meals?",opts:["juice","soda","water","tea"],ans:2},
+        {q:"What does she have as a snack?",opts:["candy","fruit","chocolate","chips"],ans:1},
+        {q:"Does she drink coffee?",opts:["yes, every day","no","only in the morning","only at night"],ans:1},
+        {q:"'I drink ___ water every day.'",opts:["many","much","a","an"],ans:1}
+      ],
+      task:"Write what you ate yesterday. Include breakfast, lunch, and dinner. Say if it was healthy or not."
+    },
+    stretch:{
+      title:"Skills Challenge",
+      prompt:"Design a healthy meal plan for a day. Include breakfast, lunch, dinner, and two snacks. Explain why each item is healthy.",
+      hints:["Think about proteins, carbs, and vitamins.","Mention how much water you would drink.","Compare healthy vs unhealthy choices."],
+      bonus:"Write a short paragraph: 'Why health matters to me.'"
+    },
+    support:{
+      title:"Guided Practice",
+      steps:[
+        "Name 3 fruits and 3 vegetables in English.",
+        "Say what you had for breakfast today in 2 words.",
+        "Try: 'I like ___ for lunch.' Fill with your favorite food.",
+        "Is cake healthy or unhealthy? Say the answer in English.",
+        "Count: 'I drink ___ cups of water a day.'"
+      ]
+    },
+    accessible:{
+      title:"Accessible Mission (Audio-First)",
+      intro:"Think about taste, smell, and your favorite flavors as you listen.",
+      audioLines:[
+        "For breakfast I eat eggs and bread.",
+        "I drink water with every meal.",
+        "My favorite fruit is the apple. What is yours?"
+      ]
+    }
+  },
+  {
+    n:7, color:'mint', icon:'🎨',
+    title:"Free Time Fun",
+    arTitle:"وقت الفراغ",
+    summary:"Weekend activities, hobbies, and 'can' for ability.",
+    core:{
+      vocab:[
+        {en:'weekend',ar:'نهاية الأسبوع',ex:'I rest on the weekend.'},
+        {en:'visit',ar:'يزور',ex:'We visit grandma.'},
+        {en:'park',ar:'حديقة',ex:'We go to the park.'},
+        {en:'play',ar:'يلعب',ex:'Children play games.'},
+        {en:'ride',ar:'يركب',ex:'I can ride a bike.'},
+        {en:'swim',ar:'يسبح',ex:'She swims very well.'},
+        {en:'cook',ar:'يطبخ',ex:'My mother cooks dinner.'},
+        {en:'read',ar:'يقرأ',ex:'I read one book a week.'}
+      ,{en:'cycle',ar:'يركب الدراجة',ex:'Cycle: يركب الدراجة.'},{en:'jump',ar:'يقفز',ex:'Jump: يقفز.'},{en:'run',ar:'يجري',ex:'Run: يجري.'},{en:'climb',ar:'يتسلق',ex:'Climb: يتسلق.'},{en:'build',ar:'يبني',ex:'Build: يبني.'},{en:'collect',ar:'يجمع',ex:'Collect: يجمع.'},{en:'listen',ar:'يستمع',ex:'Listen: يستمع.'},{en:'watch',ar:'يشاهد',ex:'Watch: يشاهد.'}],
+      grammar:{rule:"Can / Can't for Ability",code:"I can swim · She can't cook · Can you ride a bike?",note:"'Can' means 'is able to'. Use 'can' for ability, 'can't' (cannot) for inability. Form questions by putting 'Can' at the start."},
+      reading:"On weekends, my family does many things together. My father can drive us anywhere. My mother can cook amazing dishes. My older brother can play football very well. My little sister can draw but she can't ride a bike yet. I can swim and I can read in two languages. On Saturdays, we visit my grandmother. We all help her in the garden.",
+      questions:[
+        {q:"What can her father do?",opts:["cook","drive","swim","draw"],ans:1},
+        {q:"What can her sister NOT do yet?",opts:["draw","swim","ride a bike","read"],ans:2},
+        {q:"In how many languages can she read?",opts:["one","two","three","four"],ans:1},
+        {q:"When do they visit grandma?",opts:["Fridays","Saturdays","Sundays","every day"],ans:1},
+        {q:"'My sister ___ swim yet.'",opts:["can","cans","can't","don't"],ans:2}
+      ],
+      task:"Write 4 things you CAN do and 2 things you CAN'T do yet. Use 'can' and 'can't'."
+    },
+    stretch:{
+      title:"Skills Challenge",
+      prompt:"Interview three family members. Write down 2 things each one CAN do and 1 thing they CAN'T do. Write the result as a short report.",
+      hints:["Use 'he can', 'she can' (no -s with can).","Compare: 'My mom can cook but my dad can't.'","Add a conclusion sentence."],
+      bonus:"What would you like to learn to do? Write one sentence."
+    },
+    support:{
+      title:"Guided Practice",
+      steps:[
+        "Say 'I can ___' with three true things.",
+        "Say 'I can't ___' with one true thing.",
+        "Ask a classmate: 'Can you ___?'",
+        "Answer: 'Yes, I can' or 'No, I can't'.",
+        "Draw yourself doing one thing you can do. Write 'I can ___' underneath."
+      ]
+    },
+    accessible:{
+      title:"Accessible Mission (Audio-First)",
+      intro:"Think about what you enjoy on free days as you listen.",
+      audioLines:[
+        "On weekends I visit my grandmother.",
+        "I can swim but I cannot ride a horse.",
+        "My brother can play football very well."
+      ]
+    }
+  },
+  {
+    n:8, color:'coral', icon:'🌍',
+    title:"Around the World",
+    arTitle:"حول العالم",
+    summary:"Countries, nationalities, weather, and simple comparisons.",
+    core:{
+      vocab:[
+        {en:'world',ar:'عالم',ex:'The world is big.'},
+        {en:'weather',ar:'طقس',ex:'The weather is nice today.'},
+        {en:'hot',ar:'حار',ex:'Summer is hot in Taif.'},
+        {en:'cold',ar:'بارد',ex:'Winter can be cold.'},
+        {en:'rain',ar:'مطر',ex:'I love the rain.'},
+        {en:'sun',ar:'شمس',ex:'The sun is bright.'},
+        {en:'travel',ar:'يسافر',ex:'I want to travel to Japan.'},
+        {en:'tourist',ar:'سائح',ex:'Many tourists visit Al-Ula.'}
+      ,{en:'mountain',ar:'جبل',ex:'Mountain: جبل.'},{en:'sea',ar:'بحر',ex:'Sea: بحر.'},{en:'desert',ar:'صحراء',ex:'Desert: صحراء.'},{en:'island',ar:'جزيرة',ex:'Island: جزيرة.'},{en:'snow',ar:'ثلج',ex:'Snow: ثلج.'},{en:'wind',ar:'رياح',ex:'Wind: رياح.'},{en:'cloud',ar:'سحابة',ex:'Cloud: سحابة.'},{en:'storm',ar:'عاصفة',ex:'Storm: عاصفة.'}],
+      grammar:{rule:"Simple Comparisons",code:"hot → hotter · big → bigger · nice → nicer",note:"To compare two things, add -er to short adjectives. For longer words, use 'more': more beautiful, more interesting."},
+      reading:"I love learning about different countries. Saudi Arabia is my home. It is a big country. The weather here is usually hot and sunny. In Taif, it is cooler than in other cities because we are in the mountains. In winter, it is cold at night. In Egypt, the weather is similar to Saudi Arabia. But in Japan, the weather is different. They have four clear seasons. London is colder and rainier than Taif most of the year.",
+      questions:[
+        {q:"Why is Taif cooler than other Saudi cities?",opts:["near the sea","in the desert","in the mountains","in the north"],ans:2},
+        {q:"Which country has four clear seasons?",opts:["Saudi Arabia","Egypt","Japan","Taif"],ans:2},
+        {q:"How is London compared to Taif?",opts:["hotter","colder and rainier","drier","same"],ans:1},
+        {q:"What is the weather like in Saudi Arabia usually?",opts:["cold","snowy","hot and sunny","rainy"],ans:2},
+        {q:"'Winter is ___ than summer.' (cold)",opts:["cold","colder","coldest","more cold"],ans:1}
+      ],
+      task:"Describe the weather in Saudi Arabia in each season (spring, summer, fall, winter). Write 4 sentences."
+    },
+    stretch:{
+      title:"Skills Challenge",
+      prompt:"Compare two cities you know (or imagine). Use at least 4 comparative sentences. Mention: weather, size, people, famous places.",
+      hints:["Use -er for short words: bigger, hotter.","Use 'more' for long words: more beautiful.","Add 'than' after the comparison.","Mention which city you prefer and why."],
+      bonus:"Where would you most like to travel? Write one sentence with a reason."
+    },
+    support:{
+      title:"Guided Practice",
+      steps:[
+        "Name 3 countries in English.",
+        "Describe today's weather in one word (hot, cold, sunny, rainy).",
+        "Try: 'Summer is ___ than winter.' (hot/hotter/hottest)",
+        "Draw a sun and write 'hot'. Draw a cloud and write 'cold'.",
+        "Say: 'The weather today is ___.'"
+      ]
+    },
+    accessible:{
+      title:"Accessible Mission (Audio-First)",
+      intro:"Feel the temperature in your mind as you listen to each line.",
+      audioLines:[
+        "The weather in Taif is hot in summer and cold in winter.",
+        "In London, it rains a lot.",
+        "I want to travel to a country with four seasons."
+      ]
+    }
+  }
+];
+
+/* ═══════════════════ LUMI Q&A DATABASE ═══════════════════ */
+const LUMI_QA = {
+  'Platform':[
+    {q:"What is Lingo Lane?",a:"Lingo Lane is an interactive English learning platform for 1st Intermediate students. It covers all 8 units of Super Goal 1 with 4 learning tracks per unit."},
+    {q:"Who is this platform for?",a:"For 1st Intermediate girls at المتوسطة الأربعون بالطائف, taught by Ms. Manal Al-Thubaiti under Principal Ms. Abeer Al-Sufyani."},
+    {q:"How do I start?",a:"Pick 'I'm a student', choose your classroom (1-1, 1-2, or 1-3), find your name, then explore any unit."},
+    {q:"Do I need a password?",a:"No — only the teacher does. Students pick their name from the official class list. Progress saves on the device automatically."},
+    {q:"Can I use this on my phone?",a:"Yes. Lingo Lane works on phones, tablets, and laptops with the same features."},
+    {q:"What is XP?",a:"XP means Experience Points. Earn XP by completing lessons, answering quizzes, and winning games. More XP = higher rank on the Hall of Stars!"},
+    {q:"What is a streak?",a:"A streak is the number of days in a row you practice English. Keep it alive to earn bonus XP multipliers."},
+    {q:"How do I become Geek of the Week?",a:"Earn the most XP during the week. Complete units (+100), ace quizzes (+50), win games (+30), and keep your streak alive."},
+    {q:"Can my parents see my progress?",a:"Yes — go to Family section and show them your report. You can also download a PDF report for your teacher or parents."},
+    {q:"Where can I practice outside the platform?",a:"Check the Explore section — six trusted websites like BBC Learning English and British Council are free and safe for teen learners."}
+  ],
+  'Learning':[
+    {q:"What are the four tracks?",a:"Core Lesson (main content), Skills Challenge (extra for advanced), Guided Practice (step-by-step support), Accessible Mission (audio-first for visually impaired students)."},
+    {q:"Which track should I choose?",a:"Start with Core. If easy → Challenge. If hard → Support. Everyone benefits from Accessible audio too."},
+    {q:"How do I remember vocabulary?",a:"Repeat each word out loud 3 times. Use it in a sentence about yourself. Review after 24 hours — this is spaced repetition, proven to work."},
+    {q:"What is CEFR level A1 to A2?",a:"International language levels. A1: basic words/phrases. A2: describe family, routine, surroundings in simple sentences. Super Goal 1 takes you to A2."},
+    {q:"How long should I study daily?",a:"20 focused minutes a day beats 2 distracted hours. Consistency is everything."},
+    {q:"What if I forget everything over the weekend?",a:"Normal! That's why we review. Spend 5 minutes on Sunday morning scanning last week's vocabulary — the brain reactivates fast."},
+    {q:"Should I use the translator for every word?",a:"No. Try to guess from context first. Translator is for words you really can't figure out. Guessing builds real language skill."},
+    {q:"How do I improve listening?",a:"Use the Listen & Pick game. Replay reading passages. Try BBC Learning English audio. Your ear gets sharper with practice."},
+    {q:"How do I improve speaking?",a:"Say every vocabulary word out loud. Read the passages aloud to yourself. Record yourself and listen back — you'll notice patterns."},
+    {q:"How do I take the pre-test?",a:"Scroll to the 'Measure the impact' section, click 'Take pre-test'. Answer 20 questions. Your score is saved as your baseline."},
+    {q:"When should I take the post-test?",a:"At the end of the semester, after you've gone through most units. Compare your scores to see your growth."},
+    {q:"How do I download my report?",a:"After taking both tests, go to the Impact card and click 'Download report (PDF)'. Save it or print it for your teacher."}
+  ],
+  'Grammar':[
+    {q:"What is the verb 'to be'?",a:"Three forms: am (with I), are (with you/we/they), is (with he/she/it). Example: I am a student. She is my teacher. They are friends."},
+    {q:"What are possessive adjectives?",a:"Words showing ownership: my, your, his, her, our, their. Example: This is MY book. That is HER pen."},
+    {q:"When do I add -s to a verb?",a:"In present simple, add -s when the subject is he, she, or it. Example: I play. He plays. She plays."},
+    {q:"What is the difference between like and love?",a:"'Like' = you enjoy it. 'Love' = much stronger. Example: I like apples. I love my family."},
+    {q:"How do I use 'can'?",a:"'Can' = ability. I can swim. She can draw. The verb after 'can' is always base form (no -s, no -ing)."},
+    {q:"What are prepositions of place?",a:"Words showing position: in, on, under, next to, behind, between. Example: The book is ON the table. The cat is UNDER the chair."},
+    {q:"When do I use 'a' vs 'an'?",a:"'A' before consonant sounds (a book, a teacher). 'An' before vowel sounds (an apple, an hour). Listen to the sound, not the letter!"},
+    {q:"How do I make a question with 'to be'?",a:"Swap subject and verb. Statement: She is a student. Question: Is she a student? Statement: You are happy. Question: Are you happy?"},
+    {q:"What are comparative adjectives?",a:"To compare two things, add -er to short words (hot → hotter) or use 'more' with long words (beautiful → more beautiful). Add 'than' after."},
+    {q:"When do I use present simple vs present continuous?",a:"Simple = routines/facts (I study every day). Continuous = right now (I am studying now). Continuous = am/is/are + verb+ing."},
+    {q:"What are countable and uncountable nouns?",a:"Countable = you can count (one apple, two apples). Uncountable = no plural (water, milk, bread). Use 'many' with countable, 'much' with uncountable."},
+    {q:"How do I use 'there is' vs 'there are'?",a:"'There is' = one thing (There is a book). 'There are' = many (There are three books)."}
+  ],
+  'Vocabulary':[
+    {q:"How do I say 'hello' in different ways?",a:"Hello (formal), Hi (casual), Good morning (before noon), Good afternoon (noon–5pm), Good evening (after 5pm). Pick based on time and formality."},
+    {q:"What are family words?",a:"mother/mom, father/dad, sister, brother, grandmother/grandma, grandfather/grandpa, aunt, uncle, cousin. Learn these in Unit 2!"},
+    {q:"What are the days of the week?",a:"Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday. In Saudi Arabia, weekend is Friday + Saturday."},
+    {q:"What are the months in English?",a:"January, February, March, April, May, June, July, August, September, October, November, December. Short forms: Jan, Feb, Mar..."},
+    {q:"How do I describe my house?",a:"Rooms: bedroom, kitchen, bathroom, living room. Furniture: bed, table, chair, sofa, desk. Example: My bedroom has a bed and a desk."},
+    {q:"What are food words?",a:"Fruits: apple, banana, orange, grape. Vegetables: tomato, carrot, cucumber. Drinks: water, tea, milk, juice. Meals: breakfast, lunch, dinner."},
+    {q:"What are weather words?",a:"sunny, cloudy, rainy, windy, hot, cold, warm, cool. Example: It is sunny today. It was cold yesterday."},
+    {q:"What are color names?",a:"red, blue, green, yellow, orange, purple, pink, black, white, brown, gray. Favorite colors? Mine is purple!"},
+    {q:"What are common verbs for daily life?",a:"wake up, eat, go, read, write, play, study, sleep, watch, listen. Use them with time: I wake up at 6."},
+    {q:"What are hobby words?",a:"reading, drawing, swimming, playing games, listening to music, watching movies, cooking, photography. What's yours?"}
+  ],
+  'Tips':[
+    {q:"How can I improve quickly?",a:"Three habits: listen to English 10 min daily, write 3 sentences about your day, speak out loud even if alone. Consistency > cramming."},
+    {q:"What if I don't understand?",a:"Reread the lesson. Try the Guided Practice track. Ask Ms. Manal. Ask me! No bad questions."},
+    {q:"Should I memorize words?",a:"Memorize by USING them, not staring at lists. Write a sentence with each new word. Use it in conversation with family or classmates."},
+    {q:"Is it okay to make mistakes?",a:"Essential! Mistakes = your brain learning. Every great English speaker made thousands of mistakes to get there."},
+    {q:"How do I prepare for a test?",a:"Don't cram the night before. Review 15 min daily for a week. Take the pre-test here, study weak areas, retake to check growth."},
+    {q:"How do I beat anxiety when speaking English?",a:"Start alone (talk to the mirror). Then with Lumi (click me!). Then with a classmate. Confidence grows one safe step at a time."},
+    {q:"Why does English have so many rules?",a:"Every language does — you just don't notice Arabic rules because you learned them as a baby. Give English the same time, it'll click."},
+    {q:"Can I learn English in a month?",a:"To basic conversation: yes with daily effort. To fluency: years. Celebrate small wins — each new word is a victory."},
+    {q:"What if English feels boring?",a:"Mix it with what you love. Love songs? Read English lyrics. Love drawing? Label your drawings in English. Boring = wrong method."}
+  ],
+  'Teacher':[
+    {q:"Who is Ms. Manal Al-Thubaiti?",a:"Your English teacher at المتوسطة الأربعون بالطائف. She designed this platform with care to help you succeed."},
+    {q:"Who is the Principal?",a:"أ. عبير السفياني (Ms. Abeer Al-Sufyani), Principal of المتوسطة الأربعون بالطائف."},
+    {q:"How can my teacher see my progress?",a:"Ms. Manal has a teacher dashboard with pre/post scores, materials, and reports for each student."},
+    {q:"What are pre and post assessments?",a:"Pre = what you knew before. Post = what you learned. The difference = your actual growth. This is how we measure impact."},
+    {q:"Can my teacher add new content?",a:"Yes. Ms. Manal can upload materials (PDFs, audio, images) and add questions for me to use when helping you."}
+  ]
+};
+
+/* ═══════════════════ GLOBAL STATE ═══════════════════ */
+const state = {
+  student:null,
+  currentUnit:null,
+  currentTrack:'core',
+  lumiLang:'en',
+  lumiCat:'Platform',
+  progress:JSON.parse(localStorage.getItem('ll_progress')||'{}')
+};
+
+// Class rosters — pre-loaded from school's official list (المتوسطة الأربعون بالطائف)
+const CLASS_ROSTERS_DEFAULT = {"1-1": ["أرجوان سعيد ابن صالح الغامدي", "اسيل محمد عبدالله عقيل", "ألين بندر بن خلف الحارثى", "ألين محمد بن عبدالله الحمياني", "امتنان بنت سلطان بن حمد بن ضاوي الجعيد", "ايلان احمد بن محمد الشهري", "تالا بنت مسعود بن عوض ال ملفي القحطاني", "تولين منصور بخيت الجعيد", "حنين محمد بن معتوق النفيعي", "حور فهد سعد المالكي", "دارين متعب بن سليمان الشمري", "رتيل جلال عبدالله الغامدي", "رسيل ناصر بن نفيع بن رويحي الفرحاني السلمي", "رفيف سعيد بن علي الزهراني", "رفيف عبدالرحمن بن عوض القحطاني", "رواء عبدالله محمد القرشي", "روز عبدالرحمن بن عبدالله بن احمد البارقي عسيري", "ريتال سلمان بن حامد الحارثي", "ريم بنت محمد بن مشبب الشهري", "ساره محمد سعد الدعجاني", "سديم محمد بن سعود الجعيد", "شادن خالد حامد العصيمي", "شادن سلمان بن حسين المالكي", "طيف فالح بن مفلح العتيبي", "عواسل بندر ابن عيضه العصيمي", "غاده عبدالواحد بن محمد الحربي", "غنى ثامر بن سعد الدعجاني", "فوز كمال بن مسفر العصيمي", "كادي زيد فواز الشريف", "كوثر عبدالله سعد الرشيد", "كيان محمد منصور الشنبري", "لمى سعد بندر العدواني", "لين علاء محمد الحربي", "لينه نايف بن مسفر العصيمي", "مايا احمد بن قاسم المرعوي الزبيدي", "ميلا سعيد على الشهري", "نوره تركي ناصر النفيعي", "هاله عبد الله محسن البيضاني", "همس صالح عوض النفيعي", "وجود ماجد بن معيض الثبيتي", "ورد خالد بن حمود الزعيب", "وريف عبدالله عوض السفياني", "وسن خالد بن زايد البجالي"], "1-2": ["ألين عبدالله بن سعد بن عبدالله ال مسعد القرني", "تسنيم عويض بن عيد الشلوي", "تولين امين بن عبدالرحمن بن امين نظيف", "جمانة فهد بن عاطف الشهري", "جوري بنت مسعد بن مبروك السلمي", "حلا بنت حسن بن عبدالله نجمي", "حنين جابر بن جبران المالكي", "حور بنت ابراهيم بن محمد بن عوض الثمالي", "خفوق فيصل بن محمد الدوسري", "دانا احمد جابر البارقي", "دلال سلطان احمد مباركي", "ديما عبدالله ابن علي الخثعمي", "رفيف بنت عبد الرحمن بن السويرق بن عالي السهلي الزهراني", "رودينا عبدالعزيز بن عوض الغامدي", "ريانا رداد احمد الغامدي", "ريتال سعد بن عبد الله العتيبي", "سدن سلطان معيض العتيبي", "سديم فيصل بن عثمان حكمي", "سلطانه غازي بن علي القرني", "سوريانا بنت علي بن محمد بن ال فاضل الغامدي", "شادن صالح بن محمد الزهراني", "عهد رشاد بن سعد القرني", "غدير تركي بن مشبب الأسمري", "غلا ابراهيم بن دخيل الوذيناني", "غلا بنت يحيى بن محمد آل سليمان العمري", "فجر هاني جابر بن محمد الطويرقي", "فرح طاهر تركي الربيعي", "كادي محمد بن حمود السالمي", "لانا احمد بن عبيدالله السالمي", "لمياء فوزى عيضه الحارثي", "ليان مبارك بن عبد الله العتيبي", "لينا علي بن عبد الله الجعيد", "ماريا ربيع بن مصلح بن فيصل ال يعلى الثقفي", "ملاذ بنت سالم بن محمد بن سالم آل عيسى القرني", "ملك عبدالمحسن بن عبدالله الحمياني", "ميان عوض سويلم الجعيد", "ميلاف سلطان بن حمد العتيبي", "ميهاد صلاح قطنان النفيعي", "ندى احمد بن سفر المقاطي", "نوره ثواب ابن نواهض الحارثي", "وجن عبدالله مصلح المالكي", "وسن سلطان معيض العتيبي"], "1-3": ["ابتهال عبدالله مسيحل السفياني", "أريام جميل بن حسن السفياني", "ألماس أحمد بن زاهر الشهري", "تالا عبدالله بن محمد كعبي", "تالا فهد عايض الجعيد", "ترف بندر بن حمدان الحميدي", "جنى بنت ماجد بن عبدالله العدواني الزهراني", "جنى عبدالله بن خنيفس العصيمي", "جود محمد بن ابراهيم بكاري", "حلا بنت احمد بن صالح الخثعمي", "حنين فهد بن محمد الزهراني", "حور خالد بن حسن الفيفي", "داليا يحي علي الشهري", "ديما عامر جميل عبد الله عبد الرحمن", "رتيل احمد بن رده بن مساعد الحرجلي السفياني", "رتيل بنت فهد بن سعيد بن مسعد العالي الروقي", "رتيل عبدالمحسن سعد النفيعي", "رقيه حمود محمد اليماني", "رنيم محمد بن جهيزان البقمي", "روند يحي محمد كعبي", "ريتال سعيد بن مساعد القرني", "ساره مطلق ظافر القرني", "سديم بنت عبدالعزيز بن محمد بن ناصر الشهراني", "سديم حمود مبارك الجعيد", "سيدرا عبدالرحمن علي الغامدي", "شادن محمد حماد المناعي", "شدن عبدالحكيم بن صالح بن آل شذبان العمري", "شما محمد زايد المالكي", "غنى حمود بن دبسان البقمي", "كادي سعد احمد الحسيني", "كادي مشعل ابن سعد النفيعي", "لمار ناصر الفديع العتيبي", "ليان فهد محمد الثمالي", "ليلى سالم بن احمد المالكي", "ميار علي بن أحمد حمدي", "ميسان سعيد الامين دل محمد عمر", "نايا عبد السلام بن عبدالله بن سالم محيمدان", "ندى نائف بن حمود الرعيب", "نوره سلطان بن محمد العتيبي", "هيفاء بنت عبدالسلام علي العمري", "وريف حامد بن سعد الحمياني"]};
+const _saved = JSON.parse(localStorage.getItem('ll_rosters')||'null');
+const CLASS_ROSTERS = _saved || CLASS_ROSTERS_DEFAULT;
+// Ensure all official names present even if user added some
+Object.keys(CLASS_ROSTERS_DEFAULT).forEach(k=>{
+  if(!CLASS_ROSTERS[k]) CLASS_ROSTERS[k]=[];
+  CLASS_ROSTERS_DEFAULT[k].forEach(n=>{if(!CLASS_ROSTERS[k].includes(n)) CLASS_ROSTERS[k].push(n);});
+});
+function saveRosters(){localStorage.setItem('ll_rosters',JSON.stringify(CLASS_ROSTERS))}
+saveRosters();
+const ROSTER = CLASS_ROSTERS["1/1"]; // backward compat
+
+function saveProgress(){localStorage.setItem('ll_progress',JSON.stringify(state.progress))}
+
+/* ═══════════════════ RENDER UNITS ═══════════════════ */
+function renderUnits(){
+  const grid = document.getElementById('unitsGrid');
+  grid.innerHTML = UNITS.map(u => `
+    <div class="unit-card ${u.color}" onclick="openUnit(${u.n})">
+      <div class="unit-icon">${u.icon}</div>
+      <div class="unit-num">UNIT ${u.n.toString().padStart(2,'0')}</div>
+      <h3>${u.title}</h3>
+      <div class="ar-title ar">${u.arTitle}</div>
+      <p>${u.summary}</p>
+      <div class="tracks">
+        <span class="track-pill">Core</span>
+        <span class="track-pill">Challenge</span>
+        <span class="track-pill">Support</span>
+        <span class="track-pill">Accessible</span>
+      </div>
+    </div>
+  `).join('');
+}
+renderUnits();
+
+/* ═══════════════════ RENDER NAME PICKER ═══════════════════ */
+function showNamePicker(){
+  document.getElementById('name-picker').classList.add('show');
+  document.getElementById('name-picker').scrollIntoView({behavior:'smooth',block:'center'});
+  const grid = document.getElementById('namePickGrid');
+  grid.innerHTML = ROSTER.map(n => `<div class="name-chip" onclick="pickName('${n}')">${n}</div>`).join('');
+}
+function pickName(n){
+  state.student = n;
+  localStorage.setItem('ll_student',n);
+  document.getElementById('name-picker').innerHTML = `<h3>Welcome, ${n}! 👋</h3><p style="color:var(--muted);font-size:14px">Scroll down to pick any unit and start learning.</p>`;
+  document.getElementById('units-section').scrollIntoView({behavior:'smooth'});
+}
+if(localStorage.getItem('ll_student')) state.student = localStorage.getItem('ll_student');
+
+/* ═══════════════════ UNIT MODAL ═══════════════════ */
+function openUnit(n){
+  const unit = UNITS[n-1];
+  state.currentUnit = n;
+  state.currentTrack = 'core';
+  const box = document.getElementById('modalBox');
+  box.innerHTML = `
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="tag">UNIT ${n.toString().padStart(2,'0')}</div>
+      <h2>${unit.title}</h2>
+      <div class="ar-sub ar">${unit.arTitle} — ${unit.summary}</div>
+    </div>
+    <div class="track-nav">
+      <button class="active" data-track="core" onclick="switchTrack('core',this)">Core Lesson</button>
+      <button data-track="stretch" onclick="switchTrack('stretch',this)">Skills Challenge</button>
+      <button data-track="support" onclick="switchTrack('support',this)">Guided Practice</button>
+      <button data-track="accessible" onclick="switchTrack('accessible',this)">Accessible</button>
+    </div>
+    <div id="trackContent"></div>
+  `;
+  document.getElementById('modalOverlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  renderTrack();
+}
+function switchTrack(t,btn){
+  state.currentTrack = t;
+  document.querySelectorAll('.track-nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTrack();
+}
+function renderTrack(){
+  const unit = UNITS[state.currentUnit-1];
+  const t = state.currentTrack;
+  const container = document.getElementById('trackContent');
+  if(t==='core'){
+    container.innerHTML = `<div class="track-panel active">${renderCore(unit)}</div>`;
+  } else if(t==='stretch'){
+    container.innerHTML = `<div class="track-panel active">${renderStretch(unit.stretch)}</div>`;
+  } else if(t==='support'){
+    container.innerHTML = `<div class="track-panel active">${renderSupport(unit.support)}</div>`;
+  } else if(t==='accessible'){
+    container.innerHTML = `<div class="track-panel active">${renderAccessible(unit.accessible)}</div>`;
+  }
+}
+function renderCore(u){
+  const c = u.core;
+  return `
+    <div class="lesson-block">
+      <h4><span class="icon">📚</span>Vocabulary</h4>
+      <div class="vocab-grid">
+        ${c.vocab.map(v=>`
+          <div class="vocab-item" onclick="speakWord('${v.en}')" title="${v.ex}">
+            <b>${v.en}</b>
+            <small class="ar">${v.ar}</small>
+          </div>
+        `).join('')}
+      </div>
+      <p style="margin-top:14px;font-size:13px;color:var(--muted)">💡 Click any word to hear its pronunciation.</p>
+    </div>
+    <div class="lesson-block">
+      <h4><span class="icon">📖</span>Grammar Rule</h4>
+      <div class="grammar-box">
+        <b>${c.grammar.rule}</b>
+        <div style="margin:8px 0"><code>${c.grammar.code}</code></div>
+        <p style="margin:0;font-size:14px">${c.grammar.note}</p>
+      </div>
+    </div>
+    <div class="lesson-block">
+      <h4><span class="icon">📄</span>Reading Passage</h4>
+      <div class="reading-passage">
+        <button class="play-audio" onclick="speakText(\`${c.reading.replace(/`/g,"\\`")}\`)">▶ Play</button>
+        ${c.reading}
+      </div>
+    </div>
+    <div class="lesson-block">
+      <h4><span class="icon">✓</span>Check Your Understanding</h4>
+      <div id="quiz-${u.n}">
+        ${c.questions.map((q,i)=>`
+          <div class="quiz-question">
+            <span class="q-num">${i+1}</span>
+            <span class="q-text">${q.q}</span>
+            <div class="quiz-options">
+              ${q.opts.map((o,j)=>`
+                <div class="quiz-option" onclick="checkAnswer(${u.n},${i},${j},${q.ans},this)">
+                  <span class="opt-letter">${String.fromCharCode(65+j)}</span>
+                  <span>${o}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div id="quiz-result-${u.n}" class="fb-good" style="display:none;margin-top:16px"></div>
+    </div>
+    <div class="lesson-block">
+      <h4><span class="icon">✏️</span>Writing Task</h4>
+      <div class="task-card">
+        <h4 style="color:var(--mint-dark)">Your Mission</h4>
+        <p>${c.task}</p>
+      </div>
+    </div>
+  `;
+}
+function renderStretch(s){
+  return `
+    <div class="lesson-block">
+      <h4><span class="icon">🚀</span>${s.title}</h4>
+      <p style="font-size:15px;margin-bottom:14px">${s.prompt}</p>
+      <h4 style="margin-top:20px"><span class="icon">💡</span>Hints</h4>
+      <ul style="padding-left:20px;line-height:2;font-size:14.5px">
+        ${s.hints.map(h=>`<li>${h}</li>`).join('')}
+      </ul>
+      <div class="task-card" style="margin-top:18px">
+        <h4 style="color:var(--mint-dark)">⭐ Bonus Challenge</h4>
+        <p>${s.bonus}</p>
+      </div>
+    </div>
+  `;
+}
+function renderSupport(s){
+  return `
+    <div class="lesson-block">
+      <h4><span class="icon">🤝</span>${s.title}</h4>
+      <p style="color:var(--muted);margin-bottom:16px">Take it one step at a time. Finish each step before moving to the next.</p>
+      <ol style="padding-left:24px;line-height:2.1;font-size:15px">
+        ${s.steps.map(st=>`<li style="margin-bottom:6px">${st}</li>`).join('')}
+      </ol>
+    </div>
+  `;
+}
+function renderAccessible(a){
+  return `
+    <div class="lesson-block">
+      <h4><span class="icon">🎧</span>${a.title}</h4>
+      <p style="color:var(--muted);margin-bottom:16px">${a.intro}</p>
+      ${a.audioLines.map((line,i)=>`
+        <div class="reading-passage" style="margin-bottom:12px">
+          <button class="play-audio" onclick="speakText(\`${line.replace(/`/g,"\\`")}\`)">▶ Play ${i+1}</button>
+          <span>${line}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+function checkAnswer(unitN,qIdx,picked,correct,el){
+  if(el.closest('.quiz-question').dataset.done) return;
+  const opts = el.parentElement.querySelectorAll('.quiz-option');
+  opts.forEach((o,j)=>{
+    if(j===correct) o.classList.add('correct');
+    else if(j===picked) o.classList.add('wrong');
+    o.style.pointerEvents = 'none';
+  });
+  el.closest('.quiz-question').dataset.done = '1';
+  // Track progress
+  if(!state.progress[unitN]) state.progress[unitN] = {correct:0,total:UNITS[unitN-1].core.questions.length};
+  if(picked===correct){
+    state.progress[unitN].correct++;
+    awardXP(10, `Unit ${unitN} question`);
+  }
+  saveProgress();
+  // Show final result + unit completion XP
+  const total = UNITS[unitN-1].core.questions.length;
+  const doneCount = document.querySelectorAll(`#quiz-${unitN} .quiz-question[data-done="1"]`).length;
+  if(doneCount === total){
+    const score = state.progress[unitN].correct;
+    const result = document.getElementById(`quiz-result-${unitN}`);
+    const perfBonus = score===total?50:score>=total*0.7?30:10;
+    if(!state.progress[unitN].completed){
+      awardXP(perfBonus + 50, `Unit ${unitN} complete!`);
+      state.progress[unitN].completed = true;
+      saveProgress();
+    }
+    result.innerHTML = `<b>Quiz complete!</b> You got ${score} out of ${total} correct. ${score===total?'Perfect! 🎉':score>=total*0.7?'Well done! 🌟':'Good try. Review the lesson and try again.'}`;
+    result.style.display = 'block';
+  }
+}
+function speakWord(word){
+  if('speechSynthesis' in window){
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(word);
+    u.lang='en-US';u.rate=0.85;
+    speechSynthesis.speak(u);
+  }
+}
+function speakText(text){
+  if('speechSynthesis' in window){
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang='en-US';u.rate=0.82;
+    speechSynthesis.speak(u);
+  }
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('show');
+  document.body.style.overflow='';
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+}
+
+/* ═══════════════════ GAMES ═══════════════════ */
+function openGame(type){
+  const box = document.getElementById('modalBox');
+  if(type==='match') renderMatchGame(box);
+  else if(type==='scramble') renderScrambleGame(box);
+  else if(type==='listen') renderListenGame(box);
+  else if(type==='grammar') renderGrammarGame(box);
+  document.getElementById('modalOverlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function renderMatchGame(box){
+  const pairs = [
+    ['hello','مرحبا'],['teacher','معلمة'],['book','كتاب'],['family','عائلة'],
+    ['school','مدرسة'],['water','ماء'],['morning','صباح'],['friend','صديق']
+  ];
+  const left = [...pairs].sort(()=>Math.random()-0.5);
+  const right = [...pairs].sort(()=>Math.random()-0.5);
+  box.innerHTML = `
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="tag">GAME</div>
+      <h2>Word Match</h2>
+      <div class="ar-sub">Match the English word with its Arabic meaning</div>
+    </div>
+    <div style="padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:10px" id="matchGrid">
+      <div>${left.map((p,i)=>`<div class="quiz-option" onclick="pickMatch('en',${i},'${p[0]}')">${p[0]}</div>`).join('')}</div>
+      <div>${right.map((p,i)=>`<div class="quiz-option ar" onclick="pickMatch('ar',${i},'${p[1]}')">${p[1]}</div>`).join('')}</div>
+    </div>
+    <div id="matchMsg" style="padding:0 30px 30px;text-align:center;color:var(--muted)">Pick one English word, then its Arabic match.</div>
+  `;
+  window._matchState = {en:null,ar:null,matched:0,pairs:pairs.length};
+}
+function pickMatch(side,i,val){
+  const el = event.target;
+  if(el.classList.contains('correct')) return;
+  window._matchState[side] = {el,val,i};
+  el.style.borderColor = '#6841d9';
+  el.style.background = '#eee8ff';
+  if(window._matchState.en && window._matchState.ar){
+    const pair = {hello:'مرحبا',teacher:'معلمة',book:'كتاب',family:'عائلة',school:'مدرسة',water:'ماء',morning:'صباح',friend:'صديق'};
+    const en = window._matchState.en, ar = window._matchState.ar;
+    if(pair[en.val]===ar.val){
+      en.el.classList.add('correct');ar.el.classList.add('correct');
+      en.el.style.pointerEvents='none';ar.el.style.pointerEvents='none';
+      window._matchState.matched++;
+      document.getElementById('matchMsg').innerHTML = `✓ Correct! Matched ${window._matchState.matched} of ${window._matchState.pairs}`;
+      if(window._matchState.matched===window._matchState.pairs){
+        document.getElementById('matchMsg').innerHTML = `🎉 All matched! Great job!`;
+      }
+    } else {
+      en.el.classList.add('wrong');ar.el.classList.add('wrong');
+      setTimeout(()=>{
+        en.el.classList.remove('wrong');ar.el.classList.remove('wrong');
+        en.el.style.borderColor='';en.el.style.background='';
+        ar.el.style.borderColor='';ar.el.style.background='';
+      },700);
+      document.getElementById('matchMsg').innerHTML = `✗ Not a match. Try again.`;
+    }
+    window._matchState.en = null;window._matchState.ar = null;
+  }
+}
+function renderScrambleGame(box){
+  const sentences = [
+    "I am a student at school",
+    "She is my English teacher",
+    "My family lives in Taif",
+    "We have breakfast in the morning",
+    "I can read a book in English"
+  ];
+  const s = sentences[Math.floor(Math.random()*sentences.length)];
+  const words = s.split(' ');
+  const scrambled = [...words].sort(()=>Math.random()-0.5);
+  box.innerHTML = `
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="tag">GAME</div>
+      <h2>Sentence Scramble</h2>
+      <div class="ar-sub">Click words in the correct order to build the sentence</div>
+    </div>
+    <div style="padding:30px">
+      <div id="scramAns" style="min-height:70px;padding:16px;background:white;border:2px dashed var(--purple);border-radius:12px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="color:var(--muted)">Click words below...</span></div>
+      <div id="scramBank" style="padding:16px;background:var(--purple-soft);border-radius:12px;display:flex;flex-wrap:wrap;gap:8px">
+        ${scrambled.map((w,i)=>`<button class="quiz-option" data-i="${i}" onclick="pickScram(this,'${w}',${i})" style="padding:10px 16px;display:inline-block;width:auto">${w}</button>`).join('')}
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;justify-content:center">
+        <button class="btn btn-primary" onclick="checkScram('${s}')">Check</button>
+        <button class="btn btn-ghost" onclick="renderScrambleGame(document.getElementById('modalBox'))">New Sentence</button>
+      </div>
+      <div id="scramMsg" style="margin-top:14px;text-align:center"></div>
+    </div>
+  `;
+  window._scramPicks = [];
+}
+function pickScram(btn,word,i){
+  if(window._scramPicks.includes(i)) return;
+  window._scramPicks.push(i);
+  btn.style.opacity='0.3';btn.style.pointerEvents='none';
+  const ans = document.getElementById('scramAns');
+  ans.innerHTML = window._scramPicks.map(idx=>{
+    const w = document.querySelector(`#scramBank button[data-i="${idx}"]`).textContent;
+    return `<span style="padding:8px 14px;background:var(--purple);color:white;border-radius:10px;font-weight:600">${w}</span>`;
+  }).join('');
+}
+function checkScram(target){
+  const built = window._scramPicks.map(i=>document.querySelector(`#scramBank button[data-i="${i}"]`).textContent).join(' ');
+  const msg = document.getElementById('scramMsg');
+  if(built===target){
+    msg.innerHTML = `<div class="fb-good">✓ Perfect! Well done!</div>`;
+  } else {
+    msg.innerHTML = `<div class="fb-bad">✗ Not quite. Try reordering.</div>`;
+  }
+}
+function renderListenGame(box){
+  const items = [
+    {text:"My favorite color is blue",opts:["My favorite color is blue","My favorite color is purple","My favorite car is blue"]},
+    {text:"She goes to school at seven thirty",opts:["She goes to school at seven thirty","She goes to school at seven fifteen","He goes to school at seven thirty"]},
+    {text:"I have two brothers and one sister",opts:["I have two brothers and one sister","I have two sisters and one brother","I have one brother and two sisters"]},
+    {text:"The weather is hot and sunny today",opts:["The weather is hot and sunny today","The weather is hot and cloudy today","The weather is cold and sunny today"]},
+    {text:"I can swim but I cannot ride a bike",opts:["I can swim but I cannot ride a bike","I cannot swim but I can ride a bike","I can swim and I can ride a bike"]}
+  ];
+  const item = items[Math.floor(Math.random()*items.length)];
+  box.innerHTML = `
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="tag">GAME</div>
+      <h2>Listen &amp; Pick</h2>
+      <div class="ar-sub">Click Play, listen carefully, then pick what you heard</div>
+    </div>
+    <div style="padding:30px;text-align:center">
+      <button class="btn btn-primary" onclick="speakText(\`${item.text}\`)" style="margin-bottom:20px">
+        🔊 Play Audio
+      </button>
+      <div style="display:grid;gap:10px;max-width:500px;margin:0 auto">
+        ${item.opts.map((o,i)=>`
+          <div class="quiz-option" onclick="checkListen(this,${i===0})" style="text-align:left">${o}</div>
+        `).join('')}
+      </div>
+      <div style="margin-top:20px">
+        <button class="btn btn-ghost" onclick="renderListenGame(document.getElementById('modalBox'))">New Round</button>
+      </div>
+    </div>
+  `;
+}
+function checkListen(el,correct){
+  el.classList.add(correct?'correct':'wrong');
+  el.style.pointerEvents='none';
+}
+function renderGrammarGame(box){
+  const qs = [
+    {q:"She ___ my teacher.",opts:["am","is","are"],ans:1},
+    {q:"I ___ a student.",opts:["am","is","are"],ans:0},
+    {q:"They ___ my friends.",opts:["am","is","are"],ans:2},
+    {q:"'The book is ___ the table.' (position)",opts:["in","on","under"],ans:1},
+    {q:"'I ___ English every day.' (habit)",opts:["study","studies","studying"],ans:0},
+    {q:"'She ___ swim very well.'",opts:["can","cans","can't"],ans:0},
+    {q:"'This is ___ bag. It belongs to me.'",opts:["my","her","your"],ans:0},
+    {q:"'He ___ up at 6 am.'",opts:["wake","wakes","waking"],ans:1}
+  ];
+  const shuffled = [...qs].sort(()=>Math.random()-0.5).slice(0,5);
+  box.innerHTML = `
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="tag">GAME</div>
+      <h2>Grammar Zap</h2>
+      <div class="ar-sub">Quick grammar questions — answer them all!</div>
+    </div>
+    <div style="padding:30px">
+      <div id="gzQs">
+        ${shuffled.map((q,i)=>`
+          <div class="quiz-question">
+            <span class="q-num">${i+1}</span>
+            <span class="q-text">${q.q}</span>
+            <div class="quiz-options">
+              ${q.opts.map((o,j)=>`
+                <div class="quiz-option" onclick="checkGz(this,${j===q.ans})">${o}</div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+function checkGz(el,correct){
+  if(el.closest('.quiz-question').dataset.done) return;
+  el.closest('.quiz-question').dataset.done='1';
+  const opts = el.parentElement.querySelectorAll('.quiz-option');
+  opts.forEach(o=>o.style.pointerEvents='none');
+  el.classList.add(correct?'correct':'wrong');
+  if(!correct){
+    opts.forEach(o=>{
+      if(o.textContent.trim()!==el.textContent.trim() && !o.classList.contains('wrong')){
+        // Find the correct answer
+      }
+    });
+  }
+}
+
+/* ═══════════════════ LUMI ═══════════════════ */
+function toggleLumi(){
+  const p = document.getElementById('lumiPanel');
+  p.classList.toggle('open');
+  if(p.classList.contains('open') && !p.dataset.inited){
+    renderLumi();
+    setTimeout(()=>addLumiMsg('bot',"Hi! I'm Lumi, your English guide. Pick a category below or ask me anything!"),300);
+    p.dataset.inited='1';
+  }
+}
+function renderLumi(){
+  const cats = Object.keys(LUMI_QA);
+  document.getElementById('lumiCats').innerHTML = cats.map(c=>`<button class="lumi-cat-chip ${c===state.lumiCat?'active':''}" onclick="selectLumiCat('${c}',this)">${c}</button>`).join('');
+  renderLumiQs();
+}
+function selectLumiCat(c,btn){
+  state.lumiCat = c;
+  document.querySelectorAll('.lumi-cat-chip').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderLumiQs();
+}
+function renderLumiQs(){
+  const qs = LUMI_QA[state.lumiCat] || [];
+  document.getElementById('lumiQs').innerHTML = qs.map(item=>`<button class="lumi-q-chip" onclick="lumiAsk('${item.q.replace(/'/g,"\\'")}', \`${item.a.replace(/`/g,'\\`')}\`)">${item.q}</button>`).join('');
+}
+function lumiAsk(q,a){addLumiMsg('me',q);setTimeout(()=>addLumiMsg('bot',a),500);}
+function addLumiMsg(role,text){
+  const body = document.getElementById('lumiBody');
+  const el = document.createElement('div');
+  el.className = `lumi-msg ${role}`;
+  el.textContent = text;
+  body.appendChild(el);
+  body.scrollTop = body.scrollHeight;
+}
+function lumiSend(){
+  const inp = document.getElementById('lumiInput');
+  const t = inp.value.trim();
+  if(!t) return;
+  inp.value = '';
+  addLumiMsg('me',t);
+  // simple keyword matching
+  const all = Object.values(LUMI_QA).flat();
+  const words = t.toLowerCase().split(/\s+/).filter(w=>w.length>2);
+  let best=null,score=0;
+  for(const item of all){
+    const hay = (item.q+' '+item.a).toLowerCase();
+    let s = 0;
+    for(const w of words) if(hay.includes(w)) s+=w.length;
+    if(s>score){score=s;best=item}
+  }
+  setTimeout(()=>{
+    if(best && score>=4) addLumiMsg('bot',best.a);
+    else addLumiMsg('bot',"That's a great question! Try one of the suggested questions below, or ask your teacher Ms. Manal for more help.");
+  },500);
+}
+function setLumiLang(lang,btn){
+  state.lumiLang = lang;
+  document.querySelectorAll('.lang-switch button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ═══════════════════ TEACHER DASHBOARD (demo preview) ═══════════════════ */
+function openTeacher(){
+  const box = document.getElementById('modalBox');
+  box.innerHTML = `
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="tag">TEACHER</div>
+      <h2>Teacher Dashboard Preview</h2>
+      <div class="ar-sub">Full dashboard requires Supabase setup</div>
+    </div>
+    <div style="padding:30px">
+      <div style="background:#fff5e1;padding:18px;border-radius:12px;border-left:4px solid var(--sunny-dark);margin-bottom:24px">
+        <b>For Ms. Manal Al-Thubaiti:</b> Your full dashboard includes: pre/post assessment per student, materials upload, CSV export, student progress tracking, and PDF reports. Sign in with your registered email to access the full version.
+      </div>
+      <h3 style="font-family:'Fraunces',serif;margin-bottom:14px">Dashboard Features</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div style="background:var(--paper);padding:18px;border-radius:12px;border:1px solid var(--line)">
+          <b>📊 Pre/Post Assessment</b>
+          <p style="color:var(--muted);font-size:13.5px;margin-top:6px">Compare scores before and after each unit. Automatic growth calculation.</p>
+        </div>
+        <div style="background:var(--paper);padding:18px;border-radius:12px;border:1px solid var(--line)">
+          <b>👥 Student Records</b>
+          <p style="color:var(--muted);font-size:13.5px;margin-top:6px">Track each student's progress across all 8 units. Filter by classroom or track.</p>
+        </div>
+        <div style="background:var(--paper);padding:18px;border-radius:12px;border:1px solid var(--line)">
+          <b>📁 Materials Upload</b>
+          <p style="color:var(--muted);font-size:13.5px;margin-top:6px">Upload PDFs, audio, images per unit. Students download or stream.</p>
+        </div>
+        <div style="background:var(--paper);padding:18px;border-radius:12px;border:1px solid var(--line)">
+          <b>📄 Reports</b>
+          <p style="color:var(--muted);font-size:13.5px;margin-top:6px">Generate printable PDF reports per student. Export full class to CSV.</p>
+        </div>
+      </div>
+      <p style="margin-top:24px;color:var(--muted);font-size:13.5px;line-height:1.8">The dashboard uses Supabase for secure authentication, row-level security policies, and encrypted file storage. All data is private and accessible only to Ms. Manal.</p>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+/* ═══════════════════ ASSESSMENT (Pre/Post) ═══════════════════ */
+const ASSESSMENT_QUESTIONS = [
+  {q:"Choose the correct pronoun: ___ am a student.",opts:["I","You","She","They"],a:0,unit:1},
+  {q:"Which word means 'معلمة'?",opts:["student","teacher","parent","sister"],a:1,unit:1},
+  {q:"'She ___ my friend.' Fill in the blank.",opts:["am","is","are","be"],a:1,unit:1},
+  {q:"Which is a greeting?",opts:["Goodbye","Hello","Sorry","Please"],a:1,unit:1},
+  {q:"What is the Arabic for 'country'?",opts:["مدينة","دولة","قارة","منطقة"],a:1,unit:2},
+  {q:"'I ___ 13 years old.'",opts:["have","am","is","be"],a:1,unit:2},
+  {q:"Possessive adjective for 'she':",opts:["his","her","their","our"],a:1,unit:2},
+  {q:"Which word means 'brother'?",opts:["أخت","أم","أخ","أب"],a:2,unit:2},
+  {q:"'I ___ up at 6 am every day.' (routine)",opts:["wake","wakes","waking","woke"],a:0,unit:3},
+  {q:"What time of day is 'evening'?",opts:["صباح","ظهر","مساء","ليل"],a:2,unit:3},
+  {q:"She ___ to school at 7:30.",opts:["go","goes","going","gone"],a:1,unit:3},
+  {q:"Which is NOT a hobby?",opts:["reading","drawing","sleeping","swimming"],a:2,unit:4},
+  {q:"'I ___ music.' (positive)",opts:["like","likes","liking","liked"],a:0,unit:4},
+  {q:"Where do you cook food?",opts:["bedroom","kitchen","garage","garden"],a:1,unit:5},
+  {q:"'The book is ___ the table.'",opts:["in","on","under","between"],a:1,unit:5},
+  {q:"Which is a healthy food?",opts:["candy","soda","fruit","chips"],a:2,unit:6},
+  {q:"'I drink ___ water a day.'",opts:["many","much","few","any"],a:1,unit:6},
+  {q:"'She ___ swim very well.' (ability)",opts:["can","cans","can't","must"],a:0,unit:7},
+  {q:"'Summer is ___ than winter.' (temperature)",opts:["hot","hotter","hottest","most hot"],a:1,unit:8},
+  {q:"Which country is NOT in the Middle East?",opts:["Saudi Arabia","Egypt","Japan","Jordan"],a:2,unit:8}
+];
+let assessState = {kind:null, idx:0, answers:[], score:0};
+
+function startAssessment(kind){
+  const taken = JSON.parse(localStorage.getItem('ll_'+kind+'_result')||'null');
+  if(taken && !confirm(`You've already taken the ${kind}-test (scored ${taken.score}/20). Take it again? Your previous result will be replaced.`)) return;
+  assessState = {kind, idx:0, answers:new Array(20).fill(-1), score:0};
+  openAssessModal();
+  renderAssessQ();
+}
+function openAssessModal(){
+  let modal = document.getElementById('assessModal');
+  if(!modal){
+    modal = document.createElement('div');
+    modal.id = 'assessModal';
+    modal.className = 'assess-modal';
+    modal.innerHTML = `
+      <div class="assess-modal-box">
+        <div class="assess-head">
+          <h3 id="assessTitle">Assessment</h3>
+          <span class="q-counter" id="assessCounter">1 / 20</span>
+        </div>
+        <div class="assess-progress"><div class="assess-progress-bar" id="assessProgress"></div></div>
+        <div class="assess-body" id="assessBody"></div>
+        <div class="assess-foot" id="assessFoot">
+          <button class="btn btn-ghost" onclick="prevAssessQ()" id="assessPrev">Back</button>
+          <button class="btn btn-primary" onclick="nextAssessQ()" id="assessNext">Next →</button>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+  }
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeAssessModal(){
+  document.getElementById('assessModal')?.classList.remove('show');
+  document.body.style.overflow = '';
+}
+function renderAssessQ(){
+  const total = ASSESSMENT_QUESTIONS.length;
+  const q = ASSESSMENT_QUESTIONS[assessState.idx];
+  document.getElementById('assessTitle').textContent = (assessState.kind==='pre'?'Pre':'Post')+'-test';
+  document.getElementById('assessCounter').textContent = `${assessState.idx+1} / ${total}`;
+  document.getElementById('assessProgress').style.width = ((assessState.idx+1)/total*100)+'%';
+  document.getElementById('assessBody').innerHTML = `
+    <div class="assess-q"><span style="color:var(--muted);font-size:12px;letter-spacing:0.08em;font-weight:500;text-transform:uppercase;font-family:'Geist Mono',monospace">Unit ${q.unit}</span><br>${q.q}</div>
+    <div class="assess-opts">
+      ${q.opts.map((o,i)=>`<button class="assess-opt ${assessState.answers[assessState.idx]===i?'selected':''}" onclick="pickAssess(${i})">${o}</button>`).join('')}
+    </div>
+  `;
+  document.getElementById('assessPrev').style.visibility = assessState.idx===0?'hidden':'visible';
+  document.getElementById('assessNext').textContent = assessState.idx===total-1?'Finish →':'Next →';
+}
+function pickAssess(i){
+  assessState.answers[assessState.idx] = i;
+  renderAssessQ();
+}
+function prevAssessQ(){if(assessState.idx>0){assessState.idx--;renderAssessQ();}}
+function nextAssessQ(){
+  if(assessState.answers[assessState.idx] === -1){alert('Please pick an answer');return;}
+  if(assessState.idx < ASSESSMENT_QUESTIONS.length-1){
+    assessState.idx++;
+    renderAssessQ();
+  } else {
+    finishAssess();
+  }
+}
+function finishAssess(){
+  let correct = 0;
+  assessState.answers.forEach((ans,i)=>{if(ans === ASSESSMENT_QUESTIONS[i].a) correct++;});
+  const score = correct;
+  const total = ASSESSMENT_QUESTIONS.length;
+  const result = {score, correct, total, date:new Date().toISOString(), kind:assessState.kind};
+  localStorage.setItem('ll_'+assessState.kind+'_result', JSON.stringify(result));
+  // Award XP for taking assessment
+  awardXP(assessState.kind==='pre'?50:150, assessState.kind+'-test');
+  // Show results
+  document.getElementById('assessBody').innerHTML = `
+    <div class="assess-done">
+      <div class="big-score">${score}<span style="color:var(--muted-2);font-size:40px">/${total}</span></div>
+      <h3>${score>=16?'Excellent! 🎉':score>=12?'Well done! 👏':score>=8?'Good start 💪':'Keep going! 🌟'}</h3>
+      <p>You answered <b>${correct}</b> out of <b>${total}</b> questions correctly. ${assessState.kind==='pre'?'This is your starting point — your journey begins now!':'Compare with your pre-test to see how much you\'ve grown.'}</p>
+      <button class="btn btn-primary" onclick="closeAssessModal();refreshAssessStats()">View my results →</button>
+    </div>
+  `;
+  document.getElementById('assessFoot').style.display = 'none';
+}
+function refreshAssessStats(){
+  const pre = JSON.parse(localStorage.getItem('ll_pre_result')||'null');
+  const post = JSON.parse(localStorage.getItem('ll_post_result')||'null');
+  if(pre){
+    document.getElementById('preStats').innerHTML = `
+      <div class="assess-stat"><b>${Math.round(pre.score/pre.total*100)}%</b><span>Score</span></div>
+      <div class="assess-stat"><b>${pre.correct}/${pre.total}</b><span>Correct</span></div>
+      <div class="assess-stat"><b style="color:var(--accent-mint-deep)">✓ Done</b><span>Status</span></div>
+    `;
+  }
+  if(post){
+    document.getElementById('postStats').innerHTML = `
+      <div class="assess-stat"><b>${Math.round(post.score/post.total*100)}%</b><span>Score</span></div>
+      <div class="assess-stat"><b>${post.correct}/${post.total}</b><span>Correct</span></div>
+      <div class="assess-stat"><b style="color:var(--accent-mint-deep)">✓ Done</b><span>Status</span></div>
+    `;
+  }
+  if(pre && post){
+    const delta = post.score - pre.score;
+    const deltaPct = Math.round((post.score-pre.score)/pre.total*100);
+    const preH = (pre.score/pre.total*100)*0.6;
+    const postH = (post.score/post.total*100)*0.6;
+    document.getElementById('growthVisual').innerHTML = `
+      <div style="width:100%">
+        <div class="growth-bars">
+          <div class="growth-bar-wrap"><div class="growth-bar pre" style="height:${preH}%"></div><div class="growth-bar-label">Pre · ${pre.score}</div></div>
+          <div class="growth-bar-wrap"><div class="growth-bar post" style="height:${postH}%"></div><div class="growth-bar-label">Post · ${post.score}</div></div>
+        </div>
+        <div class="growth-delta ${delta<0?'negative':''}">${delta>=0?'+':''}${delta} ${delta>=0?'↑':'↓'} <span style="font-size:14px;color:var(--muted)">(${deltaPct>=0?'+':''}${deltaPct}%)</span></div>
+      </div>
+    `;
+  }
+}
+
+/* ═══════════════════ XP ENGINE ═══════════════════ */
+function getXP(){return parseInt(localStorage.getItem('ll_xp')||'0',10)}
+function awardXP(amount, reason){
+  const current = getXP();
+  const now = current + amount;
+  localStorage.setItem('ll_xp', String(now));
+  const log = JSON.parse(localStorage.getItem('ll_xp_log')||'[]');
+  log.push({amount, reason, at:new Date().toISOString()});
+  localStorage.setItem('ll_xp_log', JSON.stringify(log.slice(-50)));
+  showXPToast(amount, reason);
+  updateLeaderboardLive();
+}
+function showXPToast(amount, reason){
+  let toast = document.getElementById('xpToast');
+  if(!toast){
+    toast = document.createElement('div');
+    toast.id = 'xpToast';
+    toast.style.cssText = 'position:fixed;top:72px;right:24px;background:linear-gradient(135deg,var(--accent-amber-deep),#E09810);color:white;padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(244,185,66,.4);z-index:150;font-weight:700;font-size:14px;letter-spacing:-0.01em;transform:translateX(120%);transition:transform .4s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;gap:8px';
+    document.body.appendChild(toast);
+  }
+  toast.innerHTML = `✨ +${amount} XP <span style="opacity:.8;font-weight:500;font-size:12.5px">· ${reason}</span>`;
+  toast.style.transform = 'translateX(0)';
+  clearTimeout(window._xpToastT);
+  window._xpToastT = setTimeout(()=>toast.style.transform='translateX(120%)', 3000);
+}
+function updateLeaderboardLive(){
+  if(!state.student) return;
+  const xp = getXP();
+  const classroom = localStorage.getItem('ll_classroom') || '—';
+  // Update first spot with current student
+  const firstSpot = document.querySelector('.podium-spot.first');
+  if(firstSpot && xp > 0){
+    const avatar = firstSpot.querySelector('.podium-avatar');
+    avatar.classList.remove('empty');
+    avatar.textContent = state.student[0].toUpperCase();
+    avatar.style.background = 'linear-gradient(135deg,#FFE8A3,#FFD572)';
+    avatar.style.color = 'var(--ink)';
+    avatar.style.border = '3px solid var(--surface)';
+    firstSpot.querySelector('.podium-name').textContent = state.student;
+    firstSpot.querySelector('.podium-name').classList.remove('muted-name');
+    firstSpot.querySelector('.podium-xp').innerHTML = xp.toLocaleString()+' <span>XP</span>';
+    firstSpot.querySelector('.podium-xp').classList.remove('muted-xp');
+    firstSpot.querySelector('.podium-bar').classList.remove('empty');
+    firstSpot.querySelector('.podium-bar').style.background = 'linear-gradient(180deg,#F4B942,#E09810)';
+  }
+}
+
+/* ═══════════════════ PDF REPORT ═══════════════════ */
+function downloadMyReport(){
+  const student = state.student || 'Visitor';
+  const classroom = localStorage.getItem('ll_classroom') || '—';
+  const pre = JSON.parse(localStorage.getItem('ll_pre_result')||'null');
+  const post = JSON.parse(localStorage.getItem('ll_post_result')||'null');
+  const xp = getXP();
+  const delta = (pre && post) ? post.score - pre.score : null;
+  const w = window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Report · ${student}</title><style>
+    @page{size:A4;margin:14mm}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#0A0A0A;line-height:1.5;padding:0}
+    .header{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:2px solid #6E56CF;margin-bottom:20px}
+    .brand{font-size:22px;font-weight:700;letter-spacing:-0.02em}
+    .brand span{color:#6E56CF}
+    .meta{font-size:11px;color:#71717A;text-align:right}
+    h1{font-size:28px;font-weight:700;letter-spacing:-0.03em;margin-bottom:6px}
+    h1 em{font-style:italic;font-weight:400;color:#6E56CF}
+    .subtitle{font-size:13px;color:#71717A;margin-bottom:24px}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+    .info-item{background:#FAFAFA;padding:12px 14px;border-radius:8px;border-left:3px solid #6E56CF}
+    .info-item .label{font-size:10px;color:#71717A;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:3px}
+    .info-item .val{font-size:14px;font-weight:600}
+    h2{font-size:17px;font-weight:700;margin:24px 0 10px;letter-spacing:-0.02em}
+    .scores{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+    .score-card{background:#F4F4F5;padding:16px;border-radius:10px;text-align:center}
+    .score-card.pre{background:#F2EDFF}
+    .score-card.post{background:#FFF7E0}
+    .score-card.delta{background:#D1F5E8}
+    .score-num{font-size:32px;font-weight:700;color:#0A0A0A}
+    .score-label{font-size:11px;color:#71717A;text-transform:uppercase;letter-spacing:0.08em;margin-top:4px}
+    .growth-box{background:linear-gradient(135deg,#D1F5E8,#A0F0CB);padding:20px;border-radius:12px;text-align:center;margin:16px 0}
+    .growth-num{font-size:48px;font-weight:700;color:#0F5940}
+    .growth-txt{font-size:13px;color:#0F5940;font-weight:600;margin-top:4px}
+    .footer{margin-top:40px;padding-top:16px;border-top:1px solid #E4E4E7;font-size:11px;color:#71717A;display:flex;justify-content:space-between}
+    .sig{font-style:italic;color:#6E56CF}
+  </style></head><body>
+    <div class="header">
+      <div class="brand">Lingo<span>Lane</span></div>
+      <div class="meta">المتوسطة الأربعون بالطائف<br>Al-Arba'een Intermediate · Taif<br>${new Date().toLocaleDateString('en-GB')}</div>
+    </div>
+    <h1>Student Progress <em>Report</em></h1>
+    <div class="subtitle">Super Goal 1 · 1st Intermediate · Term 1</div>
+    <div class="info-grid">
+      <div class="info-item"><div class="label">Student</div><div class="val">${student}</div></div>
+      <div class="info-item"><div class="label">Classroom</div><div class="val">${classroom}</div></div>
+      <div class="info-item"><div class="label">Teacher</div><div class="val">Ms. Manal Al-Thubaiti · أ. منال الثبيتي</div></div>
+      <div class="info-item"><div class="label">Principal</div><div class="val">Ms. Abeer Al-Sufyani · أ. عبير السفياني</div></div>
+    </div>
+    <h2>Assessment Results · نتائج القياس</h2>
+    <div class="scores">
+      <div class="score-card pre"><div class="score-num">${pre?pre.score+'/'+pre.total:'—'}</div><div class="score-label">Pre-test</div></div>
+      <div class="score-card post"><div class="score-num">${post?post.score+'/'+post.total:'—'}</div><div class="score-label">Post-test</div></div>
+      <div class="score-card delta"><div class="score-num">${delta!==null?(delta>=0?'+':'')+delta:'—'}</div><div class="score-label">Growth</div></div>
+    </div>
+    ${pre && post ? `<div class="growth-box">
+      <div class="growth-num">${delta>=0?'+':''}${Math.round((post.score-pre.score)/pre.total*100)}%</div>
+      <div class="growth-txt">Growth from pre to post · نسبة التحسّن</div>
+    </div>` : ''}
+    <h2>Platform Engagement · التفاعل مع المنصة</h2>
+    <div class="scores">
+      <div class="score-card"><div class="score-num">${xp.toLocaleString()}</div><div class="score-label">Total XP earned</div></div>
+      <div class="score-card"><div class="score-num">${pre||post?Object.keys(state.progress||{}).length:0}</div><div class="score-label">Units attempted</div></div>
+      <div class="score-card"><div class="score-num">${pre?'Yes':'No'}</div><div class="score-label">Pre-test taken</div></div>
+    </div>
+    <h2>Teacher Comments · ملاحظات المعلمة</h2>
+    <div style="min-height:80px;background:#FAFAFA;border:1px dashed #E4E4E7;border-radius:8px;padding:14px;font-size:12px;color:#A1A1AA">[To be filled by Ms. Manal Al-Thubaiti]</div>
+    <div class="footer">
+      <div>Lingo Lane · English Learning Studio</div>
+      <div class="sig">تصميم: Research by Eman</div>
+    </div>
+    <script>setTimeout(()=>window.print(),500)<\/script>
+  </body></html>`);
+  w.document.close();
+}
+
+/* ═══════════════════ LUMI LIVE ANIMATIONS ═══════════════════ */
+const LUMI_PHRASES = [
+  "Hi there! 👋",
+  "Ready to learn? ✨",
+  "Click me for help! 💬",
+  "You've got this! 🌟",
+  "Let's practice! 📚",
+  "I love Unit 2! 💜",
+  "Need a translation? 🔤",
+  "Try a game! 🎮",
+  "Keep going! 🔥",
+  "You're amazing! 🎉"
+];
+let lumiPhraseIdx = 0;
+function showLumiPhrase(){
+  const bubble = document.getElementById('lumiSpeech');
+  if(!bubble) return;
+  bubble.innerHTML = LUMI_PHRASES[lumiPhraseIdx % LUMI_PHRASES.length];
+  bubble.classList.add('show');
+  lumiPhraseIdx++;
+  setTimeout(()=>bubble.classList.remove('show'), 3500);
+}
+function lumiWaveNow(){
+  const l = document.getElementById('lumiHero');
+  if(!l) return;
+  l.classList.add('waving');
+  showLumiPhrase();
+  setTimeout(()=>l.classList.remove('waving'), 900);
+}
+// Auto-wave + phrase every 7-12 seconds
+function startLumiLoop(){
+  setTimeout(()=>{
+    lumiWaveNow();
+    startLumiLoop();
+  }, 7000 + Math.random()*5000);
+}
+// Dock button occasional wiggle
+function wiggleDock(){
+  const btn = document.querySelector('.lumi-btn');
+  if(btn && !document.getElementById('lumiPanel').classList.contains('open')){
+    btn.classList.add('wiggle');
+    setTimeout(()=>btn.classList.remove('wiggle'), 600);
+  }
+  setTimeout(wiggleDock, 10000 + Math.random()*8000);
+}
+window.addEventListener('load', ()=>{
+  setTimeout(()=>{showLumiPhrase();startLumiLoop();}, 1800);
+  setTimeout(wiggleDock, 5000);
+  // Refresh assessment stats + leaderboard
+  if(typeof refreshAssessStats==='function') refreshAssessStats();
+  if(typeof updateLeaderboardLive==='function') updateLeaderboardLive();
+});
+
+/* ═══════════════════ TRANSLATOR ═══════════════════ */
+const TRANS_DICT = {
+  'en-ar':{
+    'hello':'مرحباً','hi':'أهلاً','goodbye':'وداعاً','bye':'مع السلامة',
+    'good morning':'صباح الخير','good evening':'مساء الخير','good night':'تصبحين على خير',
+    'thank you':'شكراً لكِ','thanks':'شكراً','please':'من فضلكِ','sorry':'آسفة','excuse me':'المعذرة',
+    'yes':'نعم','no':'لا','maybe':'ربما',
+    'name':'اسم','family':'عائلة','mother':'أم','father':'أب','sister':'أخت','brother':'أخ',
+    'teacher':'معلمة','student':'طالبة','school':'مدرسة','classroom':'فصل','book':'كتاب','pen':'قلم','notebook':'دفتر',
+    'home':'منزل','house':'بيت','room':'غرفة','kitchen':'مطبخ','bedroom':'غرفة نوم','table':'طاولة','chair':'كرسي','door':'باب','window':'نافذة',
+    'morning':'صباح','evening':'مساء','night':'ليل','day':'يوم','week':'أسبوع','weekend':'نهاية الأسبوع',
+    'food':'طعام','water':'ماء','tea':'شاي','coffee':'قهوة','milk':'حليب','bread':'خبز','fruit':'فاكهة','vegetable':'خضار','apple':'تفاحة',
+    'country':'دولة','city':'مدينة','world':'عالم','weather':'طقس','hot':'حار','cold':'بارد','rain':'مطر','sun':'شمس',
+    'favorite':'مفضلة','color':'لون','blue':'أزرق','red':'أحمر','green':'أخضر','yellow':'أصفر','purple':'بنفسجي',
+    'like':'أحب','love':'أعشق','hobby':'هواية','music':'موسيقى','sport':'رياضة','read':'أقرأ','draw':'أرسم','swim':'أسبح',
+    'favorite color':'لونكِ المفضل','my name is':'اسمي هو','i am':'أنا','she is':'هي','he is':'هو','we are':'نحن','they are':'هم',
+    'how are you':'كيف حالكِ؟','what is your name':'ما اسمكِ؟','where are you from':'من أين أنتِ؟','how old are you':'كم عمرك؟',
+    'i am a student':'أنا طالبة','she is my teacher':'هي معلمتي','my family':'عائلتي'
+  },
+  'ar-en':{
+    'مرحبا':'hello','أهلا':'hi','وداعا':'goodbye','صباح الخير':'good morning','مساء الخير':'good evening',
+    'شكرا':'thank you','من فضلك':'please','آسف':'sorry','نعم':'yes','لا':'no',
+    'اسم':'name','عائلة':'family','أم':'mother','أب':'father','أخت':'sister','أخ':'brother',
+    'معلمة':'teacher','طالبة':'student','مدرسة':'school','كتاب':'book','قلم':'pen','دفتر':'notebook',
+    'منزل':'home','بيت':'house','غرفة':'room','مطبخ':'kitchen','طاولة':'table','كرسي':'chair','باب':'door','نافذة':'window',
+    'صباح':'morning','مساء':'evening','ليل':'night','يوم':'day','أسبوع':'week',
+    'طعام':'food','ماء':'water','شاي':'tea','قهوة':'coffee','حليب':'milk','خبز':'bread','فاكهة':'fruit','تفاحة':'apple',
+    'دولة':'country','مدينة':'city','عالم':'world','طقس':'weather','حار':'hot','بارد':'cold',
+    'مفضلة':'favorite','لون':'color','أزرق':'blue','أحمر':'red','أخضر':'green','أصفر':'yellow','بنفسجي':'purple',
+    'أحب':'I like','موسيقى':'music','رياضة':'sport','كيف حالك':'how are you','ما اسمك':'what is your name'
+  }
+};
+let transDir='en-ar';
+let transTimer=null;
+function setTransDir(dir,btn){
+  transDir=dir;
+  document.querySelectorAll('.trans-dir').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const input=document.getElementById('transInput');
+  const out=document.getElementById('transOutput');
+  input.style.direction = dir==='ar-en'?'rtl':'ltr';
+  input.style.textAlign = dir==='ar-en'?'right':'left';
+  input.placeholder = dir==='en-ar'?'hello':'مرحبا';
+  input.value='';
+  out.innerHTML='<span class="trans-placeholder">Translation will appear here...</span>';
+  out.classList.toggle('ar',dir==='en-ar');
+}
+function handleTransInput(){
+  clearTimeout(transTimer);
+  const txt=document.getElementById('transInput').value.trim();
+  const out=document.getElementById('transOutput');
+  if(!txt){out.innerHTML='<span class="trans-placeholder">Translation will appear here...</span>';return;}
+  out.innerHTML='<span class="trans-loader">Translating...</span>';
+  transTimer=setTimeout(()=>translate(txt),300);
+}
+async function translate(text){
+  const out=document.getElementById('transOutput');
+  const key=text.toLowerCase();
+  const dict=TRANS_DICT[transDir];
+  // Try exact match from dictionary first
+  if(dict[key]){
+    out.textContent=dict[key];
+    return;
+  }
+  // Try word-by-word from dictionary
+  const words=key.split(/\s+/);
+  const translated=words.map(w=>dict[w]||w);
+  if(translated.some((w,i)=>w!==words[i])){
+    out.textContent=translated.join(' ');
+    return;
+  }
+  // Fallback to online API (MyMemory, no key needed)
+  try{
+    const pair=transDir==='en-ar'?'en|ar':'ar|en';
+    const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${pair}`);
+    const j=await r.json();
+    out.textContent=j.responseData.translatedText||'—';
+  }catch(e){
+    out.innerHTML='<span class="trans-placeholder">Try one of the suggested words below ↓</span>';
+  }
+}
+function setTransExample(w){
+  document.getElementById('transInput').value=w;
+  handleTransInput();
+}
+function speakTransOutput(){
+  const txt=document.getElementById('transOutput').textContent.trim();
+  if(!txt||!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);
+  u.lang=transDir==='en-ar'?'ar-SA':'en-US';
+  u.rate=0.85;
+  speechSynthesis.speak(u);
+}
+function copyTransOutput(){
+  const txt=document.getElementById('transOutput').textContent.trim();
+  if(!txt||txt.startsWith('Translation'))return;
+  navigator.clipboard?.writeText(txt);
+}
+
+/* ═══════════════════ HELPERS ═══════════════════ */
+function scrollToDoors(){
+  document.querySelector('.entry-doors').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function openEntry(type){
+  document.querySelectorAll('.entry-form').forEach(f=>f.classList.remove('show'));
+  const form = document.getElementById('form-'+type);
+  if(form){form.classList.add('show');form.scrollIntoView({behavior:'smooth',block:'center'})}
+}
+function closeEntry(){
+  document.querySelectorAll('.entry-form').forEach(f=>f.classList.remove('show'));
+  document.querySelector('.entry-doors').scrollIntoView({behavior:'smooth',block:'center'});
+}
+let currentClass = '';
+function loadClassRoster(cls){
+  currentClass = cls;
+  const grid = document.getElementById('namePickGrid');
+  if(!cls){grid.innerHTML = '<p style="color:var(--muted-2);font-size:13px;grid-column:1/-1;text-align:center;padding:30px 0">Pick a classroom first ↑</p>';return;}
+  const list = CLASS_ROSTERS[cls] || [];
+  let html = '';
+  if(list.length === 0){
+    html = `<div style="grid-column:1/-1;text-align:center;padding:16px 10px"><p style="color:var(--muted);font-size:13px;line-height:1.6">No names in Class ${cls} yet.<br>Add your name below — it'll be saved for next time.</p></div>`;
+  } else {
+    html = list.map(n=>`<div class="name-chip" onclick="pickStudent('${n.replace(/'/g,"\\'")}','${cls}')">${n}</div>`).join('');
+  }
+  html += `<div style="grid-column:1/-1;margin-top:10px;display:flex;gap:6px"><input type="text" id="newStudentName" placeholder="Type your full name" style="flex:1;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;outline:none" onkeydown="if(event.key==='Enter')addMyName()"><button class="btn btn-primary" style="height:40px;padding:0 14px;font-size:13px" onclick="addMyName()">Add me</button></div>`;
+  grid.innerHTML = html;
+}
+function addMyName(){
+  const inp = document.getElementById('newStudentName');
+  const name = inp.value.trim();
+  if(!name || !currentClass){inp.focus();return;}
+  if(!CLASS_ROSTERS[currentClass].includes(name)){
+    CLASS_ROSTERS[currentClass].push(name);
+    saveRosters();
+  }
+  pickStudent(name, currentClass);
+}
+function pickStudent(n,c){
+  state.student = n;
+  localStorage.setItem('ll_student',n);
+  localStorage.setItem('ll_classroom',c);
+  const form = document.getElementById('form-student');
+  form.innerHTML = `<div style="text-align:center;padding:14px"><div style="font-size:42px;margin-bottom:10px">🎉</div><h3 style="font-size:19px;margin-bottom:6px">Welcome, ${n}!</h3><p style="color:var(--muted);font-size:14px">Classroom ${c} · Scroll down to pick any unit</p></div>`;
+  setTimeout(()=>document.getElementById('units-section').scrollIntoView({behavior:'smooth'}),800);
+}
+function teacherSignIn(){
+  const email = document.getElementById('teacherEmail').value.trim().toLowerCase();
+  if(!email || !email.includes('@')){alert('Please enter a valid email');return;}
+  // Simulate password generation (persist per email)
+  let pwd = localStorage.getItem('ll_teacher_pwd_'+email);
+  const isNew = !pwd;
+  if(!pwd){
+    const letters='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+    pwd='';
+    for(let i=0;i<10;i++) pwd += letters[Math.floor(Math.random()*letters.length)];
+    localStorage.setItem('ll_teacher_pwd_'+email, pwd);
+  }
+  const result = document.getElementById('pwdResult');
+  result.style.display='block';
+  result.innerHTML = `<div class="password-display"><div><div class="pwd-label">${isNew?'Your new password':'Your saved password'}</div><div class="pwd-value">${pwd}</div></div><button class="pwd-copy" onclick="navigator.clipboard?.writeText('${pwd}')">Copy</button></div>${isNew?'<p style="font-size:12px;color:var(--accent-amber-ink);margin-top:10px;font-weight:600">⚠️ Save this password — you\'ll need it next time</p>':''}<p style="font-size:12px;color:var(--muted);margin-top:10px">Signed in as <b>${email}</b> · Opening dashboard...</p>`;
+  setTimeout(()=>openTeacher(),2000);
+}
+function visitorStart(){
+  state.student = 'Visitor';
+  closeEntry();
+  document.getElementById('units-section').scrollIntoView({behavior:'smooth'});
+}
+
+/* ═══════════════════ BACK TO TOP ═══════════════════ */
+window.addEventListener('scroll',()=>{
+  document.getElementById('fabTop').classList.toggle('show',window.scrollY>600);
+});
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'})}
+
+/* ESC to close modal */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    closeModal();
+    const p = document.getElementById('lumiPanel');
+    if(p.classList.contains('open')) toggleLumi();
+  }
+});
+</script>
+</body>
+</html>
