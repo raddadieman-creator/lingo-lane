@@ -191,11 +191,53 @@ img{max-width:100%;display:block}
   -webkit-background-clip:text;background-clip:text;
   color:transparent;-webkit-text-fill-color:transparent;
 }
-.hero-sparkle{position:absolute;pointer-events:none;animation:sparkleBob 4s ease-in-out infinite}
-.hero-sparkle.s1{top:12%;left:46%;animation-delay:0s;font-size:22px}
-.hero-sparkle.s2{bottom:28%;right:8%;animation-delay:1.5s;font-size:18px}
-.hero-sparkle.s3{top:55%;left:48%;animation-delay:2.8s;font-size:16px}
-@keyframes sparkleBob{0%,100%{transform:translateY(0) scale(1);opacity:0.5}50%{transform:translateY(-10px) scale(1.15);opacity:1}}
+.hero-sparkle{position:absolute;pointer-events:none;z-index:3;animation:sparkleBob 4s ease-in-out infinite}
+.hero-sparkle.s1{top:12%;left:46%;animation-delay:0s;font-size:24px}
+.hero-sparkle.s2{bottom:28%;right:8%;animation-delay:1.5s;font-size:20px}
+.hero-sparkle.s3{top:55%;left:48%;animation-delay:2.8s;font-size:18px}
+@keyframes sparkleBob{0%,100%{transform:translateY(0) scale(1) rotate(0);opacity:0.5}50%{transform:translateY(-12px) scale(1.2) rotate(15deg);opacity:1}}
+
+/* Floating background bubbles — lively ambient */
+.hero-bubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hero-bubbles span{
+  position:absolute;border-radius:50%;
+  animation:bubbleFloat var(--_dur,18s) ease-in-out infinite;
+  opacity:0.5;
+}
+.hero-bubbles span:nth-child(1){top:20%;left:5%;width:60px;height:60px;background:radial-gradient(circle,rgba(240,106,166,.3),transparent 70%);--_dur:20s;animation-delay:0s}
+.hero-bubbles span:nth-child(2){top:70%;left:12%;width:40px;height:40px;background:radial-gradient(circle,rgba(124,92,232,.3),transparent 70%);--_dur:25s;animation-delay:3s}
+.hero-bubbles span:nth-child(3){top:15%;right:8%;width:80px;height:80px;background:radial-gradient(circle,rgba(79,179,240,.3),transparent 70%);--_dur:22s;animation-delay:1s}
+.hero-bubbles span:nth-child(4){bottom:15%;right:15%;width:50px;height:50px;background:radial-gradient(circle,rgba(244,185,66,.3),transparent 70%);--_dur:18s;animation-delay:5s}
+.hero-bubbles span:nth-child(5){top:45%;right:25%;width:30px;height:30px;background:radial-gradient(circle,rgba(32,181,133,.3),transparent 70%);--_dur:28s;animation-delay:2s}
+.hero-bubbles span:nth-child(6){top:60%;left:35%;width:45px;height:45px;background:radial-gradient(circle,rgba(240,106,166,.25),transparent 70%);--_dur:24s;animation-delay:7s}
+@keyframes bubbleFloat{
+  0%,100%{transform:translate(0,0) scale(1)}
+  25%{transform:translate(30px,-40px) scale(1.1)}
+  50%{transform:translate(-20px,-60px) scale(0.9)}
+  75%{transform:translate(-40px,-20px) scale(1.05)}
+}
+
+/* Entry doors — animated pulse on primary + magnetic hover */
+.door.student{animation:doorPulse 3s ease-in-out infinite}
+@keyframes doorPulse{
+  0%,100%{box-shadow:0 4px 0 var(--line-2),0 0 0 0 rgba(124,92,232,.3)}
+  50%{box-shadow:0 4px 0 var(--line-2),0 0 0 10px rgba(124,92,232,0)}
+}
+.door:hover .door-emoji{animation:emojiWiggle 0.6s ease-in-out}
+@keyframes emojiWiggle{
+  0%,100%{transform:scale(1.1) rotate(-5deg)}
+  25%{transform:scale(1.2) rotate(8deg)}
+  50%{transform:scale(1.15) rotate(-10deg)}
+  75%{transform:scale(1.2) rotate(5deg)}
+}
+
+/* Hero title char animation — gentle entrance */
+.hero h1{opacity:0;animation:titleFadeIn 0.8s var(--ease-out) 0.2s forwards}
+.hero p{opacity:0;animation:titleFadeIn 0.8s var(--ease-out) 0.5s forwards}
+.hero .eyebrow{opacity:0;animation:titleFadeIn 0.6s var(--ease-out) 0s forwards}
+.hero-ctas{opacity:0;animation:titleFadeIn 0.8s var(--ease-out) 0.8s forwards}
+.entry-doors{opacity:0;animation:titleFadeIn 1s var(--ease-out) 1.1s forwards}
+@keyframes titleFadeIn{to{opacity:1}}
 .hero p{font-size:1.125rem;color:var(--muted);max-width:500px;margin-bottom:32px;line-height:1.55;letter-spacing:-0.005em}
 .hero-ctas{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .btn{
@@ -1094,6 +1136,9 @@ footer::before{
 
 <!-- ═══════════════════ HERO ═══════════════════ -->
 <section id="home" class="hero">
+  <div class="hero-bubbles">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
   <div class="hero-inner">
     <div class="hero-copy">
       <div class="eyebrow">
@@ -1154,21 +1199,32 @@ footer::before{
   <div class="entry-form" id="form-student">
     <div class="form-head">
       <div class="emoji" style="background:var(--purple-wash)">🎒</div>
-      <div><h3>Welcome, student!</h3><p>Pick your classroom and your name.</p></div>
+      <div>
+        <h3>أهلاً بكِ 👋 · Welcome, student</h3>
+        <p>اختاري فصلكِ أولاً ثم اسمكِ · Pick your classroom, then your name</p>
+      </div>
     </div>
-    <label for="classSelect">Choose your classroom</label>
+
+    <label for="classSelect" style="display:flex;align-items:center;gap:8px">
+      <span style="width:22px;height:22px;border-radius:50%;background:var(--purple);color:white;display:grid;place-items:center;font-size:12px;font-weight:700">1</span>
+      الفصل · Your classroom
+    </label>
     <select id="classSelect" onchange="loadClassRoster(this.value)">
       <option value="">— اختاري فصلكِ · Select classroom —</option>
       <option value="1-1">أول متوسط ١-١ · 1st Intermediate 1-1</option>
       <option value="1-2">أول متوسط ١-٢ · 1st Intermediate 1-2</option>
       <option value="1-3">أول متوسط ١-٣ · 1st Intermediate 1-3</option>
     </select>
-    <label style="margin-top:14px">Find your name</label>
-    <div class="pick-grid" id="namePickGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;max-height:220px;overflow-y:auto">
-      <p style="color:var(--muted-2);font-size:13px;grid-column:1/-1;text-align:center;padding:30px 0">Pick a classroom first ↑</p>
+
+    <label style="margin-top:16px;display:flex;align-items:center;gap:8px">
+      <span style="width:22px;height:22px;border-radius:50%;background:var(--purple);color:white;display:grid;place-items:center;font-size:12px;font-weight:700">2</span>
+      اسمكِ · Your name
+    </label>
+    <div class="pick-grid" id="namePickGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;max-height:280px;overflow-y:auto;padding:10px;background:var(--surface-2);border-radius:10px;border:1px solid var(--line)">
+      <p style="color:var(--muted-2);font-size:13px;grid-column:1/-1;text-align:center;padding:30px 0">اختاري فصلكِ أولاً ↑</p>
     </div>
     <div class="form-actions">
-      <span class="form-back" onclick="closeEntry()">← Back</span>
+      <span class="form-back" onclick="closeEntry()">← رجوع · Back</span>
     </div>
   </div>
 
@@ -1182,15 +1238,12 @@ footer::before{
       </div>
     </div>
 
-    <div style="background:#F0F7FE;border-right:3px solid var(--accent-sky-deep);padding:12px 14px;border-radius:8px;margin-bottom:16px;direction:rtl;text-align:right;line-height:1.7;font-size:13px;color:var(--ink)">
-      <b style="color:var(--accent-sky-ink)">خطوتان فقط:</b>
-      <br>١. اكتبي بريدكِ الإلكتروني
-      <br>٢. اختاري كلمة مرور (أي كلمة تتذكرينها) واكتبيها
-      <br><span style="color:var(--muted);font-size:12px">في المرة القادمة استخدمي نفس البريد ونفس الكلمة للدخول.</span>
+    <div id="teacherFirstTimeNote" style="background:#F0F7FE;border-right:3px solid var(--accent-sky-deep);padding:12px 14px;border-radius:8px;margin-bottom:16px;direction:rtl;text-align:right;line-height:1.7;font-size:13px;color:var(--ink)">
+      الرجاء تعيين كلمة مرور لأول مرة مع إيميلكِ.
     </div>
 
     <label for="teacherEmail">البريد الإلكتروني · Email</label>
-    <input type="email" id="teacherEmail" placeholder="black0mn0@gmail.com" autocomplete="email" dir="ltr">
+    <input type="email" id="teacherEmail" placeholder="black0mn0@gmail.com" autocomplete="email" dir="ltr" oninput="checkTeacherEmail()">
 
     <label for="teacherPwd" style="margin-top:14px">كلمة المرور · Password</label>
     <input type="password" id="teacherPwd" placeholder="••••••••" autocomplete="current-password" dir="ltr" onkeydown="if(event.key==='Enter')teacherSignIn()">
@@ -3313,15 +3366,15 @@ let currentClass = '';
 function loadClassRoster(cls){
   currentClass = cls;
   const grid = document.getElementById('namePickGrid');
-  if(!cls){grid.innerHTML = '<p style="color:var(--muted-2);font-size:13px;grid-column:1/-1;text-align:center;padding:30px 0">Pick a classroom first ↑</p>';return;}
+  if(!cls){grid.innerHTML = '<p style="color:var(--muted-2);font-size:13px;grid-column:1/-1;text-align:center;padding:30px 0">اختاري فصلكِ أولاً ↑</p>';return;}
   const list = CLASS_ROSTERS[cls] || [];
   let html = '';
   if(list.length === 0){
-    html = `<div style="grid-column:1/-1;text-align:center;padding:16px 10px"><p style="color:var(--muted);font-size:13px;line-height:1.6">No names in Class ${cls} yet.<br>Add your name below — it'll be saved for next time.</p></div>`;
+    html = `<div style="grid-column:1/-1;text-align:center;padding:16px 10px;direction:rtl"><p style="color:var(--muted);font-size:13px;line-height:1.6">لا توجد أسماء في هذا الفصل بعد.<br>اكتبي اسمكِ أدناه لإضافته.</p></div>`;
   } else {
-    html = list.map(n=>`<div class="name-chip" onclick="pickStudent('${n.replace(/'/g,"\\'")}','${cls}')">${n}</div>`).join('');
+    html = list.map(n=>`<div class="name-chip" style="direction:rtl;text-align:right;font-family:'Noto Kufi Arabic',sans-serif;font-size:13px" onclick="pickStudent('${n.replace(/'/g,"\\'")}','${cls}')">${n}</div>`).join('');
   }
-  html += `<div style="grid-column:1/-1;margin-top:10px;display:flex;gap:6px"><input type="text" id="newStudentName" placeholder="Type your full name" style="flex:1;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;outline:none" onkeydown="if(event.key==='Enter')addMyName()"><button class="btn btn-primary" style="height:40px;padding:0 14px;font-size:13px" onclick="addMyName()">Add me</button></div>`;
+  html += `<div style="grid-column:1/-1;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:flex;gap:6px;direction:rtl"><input type="text" id="newStudentName" placeholder="لم تجدي اسمكِ؟ اكتبيه هنا" style="flex:1;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13.5px;outline:none;font-family:'Noto Kufi Arabic',sans-serif;text-align:right;direction:rtl" onkeydown="if(event.key==='Enter')addMyName()"><button class="btn btn-primary" style="height:40px;padding:0 14px;font-size:13px" onclick="addMyName()">إضافة</button></div>`;
   grid.innerHTML = html;
 }
 function addMyName(){
@@ -3341,6 +3394,20 @@ function pickStudent(n,c){
   const form = document.getElementById('form-student');
   form.innerHTML = `<div style="text-align:center;padding:14px"><div style="font-size:42px;margin-bottom:10px">🎉</div><h3 style="font-size:19px;margin-bottom:6px">Welcome, ${n}!</h3><p style="color:var(--muted);font-size:14px">Classroom ${c} · Scroll down to pick any unit</p></div>`;
   setTimeout(()=>document.getElementById('units-section').scrollIntoView({behavior:'smooth'}),800);
+}
+function checkTeacherEmail(){
+  const email = document.getElementById('teacherEmail').value.trim().toLowerCase();
+  const note = document.getElementById('teacherFirstTimeNote');
+  const pwdLabel = document.querySelector('label[for="teacherPwd"]');
+  if(!note) return;
+  if(email && email.includes('@') && localStorage.getItem('ll_teacher_pwd_'+email)){
+    // Already registered — hide the first-time note
+    note.style.display = 'none';
+    if(pwdLabel) pwdLabel.innerHTML = 'كلمة المرور · Password';
+  } else {
+    note.style.display = 'block';
+    if(pwdLabel) pwdLabel.innerHTML = 'كلمة المرور الجديدة · New password';
+  }
 }
 function teacherSignIn(){
   const email = document.getElementById('teacherEmail').value.trim().toLowerCase();
