@@ -2784,7 +2784,7 @@ function openTeacher(){
           <div class="t-ico" style="background:#FFDCCC;color:#8B3A1E">🔄</div>
           <div class="t-info">
             <b>إعادة تعيين البيانات</b>
-            <span>Reset device data</span>
+            <span>مسح النقاط ونتائج الاختبارات</span>
           </div>
         </button>
 
@@ -2809,14 +2809,6 @@ function openTeacher(){
             <span style="color:var(--muted);font-size:13px"><b style="color:var(--ink)">${names.length}</b> طالبة</span>
           </div>`;
         }).join('')}
-      </div>
-
-      <!-- Help / info -->
-      <div style="background:linear-gradient(135deg,#F2EDFF,#F0F7FE);padding:16px 18px;border-radius:12px;border-right:3px solid #5B3FD1;direction:rtl;text-align:right;font-size:13px;line-height:1.7;color:var(--ink)">
-        <b style="color:#30224F">💡 ملاحظة مهمة</b><br>
-        هذه النسخة تحفظ بيانات الطالبات على أجهزتهن مباشرة. للحصول على نسخة سحابية تحفظ البيانات على خادم آمن (Supabase) مع لوحة متابعة كاملة لنتائج كل طالبة في الفصل، تواصلي مع المطوّر لتفعيلها.
-        <br><br>
-        <span style="color:var(--muted);font-size:12px">This version saves data on each student's device. For a cloud version with full teacher dashboard across all students, contact the developer.</span>
       </div>
 
     </div>
@@ -2866,11 +2858,11 @@ function exportStudentsCSV(){
 }
 
 function resetAllProgress(){
-  if(!confirm('سيُحذف تقدّم الطالبة على هذا الجهاز فقط (نقاط XP، نتائج الاختبارات، كلمة مرور المعلمة). هل أنتِ متأكدة؟\n\nThis will reset all progress on THIS device only. Continue?')) return;
+  if(!confirm('سيتم مسح نقاط XP ونتائج الاختبارات وكلمة مرور المعلمة.\nهل أنتِ متأكدة؟')) return;
   const keys = ['ll_xp','ll_xp_log','ll_pre_result','ll_post_result','ll_progress','ll_student','ll_classroom'];
   keys.forEach(k=>localStorage.removeItem(k));
   Object.keys(localStorage).filter(k=>k.startsWith('ll_teacher_pwd_')).forEach(k=>localStorage.removeItem(k));
-  alert('✓ تم حذف البيانات بنجاح · Device data cleared');
+  alert('✓ تم مسح البيانات');
   location.reload();
 }
 
@@ -2911,7 +2903,7 @@ let assessState = {kind:null, idx:0, answers:[], score:0};
 
 function startAssessment(kind){
   const taken = JSON.parse(localStorage.getItem('ll_'+kind+'_result')||'null');
-  if(taken && !confirm(`You've already taken the ${kind}-test (scored ${taken.score}/20). Take it again? Your previous result will be replaced.`)) return;
+  if(taken && !confirm(`سبق أن أخذتِ الاختبار ${kind==='pre'?'القبلي':'البعدي'} (النتيجة ${taken.score}/20).\nهل تريدين إعادته؟ ستُستبدل النتيجة السابقة.`)) return;
   assessState = {kind, idx:0, answers:new Array(20).fill(-1), score:0};
   openAssessModal();
   renderAssessQ();
@@ -3378,7 +3370,7 @@ function teacherSignIn(){
   } else {
     // Wrong password
     result.style.display='block';
-    result.innerHTML = '<div style="background:#FEE4E4;color:#B91C1C;padding:12px 14px;border-radius:8px;font-size:13px;margin-top:12px;direction:rtl;text-align:right;line-height:1.6"><b>✗ كلمة المرور غير صحيحة</b><br>تحققي من كلمة المرور وحاولي مرة أخرى.<br><span style="color:var(--muted);font-size:12px">Wrong password · If you forgot it, use a different email to create a new account.</span></div>';
+    result.innerHTML = '<div style="background:#FEE4E4;color:#B91C1C;padding:12px 14px;border-radius:8px;font-size:13px;margin-top:12px;direction:rtl;text-align:right;line-height:1.6"><b>✗ كلمة المرور غير صحيحة</b><br>تحققي من كلمة المرور وحاولي مرة أخرى.</div>';
     return;
   }
   setTimeout(()=>openTeacher(),1800);
