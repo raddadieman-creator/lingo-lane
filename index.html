@@ -2165,6 +2165,12 @@ function renderCore(u){
       <button class="btn btn-ghost" style="margin-top:8px;width:100%;justify-content:center" onclick="startWordScramble(${u.n})">
         🔀 ترتيب الحروف · Word Scramble
       </button>
+      <button class="btn btn-ghost" style="margin-top:8px;width:100%;justify-content:center" onclick="startListeningQuiz(${u.n})">
+        🎧 اختبار الاستماع · Listening Quiz
+      </button>
+      <button class="btn btn-ghost" style="margin-top:8px;width:100%;justify-content:center" onclick="openPictureDictionary(${u.n})">
+        📖 قاموس مصور · Picture Dictionary
+      </button>
     </div>
     <div class="lesson-block">
       <h4><span class="icon">📖</span>Grammar Rule · القاعدة النحوية</h4>
@@ -2892,17 +2898,28 @@ function shareLink(){
 let mlState = {unitN:null, idx:0, questions:[], correct:0};
 function startMissingLetter(unitN){
   const unit = UNITS[unitN-1];
-  // Pick up to 10 words with at least 3 letters
+  // Pick up to 20 words with at least 3 letters (expanded from 10)
   const pool = unit.core.vocab.filter(v=>v.en.length>=3 && !v.en.includes(' '));
-  const picks = [...pool].sort(()=>Math.random()-0.5).slice(0,Math.min(10,pool.length));
-  const questions = picks.map(v=>{
+  const picks = [...pool].sort(()=>Math.random()-0.5).slice(0,Math.min(20,pool.length));
+  const questions = picks.map((v, qi)=>{
     const word = v.en;
-    // Pick a random letter position (not first, not last for easier reading)
-    const idx = 1 + Math.floor(Math.random() * (word.length-2));
+    // Vary difficulty: on words ≥6 letters, sometimes include first or last letter positions too
+    let idx;
+    if(word.length >= 6 && Math.random() < 0.35){
+      // Allow trickier positions (including second-last or near-first)
+      idx = Math.random() < 0.5 ? 1 : (word.length - 2);
+    } else {
+      idx = 1 + Math.floor(Math.random() * (word.length-2));
+    }
     const correctLetter = word[idx].toLowerCase();
-    // Generate 3 wrong letters
+    // Generate 3 wrong letters (prefer visually similar for longer words)
     const alphabet = 'abcdefghijklmnopqrstuvwxyz';
+    const similar = {a:['e','o'],e:['a','i'],i:['e','y'],o:['a','u'],u:['o','a'],b:['d','p'],d:['b','q'],p:['b','q'],q:['p','d'],m:['n','w'],n:['m','h'],c:['g','s'],g:['c','q'],f:['t','l'],t:['f','l'],l:['i','t'],s:['c','z'],z:['s','x']};
     const wrong = [];
+    // Try to include 1-2 similar letters if available
+    if(similar[correctLetter] && word.length >= 5){
+      similar[correctLetter].forEach(l => { if(wrong.length<2 && l!==correctLetter) wrong.push(l); });
+    }
     while(wrong.length < 3){
       const l = alphabet[Math.floor(Math.random()*26)];
       if(l !== correctLetter && !wrong.includes(l)) wrong.push(l);
@@ -3106,6 +3123,192 @@ function showWSScore(){
       </div>
     </div>
   `;
+}
+
+/* ═══════════════════ LISTENING QUIZ (audio recognition) ═══════════════════ */
+let lqState = null;
+function startListeningQuiz(unitN){
+  const unit = UNITS[unitN-1];
+  const pool = [...unit.core.vocab];
+  const picks = pool.sort(()=>Math.random()-0.5).slice(0, Math.min(10, pool.length));
+  const questions = picks.map(v => {
+    // 3 distractors from the same unit (different meaning)
+    const distractors = unit.core.vocab.filter(x => x.ar !== v.ar).sort(()=>Math.random()-0.5).slice(0,3);
+    const correctIdx = Math.floor(Math.random()*4);
+    const opts = [];
+    const d = [...distractors];
+    for(let i=0;i<4;i++){
+      opts.push(i === correctIdx ? v.ar : d.shift().ar);
+    }
+    return { en: v.en, correctAr: v.ar, opts, correctIdx, emoji: v.emoji||'📘' };
+  });
+  lqState = { unitN, idx:0, questions, correct:0 };
+  renderListeningQuiz();
+}
+function renderListeningQuiz(){
+  const q = lqState.questions[lqState.idx];
+  const total = lqState.questions.length;
+  const container = document.getElementById('trackContent');
+  container.innerHTML = `
+    <div class="track-panel active">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <button class="btn btn-ghost" style="height:36px" onclick="renderTrack()">← رجوع</button>
+        <span style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--muted)">${lqState.idx+1} / ${total}</span>
+      </div>
+      <div class="ml-progress">
+        ${lqState.questions.map((_,i)=>`<span class="${i<lqState.idx?'done':i===lqState.idx?'active':''}"></span>`).join('')}
+      </div>
+      <div class="ml-card" style="background:linear-gradient(135deg,#F4EDFA,#E8F3FF)">
+        <div style="font-size:72px;margin-bottom:12px">🎧</div>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:16px">اضغطي لسماع الكلمة ثم اختاري معناها</p>
+        <button class="btn btn-primary" style="margin:8px auto;display:inline-flex" onclick="speakLQWord()">
+          ▶ استمعي · Listen
+        </button>
+        <p style="color:var(--muted-2);font-size:12px;margin-top:10px">يمكنك إعادة السماع</p>
+      </div>
+      <div class="ml-opts" id="lqOpts" style="grid-template-columns:1fr 1fr">
+        ${q.opts.map((o,i)=>`<button class="ml-opt ar" style="font-size:16px;padding:14px" onclick="pickLQAnswer(${i},this)">${o}</button>`).join('')}
+      </div>
+    </div>
+  `;
+  // Auto-play once
+  setTimeout(speakLQWord, 300);
+}
+function speakLQWord(){
+  const q = lqState.questions[lqState.idx];
+  if('speechSynthesis' in window){
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(q.en);
+    u.lang='en-US';
+    u.rate=0.80;
+    speechSynthesis.speak(u);
+  }
+}
+function pickLQAnswer(i, btn){
+  const q = lqState.questions[lqState.idx];
+  const opts = document.querySelectorAll('.ml-opt');
+  opts.forEach(o => o.style.pointerEvents='none');
+  if(i === q.correctIdx){
+    btn.classList.add('correct');
+    lqState.correct++;
+    awardXP(6, `Listening Quiz · Unit ${lqState.unitN}`);
+    setTimeout(nextLQ, 900);
+  } else {
+    btn.classList.add('wrong');
+    opts[q.correctIdx].classList.add('correct');
+    setTimeout(nextLQ, 1400);
+  }
+}
+function nextLQ(){
+  if(lqState.idx < lqState.questions.length-1){
+    lqState.idx++;
+    renderListeningQuiz();
+  } else {
+    showLQScore();
+  }
+}
+function showLQScore(){
+  const score = lqState.correct;
+  const total = lqState.questions.length;
+  const pct = Math.round(score/total*100);
+  const container = document.getElementById('trackContent');
+  container.innerHTML = `
+    <div class="track-panel active">
+      <div class="ml-score">
+        <div style="font-size:52px;margin-bottom:8px">${pct>=80?'🎉':pct>=60?'🌟':pct>=40?'💪':'👂'}</div>
+        <div class="score-big">${score}<span style="font-size:36px;color:var(--muted-2)">/${total}</span></div>
+        <h4>${pct>=80?'أذن ذهبية · Golden Ear':pct>=60?'سمع ممتاز · Great Listening':pct>=40?'تحسني بالاستماع · Keep listening':'حاولي مرة أخرى · Try again'}</h4>
+        <p>سمعتِ ${score} من ${total} كلمة بشكل صحيح · ${pct}%</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="startListeningQuiz(${lqState.unitN})">🔁 إعادة · Try again</button>
+          <button class="btn btn-ghost" onclick="renderTrack()">← رجوع · Back to lesson</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ═══════════════════ PICTURE DICTIONARY ═══════════════════ */
+function openPictureDictionary(unitN){
+  const unit = UNITS[unitN-1];
+  const container = document.getElementById('trackContent');
+  container.innerHTML = `
+    <div class="track-panel active">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <button class="btn btn-ghost" style="height:36px" onclick="renderTrack()">← رجوع</button>
+        <button class="btn btn-ghost" style="height:36px" onclick="printPictureDictionary(${unitN})">🖨️ طباعة · Print</button>
+      </div>
+      <div style="text-align:center;margin-bottom:20px">
+        <div style="font-size:40px;margin-bottom:6px">${unit.icon||'📘'}</div>
+        <h3 style="font-family:'Fraunces',serif;color:var(--purple-dark);margin-bottom:4px">Picture Dictionary</h3>
+        <p style="color:var(--muted);font-size:14px">Unit ${unit.n} · ${unit.title}</p>
+        <p class="ar" style="color:var(--muted);font-size:13px">${unit.core.vocab.length} كلمة · انقري أي بطاقة لسماع النطق</p>
+      </div>
+      <div class="vocab-grid" id="pdGrid">
+        ${unit.core.vocab.map(v=>`
+          <div class="vocab-item" onclick="speakText('${v.en.replace(/'/g,"\\'")}')" style="cursor:pointer">
+            <div class="vocab-emoji" style="font-size:40px">${v.emoji||'📘'}</div>
+            <b style="font-size:16px">${v.en}</b>
+            <small class="ar" style="font-size:13px">${v.ar}</small>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+function printPictureDictionary(unitN){
+  const unit = UNITS[unitN-1];
+  const w = window.open('', '_blank');
+  w.document.write(`
+    <!DOCTYPE html>
+    <html lang="en" dir="ltr">
+    <head>
+      <meta charset="UTF-8">
+      <title>Picture Dictionary — Unit ${unit.n} — ${unit.title}</title>
+      <style>
+        @page { size: A4; margin: 15mm; }
+        body { font-family: Arial, 'Noto Kufi Arabic', sans-serif; margin: 0; padding: 0; color: #1A1A1A; }
+        .header { text-align: center; border-bottom: 3px solid #7C5CE8; padding-bottom: 14px; margin-bottom: 20px; }
+        .header .brand { font-size: 13px; color: #6B7280; letter-spacing: 2px; text-transform: uppercase; }
+        .header h1 { font-family: Georgia, serif; font-size: 32px; margin: 8px 0 4px; color: #1F3A5F; }
+        .header .sub { font-size: 14px; color: #6B7280; }
+        .header .ar { font-family: 'Noto Kufi Arabic', Tahoma, sans-serif; direction: rtl; margin-top: 6px; font-size: 13px; color: #6B7280; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .card { border: 1.5px solid #E5E7EB; border-radius: 10px; padding: 12px; text-align: center; background: #FAFAFA; break-inside: avoid; }
+        .card .emoji { font-size: 40px; margin-bottom: 6px; }
+        .card b { display: block; font-size: 15px; color: #1F3A5F; margin-bottom: 3px; }
+        .card small { font-family: 'Noto Kufi Arabic', Tahoma, sans-serif; direction: rtl; display: block; font-size: 12px; color: #7B7566; }
+        .footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid #E5E7EB; text-align: center; font-size: 11px; color: #9CA3AF; }
+        @media print { .no-print { display: none; } }
+      </style>
+    </head>
+    <body>
+      <div class="header">
+        <div class="brand">Lingo Lane · Super Goal 1</div>
+        <h1>${unit.title}</h1>
+        <div class="sub">Unit ${unit.n} · Picture Dictionary · ${unit.core.vocab.length} words</div>
+        <div class="ar">المتوسطة الأربعون بالطائف · الصف الأول المتوسط</div>
+      </div>
+      <div class="grid">
+        ${unit.core.vocab.map(v=>`
+          <div class="card">
+            <div class="emoji">${v.emoji||'📘'}</div>
+            <b>${v.en}</b>
+            <small>${v.ar}</small>
+          </div>
+        `).join('')}
+      </div>
+      <div class="footer">
+        Lingo Lane · lingo-lane.vercel.app · ${new Date().getFullYear()}
+      </div>
+      <div class="no-print" style="position:fixed;top:10px;right:10px">
+        <button onclick="window.print()" style="padding:8px 16px;background:#7C5CE8;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px">🖨️ Print</button>
+      </div>
+      <script>setTimeout(()=>window.print(), 500);</script>
+    </body>
+    </html>
+  `);
+  w.document.close();
 }
 
 /* ═══════════════════ GRAMMAR DRILLS ═══════════════════ */
