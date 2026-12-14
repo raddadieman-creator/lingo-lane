@@ -2801,6 +2801,14 @@ function openTeacher(){
           </div>
         </button>
 
+        <button class="t-action" onclick="openStudentManager()">
+          <div class="t-ico" style="background:#F4EDFA;color:#5B2E8E">👩‍🎓</div>
+          <div class="t-info">
+            <b>إدارة الطالبات</b>
+            <span>مسح إجابات طالبة أو حذفها</span>
+          </div>
+        </button>
+
         <button class="t-action" onclick="resetAllProgress()">
           <div class="t-ico" style="background:#FFDCCC;color:#8B3A1E">🔄</div>
           <div class="t-info">
@@ -2885,6 +2893,103 @@ function resetAllProgress(){
   Object.keys(localStorage).filter(k=>k.startsWith('ll_teacher_pwd_')).forEach(k=>localStorage.removeItem(k));
   alert('✓ تم مسح البيانات');
   location.reload();
+}
+
+/* ═══════════════════ STUDENT MANAGER (teacher only) ═══════════════════ */
+function openStudentManager(){
+  const box = document.getElementById('modalBox');
+  box.innerHTML = `
+    <div class="modal-header" style="background:linear-gradient(135deg,#5B2E8E,#7C5CE8)">
+      <button class="modal-close" onclick="openTeacher()">✕</button>
+      <div class="tag">إدارة الطالبات · STUDENT MANAGER</div>
+      <h2>مسح إجابات أو حذف طالبة</h2>
+      <div class="ar-sub">اكتبي اسم الطالبة ثم اختاري الإجراء</div>
+    </div>
+    <div style="padding:28px;background:var(--surface-2)">
+      <div style="background:#fff;border-radius:16px;padding:24px;max-width:460px;margin:0 auto;box-shadow:0 10px 30px rgba(31,58,95,.08)">
+        <label style="display:block;font-size:13px;color:var(--muted);margin-bottom:8px;text-align:right;direction:rtl">اسم الطالبة</label>
+        <input type="text" id="smStudentName" placeholder="اكتبي الاسم كما هو في قائمة الفصل"
+          style="width:100%;padding:14px 18px;border:2px solid var(--line);border-radius:12px;font-size:16px;margin-bottom:18px;direction:rtl;text-align:right;font-family:'Noto Kufi Arabic',sans-serif">
+
+        <button onclick="smReset()" style="display:block;width:100%;padding:16px;border:none;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:10px;background:#F4B942;color:#1F3A5F;direction:rtl">
+          🧹 مسح الإجابات (الاسم يبقى)
+        </button>
+        <button onclick="smDelete()" style="display:block;width:100%;padding:16px;border:none;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;background:#E85A5A;color:#fff;direction:rtl">
+          🗑️ حذف الطالبة نهائياً
+        </button>
+
+        <div id="smResult" style="margin-top:18px;padding:14px;border-radius:12px;font-size:13.5px;line-height:1.7;display:none;direction:rtl;text-align:right"></div>
+
+        <p style="margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.7;direction:rtl;text-align:right;padding-top:14px;border-top:1px dashed var(--line)">
+          <b>مسح الإجابات:</b> تبقى الطالبة مسجّلة باسمها، لكن نقاطها وتقدمها ونتائج اختباراتها تعود صفراً.<br>
+          <b>حذف نهائي:</b> تختفي الطالبة وكل بياناتها من النظام.
+        </p>
+      </div>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('show');
+  document.body.style.overflow='hidden';
+  setTimeout(()=>document.getElementById('smStudentName').focus(), 200);
+}
+function smShow(cls, msg){
+  const r = document.getElementById('smResult');
+  r.style.display = 'block';
+  const colors = {ok:['#D1F5E8','#0F5940'], err:['#FFE6E6','#B91C1C'], info:['#E6F0FA','#1F3A5F']};
+  r.style.background = colors[cls][0];
+  r.style.color = colors[cls][1];
+  r.innerHTML = msg;
+}
+async function smFindIds(name){
+  const r = await fetch(SUPABASE_URL + '/rest/v1/ll_students?name=eq.' + encodeURIComponent(name) + '&select=id', {
+    headers: {'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY}
+  });
+  if(!r.ok) throw new Error('HTTP ' + r.status);
+  const data = await r.json();
+  if(!data.length) throw new Error('لم يتم العثور على طالبة بهذا الاسم');
+  return data.map(s => s.id);
+}
+async function smDel(table, studentId){
+  await fetch(SUPABASE_URL + '/rest/v1/' + table + '?student_id=eq.' + studentId, {
+    method: 'DELETE',
+    headers: {'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY}
+  });
+}
+async function smReset(){
+  const name = document.getElementById('smStudentName').value.trim();
+  if(!name) return smShow('err','اكتبي اسم الطالبة أولاً');
+  smShow('info','جاري المسح...');
+  try {
+    const ids = await smFindIds(name);
+    for(const id of ids){
+      await smDel('ll_activity', id);
+      await smDel('ll_progress', id);
+      await smDel('ll_assessments', id);
+      await fetch(SUPABASE_URL + '/rest/v1/ll_students?id=eq.' + id, {
+        method: 'PATCH',
+        headers: {'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'},
+        body: JSON.stringify({xp: 0})
+      });
+    }
+    smShow('ok', '✅ تم مسح إجابات «'+name+'»<br>السجلات المعالجة: '+ids.length+'<br>الاسم باقٍ والنقاط رجعت صفر.');
+  } catch(e){ smShow('err', '❌ ' + e.message); }
+}
+async function smDelete(){
+  const name = document.getElementById('smStudentName').value.trim();
+  if(!name) return smShow('err','اكتبي اسم الطالبة أولاً');
+  if(!confirm('حذف «'+name+'» نهائياً مع كل بياناتها؟')) return;
+  smShow('info','جاري الحذف...');
+  try {
+    const ids = await smFindIds(name);
+    for(const id of ids){
+      await smDel('ll_activity', id);
+      await smDel('ll_progress', id);
+      await smDel('ll_assessments', id);
+      await fetch(SUPABASE_URL + '/rest/v1/ll_students?id=eq.' + id, {
+        method: 'DELETE',
+        headers: {'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY}
+      });
+    }
+    smShow('ok', '🗑️ حُذفت «'+name+'» وكل بياناتها نهائياً.');
+  } catch(e){ smShow('err', '❌ ' + e.message); }
 }
 
 async function openClassReport(){
