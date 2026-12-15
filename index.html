@@ -2938,14 +2938,34 @@ function smShow(cls, msg){
   r.style.color = colors[cls][1];
   r.innerHTML = msg;
 }
+function smNormArabic(s){
+  if(!s) return '';
+  return s
+    .replace(/[ً-ْٰ]/g, '')  // remove tashkeel/diacritics
+    .replace(/[أإآٱ]/g, 'ا')  // normalize alif variants to plain alif
+    .replace(/ى/g, 'ي')        // alif maqsura → ya
+    .replace(/ة/g, 'ه')        // ta marbuta → ha
+    .replace(/[ؤئ]/g, (c) => c === 'ؤ' ? 'و' : 'ي')  // hamza on waw/ya
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
 async function smFindIds(name){
-  const r = await fetch(SUPABASE_URL + '/rest/v1/ll_students?name=eq.' + encodeURIComponent(name) + '&select=id', {
+  // Fetch all students then match with normalization (handles hamza/alif variants)
+  const r = await fetch(SUPABASE_URL + '/rest/v1/ll_students?select=id,name', {
     headers: {'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY}
   });
   if(!r.ok) throw new Error('HTTP ' + r.status);
-  const data = await r.json();
-  if(!data.length) throw new Error('لم يتم العثور على طالبة بهذا الاسم');
-  return data.map(s => s.id);
+  const all = await r.json();
+  const target = smNormArabic(name);
+  const matches = all.filter(s => smNormArabic(s.name) === target);
+  if(!matches.length){
+    // Give the teacher a hint of close names
+    const close = all.filter(s => smNormArabic(s.name).includes(target) || target.includes(smNormArabic(s.name))).slice(0,3);
+    const hint = close.length ? '<br><br>أسماء قريبة في النظام:<br>' + close.map(s=>'• '+s.name).join('<br>') : '';
+    throw new Error('لم يتم العثور على طالبة بهذا الاسم' + hint);
+  }
+  return matches.map(s => s.id);
 }
 async function smDel(table, studentId){
   await fetch(SUPABASE_URL + '/rest/v1/' + table + '?student_id=eq.' + studentId, {
