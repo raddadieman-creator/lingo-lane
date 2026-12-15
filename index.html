@@ -9,6 +9,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+/* مسح بيانات هذا الجهاز: افتحي الرابط ?reset=1 — يمسح النقاط والتقدم والنتائج المحفوظة هنا، ويحذف سجل الطالبة المسجّلة على هذا الجهاز من القاعدة (يبقى اسمها في القائمة) */
+(function(){
+  if(!/[?&]reset=1(&|$)/.test(location.search)) return;
+  var U='https://kxiiyqulwrbomnrxmbor.supabase.co', K='sb_publishable_Xz6o5tFgJhEPw4l2fusWcg_ElxlbQFU';
+  var id=null; try{ id=localStorage.getItem('ll_sb_id'); }catch(e){}
+  var h={'apikey':K,'Authorization':'Bearer '+K};
+  function del(t){ return fetch(U+'/rest/v1/'+t+'?student_id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:h}).catch(function(){}); }
+  function wipe(){
+    try{ Object.keys(localStorage).filter(function(k){return k.indexOf('ll_')===0 && k.indexOf('ll_teacher_pwd_')!==0 && k!=='ll_rosters';}).forEach(function(k){localStorage.removeItem(k);}); }catch(e){}
+    location.replace(location.pathname);
+  }
+  document.documentElement.style.visibility='hidden';
+  if(!id) return wipe();
+  Promise.all([del('ll_activity'),del('ll_progress'),del('ll_assessments'),
+    fetch(U+'/rest/v1/ll_students?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:Object.assign({'Content-Type':'application/json'},h),body:JSON.stringify({xp:0})}).catch(function(){})
+  ]).then(wipe,wipe);
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
 :root{
